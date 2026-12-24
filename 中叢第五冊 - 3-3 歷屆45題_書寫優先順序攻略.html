@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中叢第五冊 3-3 歷屆考題（45 題）書寫優先順序攻略（整合版）</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #b45309;
+      --surface: #f4f7fb;
+      --surface-warm: #fffbeb;
+      --border: #d8e2ef;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --bg: #ffffff;
+      --page-bg: #eef2f6;
+      --th-text: #ffffff;
+      --diff-med-bg: #e0f2fe;
+      --diff-med-fg: #075985;
+      --diff-high-bg: #fef3c7;
+      --diff-high-fg: #92400e;
+      --diff-boss-bg: #fee2e2;
+      --diff-boss-fg: #991b1b;
+    }
+
+    [data-theme="dark"] {
+      --primary: #93c5fd;
+      --accent: #fbbf24;
+      --surface: #1e293b;
+      --surface-warm: #2b2416;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --bg: #0f172a;
+      --page-bg: #020617;
+      --th-text: #0f172a;
+      --diff-med-bg: #0c4a6e;
+      --diff-med-fg: #bae6fd;
+      --diff-high-bg: #451a03;
+      --diff-high-fg: #fde68a;
+      --diff-boss-bg: #450a0a;
+      --diff-boss-fg: #fecaca;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--text); }
+    body {
+      font-family: 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      padding: 20px 16px 48px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tool-btn:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    main.document-flow {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 44px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .doc-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 8px 0;
+      color: var(--primary);
+    }
+    .doc-subtitle {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 30px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 18px 0 8px 0;
+      color: var(--primary);
+    }
+    p { margin: 0 0 12px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-inline-start: 22px; }
+    li { margin-bottom: 6px; }
+
+    section { margin-bottom: 22px; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px 0;
+    }
+    .kpi-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .kpi-item.accent {
+      border-top-color: var(--accent);
+      background: var(--surface-warm);
+    }
+    .kpi-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .kpi-item.accent .kpi-num { color: var(--accent); }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .callout {
+      background: var(--surface);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 13px 16px;
+      margin: 16px 0;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    th, td {
+      text-align: start;
+      padding: 10px 11px;
+      font-size: 14px;
+      line-height: 1.5;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    th {
+      background: var(--primary);
+      color: var(--th-text);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+    td { border-bottom: 1px solid var(--border); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+
+    .col-rank { width: 8%; text-align: center; font-weight: 700; }
+    td.col-rank { color: var(--primary); }
+    th.col-rank { color: var(--th-text); }
+    .col-qnum { width: 17%; font-weight: 700; }
+    .col-topic { width: 23%; }
+    .col-reason { width: 37%; }
+    .col-meta { width: 15%; text-align: center; }
+
+    .meta-diff {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .diff-med { background: var(--diff-med-bg); color: var(--diff-med-fg); }
+    .diff-high { background: var(--diff-high-bg); color: var(--diff-high-fg); }
+    .diff-boss { background: var(--diff-boss-bg); color: var(--diff-boss-fg); }
+    .meta-time {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .summary-bar {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 16px;
+      margin-top: 8px;
+    }
+
+    .tier-block {
+      padding: 4px 0 4px 16px;
+      border-inline-start: 3px solid var(--border);
+      margin: 14px 0 20px 0;
+    }
+    .tier-block h3 { margin-top: 0; }
+    .q-list { font-weight: 700; color: var(--primary); }
+
+    .step-block {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 12px 0;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .step-badge {
+      background: var(--primary);
+      color: var(--th-text);
+      font-weight: 700;
+      font-size: 13.5px;
+      min-width: 64px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .step-badge.accent { background: var(--accent); color: #ffffff; }
+    [data-theme="dark"] .step-badge.accent { color: #0f172a; }
+    .step-body { flex: 1; }
+    .step-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+    .math {
+      font-family: 'Cambria Math', 'DejaVu Sans', 'Noto Sans TC', sans-serif;
+      white-space: nowrap;
+    }
+    math { font-size: 15px; }
+
+    .note-inline {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 720px) {
+      main.document-flow { padding: 22px 18px; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 22px; }
+      .step-block { flex-direction: column; gap: 8px; }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm 14mm 18mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #1f2937 !important;
+        padding: 0;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      main.document-flow {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .table-wrap { overflow-x: visible; }
+      table { min-width: 0; table-layout: fixed; }
+      th, td { font-size: 10pt; padding: 8px 9px; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      tr, .kpi-strip, .callout, .summary-bar, .step-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      strong { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="tool-btn" id="themeBtn" onclick="toggleTheme()">深色模式</button>
+    <button type="button" class="tool-btn" onclick="window.print()">列印／另存 PDF</button>
+  </div>
+
+  <main class="document-flow">
+    <header class="doc-header">
+      <div class="doc-kicker">高三選修數學甲（上）期末考衝刺攻略・整合評估版</div>
+      <h1>中叢第五冊 3-3 歷屆考題（45 題）書寫優先順序</h1>
+      <p class="doc-subtitle">對照中山女高 114-1 期末考命題趨勢與中叢 3-1、3-2 題型盲點，為時間有限的學生精準排序</p>
+    </header>
+
+    <section>
+      <h2>一、核心考前策略與 3-1、3-2 五大盲區</h2>
+      <p><strong>最省時的核心原則：切勿從第 1 題照順序寫。</strong>比對「中山女高 114-1 期末考卷（範圍：龍騰版數甲上單元 5、6 純積分）」與「中叢 3-1、3-2、3-3（45 題）」後，這份考卷幾乎 100% 集中在「積分與定積分應用」，且多題直接改編自歷屆數甲大考題。</p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item accent">
+          <div class="kpi-num">12 題</div>
+          <div class="kpi-label">第一梯隊・必寫黃金題<br>約 51 分鐘補齊所有盲區</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">7 題</div>
+          <div class="kpi-label">第二梯隊・進階押題<br>約 45 分鐘衝刺 90 分以上</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">8 題</div>
+          <div class="kpi-label">第三梯隊・手感補強<br>與 3-1/3-2 重疊，可挑寫</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">18 題</div>
+          <div class="kpi-label">第四梯隊・直接跳過<br>純微分／數列極限／重複題</div>
+        </div>
+      </div>
+
+      <h3>中叢 3-1、3-2 未涵蓋的五大拉分盲區（正是 114 考古題與今年命題熱點）</h3>
+      <ol>
+        <li><strong>無窮黎曼和反寫成定積分</strong>（對應 114 填充 5）：3-1 僅練正著算上和與下和，未練「由 <span class="math">lim &sum;</span> 轉回 <span class="math">&int;</span>」及切區間長度不為 1 的陷阱。</li>
+        <li><strong>遞減／凹凸函數的細分割上和、下和與梯形和比較</strong>（對應 114 多選 2）：直接改編自歷屆 <strong>Q30（107 數甲）</strong>，今年極可能升級加入梯形和與凹向判斷。</li>
+        <li><strong>動區間定積分極值選取</strong>（對應 114 填充 8）：直接仿改自歷屆 <strong>Q13（98 數甲）</strong>，3-1、3-2 完全沒有練過「選區間 <span class="math">[a, b]</span> 使定積分最大或最小」。</li>
+        <li><strong>導數定義極限 &times; 微積分基本定理（FTC）進階變形</strong>（對應 114 填充 6、多選 1、3）：3-1 僅有基礎 FTC，未練 <math display="inline"><msub><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mi>a</mi></mrow></msub><mfrac><mn>1</mn><mrow><mi>x</mi><mo>&minus;</mo><mi>a</mi></mrow></mfrac><msubsup><mo>&int;</mo><mi>a</mi><mi>x</mi></msubsup><mi>g</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi></math>、連鎖律反求參數及反導函數常數陷阱。</li>
+        <li><strong>圓弧／扇形幾何拼補面積＋含參數旋轉體極值</strong>（對應 114 填充 9 及近年最新大考壓軸 Q44、Q45）：3-1 只練整塊半圓與四分之一圓，未練「切扇形拼三角形／拋物線」；3-2 未練旋轉體體積求極值。</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">考前特別提醒：三角函數週期積分</div>
+        114 多選 3(4) 考到 <span class="math">sin(&pi;x)</span>、<span class="math">cos(&pi;x)</span> 的週期積分為 0，中叢 3-3 歷屆未涵蓋此類題型，務必提醒學生額外複習「三角函數積滿一個完整週期必為 0」的性質。
+      </div>
+    </section>
+
+    <section>
+      <h2>二、第一梯隊：必寫黃金 12 題（建議優先順序 1 &rarr; 12）</h2>
+      <p><strong>執行策略：</strong>寫完中叢 3-1、3-2 後，先依序完成表格第 1～10 題（舊大考原型題與盲點題）補齊觀念，再寫第 11～12 題（近年數甲壓軸），<strong>最後再計時模擬中山女高 114 期末考整份試卷</strong>，避免未練熟盲區就直接受挫。</p>
+      <p class="note-inline">※ 若想測試完全未被「破梗」的真實實力，也可改為先計時寫 114 考古題，再回頭補這 12 題（特別是第 30、13 題）徹底訂正弱點。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-rank">順序</th>
+              <th class="col-qnum">題號（年份）</th>
+              <th class="col-topic">核心考點</th>
+              <th class="col-reason">必寫理由與 114 趨勢／3-1、3-2 差異</th>
+              <th class="col-meta">難度／耗時</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-rank">1</td>
+              <td class="col-qnum">第 30 題<br>（107 數甲）</td>
+              <td class="col-topic">遞減上凸函數之 <span class="math">C &lt; D &lt; A &lt; B</span> 比較</td>
+              <td class="col-reason"><strong>114 多選 2 原型題！</strong>比 114 多考了「梯形和 <span class="math">D</span> 與凹向」判斷，今年極可能升級此考法。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 4 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">2</td>
+              <td class="col-qnum">第 13 題<br>（98 數甲）</td>
+              <td class="col-topic">動區間定積分最大值＋對稱積分證明</td>
+              <td class="col-reason"><strong>114 填充 8 原型題！</strong>3-1/3-2 零涵蓋，徹底搞懂「求積分最大／最小值如何框定區間 <span class="math">[a, b]</span>」。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span><span class="meta-time">約 5 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">3</td>
+              <td class="col-qnum">第 37 題<br>（110 數甲）</td>
+              <td class="col-topic">無窮黎曼和轉定積分（上界 <span class="math">2n</span>）</td>
+              <td class="col-reason">3-1/3-2 零涵蓋；直接對應 <strong>114 填充 5</strong>，練熟「切區間長度不為 1」的經典陷阱。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 3 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">4</td>
+              <td class="col-qnum">第 41 題<br>（112 數甲）</td>
+              <td class="col-topic">含根號型黎曼和轉定積分</td>
+              <td class="col-reason">3-1/3-2 零涵蓋；把數字吃進根號化簡，今年若將 <strong>114 填充 5</strong> 升級，最可能改考此型。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span><span class="meta-time">約 4 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">5</td>
+              <td class="col-qnum">第 1 題<br>（85 自然組）</td>
+              <td class="col-topic">導數定義極限（補 <span class="math">&minus;f(1)</span> 湊差商）</td>
+              <td class="col-reason">短小精悍的 2 分鐘前置題，補齊「無中生有拆項湊導數極限」，直通 <strong>114 填充 6</strong> 關鍵技巧。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 2 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">6</td>
+              <td class="col-qnum">第 28 題<br>（106 數甲）</td>
+              <td class="col-topic">二階導數定積分 <math display="inline"><msubsup><mo>&int;</mo><mn>1</mn><mn>4</mn></msubsup><mi>f</mi><mo>&prime;&prime;</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></math></td>
+              <td class="col-reason">秒殺觀念題，訓練辨識「極大值 3」干擾資訊並直接套用 FTC，CP 值極高。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 2 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">7</td>
+              <td class="col-qnum">第 19 題<br>（101 數甲）</td>
+              <td class="col-topic">FTC 轉化為方程式實根個數</td>
+              <td class="col-reason">3-1 未練過 <math display="inline"><msubsup><mo>&int;</mo><mn>0</mn><mi>a</mi></msubsup><mi>f</mi><mo>&prime;</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></math> 轉化為解方程式實根個數，觀念精純不耗時。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 2 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">8</td>
+              <td class="col-qnum">第 26 題<br>（104 數甲）</td>
+              <td class="col-topic">FTC 結合連鎖律反求係數與下限</td>
+              <td class="col-reason">3-1 Q16 僅有基礎 FTC；本題補齊「高次括號微分＋代入上下限相等求 <span class="math">b</span>」，標準填充題型。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 4 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">9</td>
+              <td class="col-qnum">第 35 題<br>（109 數甲）</td>
+              <td class="col-topic">反導函數與 FTC 觀念多選（找反例）</td>
+              <td class="col-reason">針對 <strong>114 多選 1、3</strong> 的觀念殺手題；測試整除、不等式反例與避開「積分差常數」陷阱。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span><span class="meta-time">約 6 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">10</td>
+              <td class="col-qnum">第 3 題<br>（88 自然組）</td>
+              <td class="col-topic">單位圓「垂直弦長」面積函數求導</td>
+              <td class="col-reason">強化圓弧與變上限積分（FTC 幾何意義）的直覺連結，為圓弧面積壓軸暖身。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span><span class="meta-time">約 3 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">11</td>
+              <td class="col-qnum">第 42 題<br>（112 數甲）</td>
+              <td class="col-topic">拋物線與圓公切線及圓弧所圍面積</td>
+              <td class="col-reason">對應 <strong>114 填充 9</strong> 壓軸難度；補齊 3-1/3-2 缺乏的「圓弧＋拋物線」切弓形／扇形幾何拼補必殺技。</td>
+              <td class="col-meta"><span class="meta-diff diff-boss">壓軸 4/4</span><span class="meta-time">約 8 分</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">12</td>
+              <td class="col-qnum">第 44 題<br>（114 數甲）</td>
+              <td class="col-topic">含參數二次函數之定面積與最大旋轉體</td>
+              <td class="col-reason"><strong>115 押題首選！</strong>去年剛考完的最新數甲大考題，段考極愛拿前一年分科壓軸改編，3-2 未練過旋轉體求極值。</td>
+              <td class="col-meta"><span class="meta-diff diff-boss">壓軸 4/4</span><span class="meta-time">約 8 分</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary-bar">第一梯隊小計：共 12 題，預估耗時約 51 分鐘。寫完即可無縫銜接計時演練 114-1 中山女高考古題，所有核心難點均已提前拆彈。</div>
+    </section>
+
+    <section>
+      <h2>三、第二梯隊：進階防爆＋115 押題 7 題（順序 13 &rarr; 19）</h2>
+      <p><strong>執行策略：</strong>寫完並訂正 114 考古題後，若目標衝刺 90 分以上或時間充裕，再依序補齊這 7 題高品質純積分大題（預估約 45 分鐘），防範 115 考卷難度微升或壓軸加重。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-rank">順序</th>
+              <th class="col-qnum">題號（年份）</th>
+              <th class="col-topic">核心考點</th>
+              <th class="col-reason">挑選理由與 115 趨勢對照</th>
+              <th class="col-meta">難度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-rank">13</td>
+              <td class="col-qnum">第 45 題<br>（115 數甲）</td>
+              <td class="col-topic">變上限積分恆等式反求多項式＋閉區間最值</td>
+              <td class="col-reason">最新大考壓軸，融合 FTC、因式分解與閉區間最值（建議寫完 Q44 後趁熱練習，寫完積分觀念直接封頂）。</td>
+              <td class="col-meta"><span class="meta-diff diff-boss">壓軸 4/4</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">14</td>
+              <td class="col-qnum">第 34 題<br>（108 數甲）</td>
+              <td class="col-topic">FTC＋乘法微分（<span class="math">xf(x)</span> 含變上限積分）與勘根</td>
+              <td class="col-reason">經典段考愛考的「FTC＋乘法微分」變形題，搭配勘根唯一性，3-1 未練過，極具鑑別度。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">15</td>
+              <td class="col-qnum">第 24 題<br>（103 數甲）</td>
+              <td class="col-topic">過原點斜直線 <span class="math">y = cx</span> 平分拋物線面積</td>
+              <td class="col-reason">3-2 Q6 只考鉛直線 <span class="math">x = k</span>，本題升級成斜直線搭配「六分之一公式」比例秒殺。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">16</td>
+              <td class="col-qnum">第 23 題<br>（102 數甲）</td>
+              <td class="col-topic">面積函數 <span class="math">A(t)</span> 結合 FTC 微分反求多項式</td>
+              <td class="col-reason">補齊「面積以變上限函數表示」的題組邏輯，順暢串接 3-1 FTC 與 3-2 面積應用。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">17</td>
+              <td class="col-qnum">第 18 題<br>（100 數甲）</td>
+              <td class="col-topic">三次函數對稱中心／等距交水平線秒算積分</td>
+              <td class="col-reason">強化「點對稱抵銷」技巧，呼應 <strong>114 多選 3</strong> 奇偶對稱思維（114 未出，今年有機會出）。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">18</td>
+              <td class="col-qnum">第 27 題<br>（105 數甲）</td>
+              <td class="col-topic">三次圖形與反導函數 <span class="math">G(x)</span> 區間最值結合</td>
+              <td class="col-reason">訓練比較反導函數端點 <span class="math">G(0)</span> 與極值 <span class="math">G(1)</span>，強化反導函數圖形與積分面積判讀。</td>
+              <td class="col-meta"><span class="meta-diff diff-high">中高 3/4</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank">19</td>
+              <td class="col-qnum">第 21 題<br>（101 數甲）</td>
+              <td class="col-topic">極限判別次數與首項＋切線＋偶函數對稱積分</td>
+              <td class="col-reason">高效率跨小節綜合複習，一題同時驗收多項式極限、切線與偶函數積分性質。</td>
+              <td class="col-meta"><span class="meta-diff diff-med">中 2/4</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>四、第三梯隊與第四梯隊：補強與直接跳過清單（共 26 題）</h2>
+
+      <div class="tier-block">
+        <h3>第三梯隊：手感補充／與 3-1、3-2 高度重疊（8 題，時間夠再挑寫）</h3>
+        <p>這 8 題雖屬積分範圍，但核心解法在 3-1、3-2 已練過高度相近的題型，前面若都寫順了可略過，當作錯題補強即可：</p>
+        <ul>
+          <li><strong>第 36 題（109 數甲）</strong>：貝茲曲線＋絕對值定積分。計算稍繁，時間緊建議只看第 (4) 小題 <math display="inline"><msubsup><mo>&int;</mo><mn>2</mn><mn>6</mn></msubsup><mo>|</mo><mn>8</mn><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>|</mo><mi>d</mi><mi>x</mi></math> 的奇對稱拆絕對值即可（呼應 114 填充 3、9）。</li>
+          <li><strong>第 39 題（110 數甲）、第 43 題（113 數甲）</strong>：標準三次曲線與過原點直線／水平切線所圍面積，若 3-2 熟練，瞄過並驗證「十二分之一公式」熟練度即可。</li>
+          <li><strong>第 2、5、9、14、15 題</strong>：中低難度基本題或觀念與 3-1、3-2 高度重疊（Q2 類似 3-1 Q31；Q5 類似 3-2 Q4(2)；Q9 僅第 (5) 小題牽涉積分；Q15 奇函數面積類似 3-1 Q17）。</li>
+        </ul>
+      </div>
+
+      <div class="tier-block">
+        <h3>第四梯隊：期末考可直接跳過（18 題，CP 值最低，時間留給其他科目）</h3>
+        <ul>
+          <li><strong>純微分／反曲點／極值應用／單調性（15 題，屬第二次段考單元 3、4 範圍）</strong>：<br><span class="q-list">第 6、7、8、10、11、12、16、20、22、25、29、31、32、33、38 題</span>。<br><em>備註：僅在本次考試老師明確公告包含「微分應用」時，才需回頭挑 Q29、Q32、Q33 練習；否則全數跳過。</em></li>
+          <li><strong>純數列極限與夾擠定理（1 題，超出積分範圍）</strong>：<span class="q-list">第 40 題</span>。</li>
+          <li><strong>3-2 已練熟的三次切線公式重複題（2 題）</strong>：<span class="q-list">第 4 題</span>（類似 3-2 Q3、Q7）、<span class="q-list">第 17 題</span>（與 Q43 重複；考前瞄一眼 <math display="inline"><mfrac><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow><mn>12</mn></mfrac><msup><mrow><mo>(</mo><mi>&beta;</mi><mo>&minus;</mo><mi>&alpha;</mi><mo>)</mo></mrow><mn>4</mn></msup></math> 公式即可，不必動筆重算）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>五、最省時的考前三天衝刺作戰節奏</h2>
+
+      <div class="step-block">
+        <div class="step-badge">Day 1</div>
+        <div class="step-body">
+          <div class="step-title">收尾中叢 3-1、3-2（打穩基本盤）</div>
+          <div>紮實完成 3-1、3-2 並重點複習「絕對值分段積分」、「<span class="math">1/6</span> 與 <span class="math">1/12</span> 面積速算公式」、「圓盤／圓環法先平方再相減」。</div>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-badge accent">Day 2</div>
+        <div class="step-body">
+          <div class="step-title">刷完第一梯隊 12 題（約 51 分鐘）&rarr; 計時 50 分鐘模擬 114-1 考古題</div>
+          <div>一次補齊黎曼和、上／下／梯形和、動區間最值、FTC 變形、圓弧面積與含參數旋轉體五大盲區，接著計時實戰 114 考古題並確實訂正錯題（尤其是填充 5、6、8、9 與多選 2、3）。</div>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-badge">Day 3</div>
+        <div class="step-body">
+          <div class="step-title">有餘力再補第二梯隊 7 題（約 45 分鐘）＋背熟考前速記</div>
+          <div>依序練習第 45、34、24、23、18、27、21 題防範壓軸升級，並熟記 <span class="math">sin / cos</span> 完整週期積分為 0 與圓弧扇形拼補拆解，把剩餘寶貴時間留給其他科目。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        btn.textContent = '深色模式';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        btn.textContent = '淺色模式';
+      }
+    }
+  </script>
+</body>
+</html>
