@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中叢第五冊 第三章 積分：歷屆學測及指考試題（p.3-25～p.3-45）完整詳解與精準坐標圖解</title>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],macros:{d:'\\displaystyle'}},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--text:#1e293b;--subtext-color:#475569;--border:#cbd5e1;--primary:#1e3a8a;--hero-bg:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);--mod-bg:linear-gradient(90deg,#0f172a 0%,#1e3a8a 100%);--reg-bg:#eff6ff;--reg-bd:#3b82f6;--pro-bg:#fffbeb;--pro-bd:#f59e0b;--tip-bg:#fef2f2;--tip-bd:#ef4444;--ans-bg:#f0fdf4;--ans-bd:#16a34a;--svg-stroke:#334155;--svg-grid:#e2e8f0;--svg-halo:#ffffff;--hl-blue:#2563eb;--hl-red:#dc2626}
+body.dark-mode{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--subtext-color:#94a3b8;--border:#334155;--primary:#93c5fd;--hero-bg:linear-gradient(135deg,#020617 0%,#1e3a8a 100%);--mod-bg:linear-gradient(90deg,#020617 0%,#1e40af 100%);--reg-bg:#172554;--reg-bd:#60a5fa;--pro-bg:#451a03;--pro-bd:#fbbf24;--tip-bg:#450a0a;--tip-bd:#f87171;--ans-bg:#052e16;--ans-bd:#4ade80;--svg-stroke:#cbd5e1;--svg-grid:#334155;--svg-halo:#1e293b;--hl-blue:#60a5fa;--hl-red:#f87171}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.8;margin:0;padding:70px 18px 60px;transition:background .2s,color .2s}
+.toolbar{position:fixed;top:0;left:0;right:0;background:var(--card);border-bottom:1px solid var(--border);padding:9px 16px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.toolbar button{padding:8px 16px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s}
+.toolbar button:hover{border-color:#3b82f6;color:#2563eb}
+.container{max-width:1040px;margin:0 auto}
+.header-card{background:var(--hero-bg);color:#fff;border-radius:14px;padding:28px 24px;margin-bottom:24px;text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.15)}
+.header-card h1{margin:0 0 8px;font-size:25px;letter-spacing:.5px}
+.header-card p{margin:0;color:#cbd5e1;font-size:14.5px}
+.toc-card{background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);border-radius:12px;padding:22px 26px;margin-bottom:30px;box-shadow:0 6px 18px rgba(2,132,199,.25)}
+.toc-main-header{font-size:20px;font-weight:800;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.35);padding-bottom:8px;margin-bottom:14px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 20px}
+.toc-group-title{display:block;font-size:15px;font-weight:800;color:#fef08a;text-decoration:none;margin-bottom:6px;line-height:1.4}
+.toc-sublist{list-style:none;margin:0;padding:0 0 0 10px;border-left:2px solid rgba(255,255,255,.35);display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:4px 6px}
+.toc-sublist a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;display:block;padding:2px 5px;border-radius:4px}
+.toc-sublist a:hover{background:rgba(255,255,255,.2)}
+.module-title,.topic-card{scroll-margin-top:72px}
+.module-title{font-size:19.5px;font-weight:800;margin:36px 0 18px;padding:12px 18px;background:var(--mod-bg);color:#fff;border-left:6px solid #fbbf24;border-radius:8px}
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.topic-header{font-size:18.5px;font-weight:800;margin:0 0 14px;color:var(--primary);border-bottom:2px dashed var(--border);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.page-badge{font-size:12.5px;font-weight:700;color:var(--subtext-color);background:var(--bg);padding:2px 10px;border-radius:999px;border:1px solid var(--border)}
+.prob-text,.flex-text{font-size:15.5px;line-height:1.85}
+.flex-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.flex-text{flex:1 1 460px}
+.flex-svg{flex:0 0 auto;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px}
+.flex-svg svg{display:block;margin:0 auto}
+.flex-svg svg text{paint-order:stroke;stroke:var(--svg-halo,#ffffff);stroke-width:3px;stroke-linejoin:round}
+.sg{stroke:var(--svg-grid,#e2e8f0);stroke-width:1;fill:none}
+.sa{stroke:var(--svg-stroke,#334155);stroke-width:1.4;fill:none}
+.saf{fill:var(--svg-stroke,#334155)}
+.st{fill:var(--svg-stroke,#334155);font-weight:700}
+.svg-cap{font-size:11px;color:var(--subtext-color);text-align:center;margin-top:2px}
+.hl-blue{color:var(--hl-blue);font-weight:700}.hl-red{color:var(--hl-red);font-weight:700}
+.theorem-box{background:var(--reg-bg);border-left:6px solid var(--reg-bd);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+.example-box{background:var(--pro-bg);border-left:6px solid var(--pro-bd);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+.tip-box{background:var(--tip-bg);border:2px solid var(--tip-bd);border-left:8px solid var(--tip-bd);padding:13px 16px;border-radius:8px;margin:14px 0}
+.ans-tag{background:var(--ans-bg);border:1.5px solid var(--ans-bd);padding:6px 15px;border-radius:6px;font-weight:700;display:inline-block;margin-top:6px;font-size:15.5px}
+.box-title{font-weight:800;margin-bottom:6px;display:block;font-size:16px}
+.back-to-top{position:fixed;right:20px;bottom:22px;background:#1e3a8a;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:999}
+@media print{
+  body,body.dark-mode{padding:0;background:#fff!important;color:#000!important;--svg-stroke:#000;--svg-grid:#cbd5e1;--svg-halo:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .toolbar,.back-to-top{display:none!important}
+  .header-card,.module-title,.toc-card{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none!important}
+  .header-card p,.toc-main-header,.toc-group-title,.toc-sublist a{color:#000!important}
+  .topic-card{page-break-inside:auto;border:1px solid #000;box-shadow:none;background:#fff!important}
+  .theorem-box,.example-box{page-break-inside:auto}
+  .tip-box{border:3px solid #000!important;border-left:10px solid #000!important;page-break-inside:avoid}
+  .ans-tag{border:3px double #000!important;page-break-inside:avoid}
+  strong,.hl-blue,.hl-red{font-weight:700;text-decoration:none!important}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="document.getElementById('top-index').scrollIntoView({behavior:'smooth'})">📑 回到索引</button>
+  <button onclick="setTheme(false)">📄 預設好讀</button>
+  <button onclick="setTheme(true)">🌙 護眼暗色</button>
+  <button onclick="printDoc()">🖨️ 立即列印 (Ctrl+P)</button>
+</div>
+<div class="container">
+  <div class="header-card">
+    <h1>第三章 積分：歷屆學測及指考試題 完整詳解與精準圖解</h1>
+    <p>100% 完整對應中叢第五冊 p.3-25 ～ p.3-45（85自然組～115數甲，第 1 題 ～ 第 45 題，共 45 題）｜17 幅精準坐標 SVG 圖解 ＋ 學霸秒殺與驗算</p>
+  </div>
+  <nav id="top-index" class="toc-card" aria-label="歷屆試題快速索引">
+    <div class="toc-main-header">歷屆學測及指考試題（快速跳轉索引｜共 45 題）</div>
+    <div class="toc-grid">
+      <div>
+        <a href="#mod-1" class="toc-group-title">一、歷屆試題（85～96 年）：微積分基礎與極值積分應用</a>
+        <ul class="toc-sublist"><li><a href="#q1">第 1 題 (p.3-25)</a></li><li><a href="#q2">第 2 題 (p.3-25)</a></li><li><a href="#q3">第 3 題 (p.3-25)</a></li><li><a href="#q4">第 4 題 (p.3-26)</a></li><li><a href="#q5">第 5 題 (p.3-26)</a></li><li><a href="#q6">第 6 題 (p.3-26)</a></li><li><a href="#q7">第 7 題 (p.3-27)</a></li><li><a href="#q8">第 8 題 (p.3-27)</a></li><li><a href="#q9">第 9 題 (p.3-27)</a></li><li><a href="#q10">第 10 題 (p.3-28)</a></li></ul>
+      </div>
+      <div>
+        <a href="#mod-2" class="toc-group-title">二、歷屆試題（97～101 年）：反曲點、切線面積與微積分基本定理</a>
+        <ul class="toc-sublist"><li><a href="#q11">第 11 題 (p.3-28)</a></li><li><a href="#q12">第 12 題 (p.3-28)</a></li><li><a href="#q13">第 13 題 (p.3-29)</a></li><li><a href="#q14">第 14 題 (p.3-29)</a></li><li><a href="#q15">第 15 題 (p.3-29)</a></li><li><a href="#q16">第 16 題 (p.3-30)</a></li><li><a href="#q17">第 17 題 (p.3-30)</a></li><li><a href="#q18">第 18 題 (p.3-30)</a></li><li><a href="#q19">第 19 題 (p.3-31)</a></li><li><a href="#q20">第 20 題 (p.3-31)</a></li><li><a href="#q21">第 21 題 (p.3-31)</a></li></ul>
+      </div>
+      <div>
+        <a href="#mod-3" class="toc-group-title">三、歷屆試題（102～107 年）：多項式圖形、黎曼和與立體極值</a>
+        <ul class="toc-sublist"><li><a href="#q22">第 22 題 (p.3-32)</a></li><li><a href="#q23">第 23 題 (p.3-32)</a></li><li><a href="#q24">第 24 題 (p.3-33)</a></li><li><a href="#q25">第 25 題 (p.3-33)</a></li><li><a href="#q26">第 26 題 (p.3-33)</a></li><li><a href="#q27">第 27 題 (p.3-34)</a></li><li><a href="#q28">第 28 題 (p.3-34)</a></li><li><a href="#q29">第 29 題 (p.3-34)</a></li><li><a href="#q30">第 30 題 (p.3-35)</a></li><li><a href="#q31">第 31 題 (p.3-35)</a></li><li><a href="#q32">第 32 題 (p.3-36)</a></li></ul>
+      </div>
+      <div>
+        <a href="#mod-4" class="toc-group-title">四、歷屆試題（108～115 年）：近年數甲綜合題組與高階應用</a>
+        <ul class="toc-sublist"><li><a href="#q33">第 33 題 (p.3-36)</a></li><li><a href="#q34">第 34 題 (p.3-37)</a></li><li><a href="#q35">第 35 題 (p.3-37)</a></li><li><a href="#q36">第 36 題 (p.3-38)</a></li><li><a href="#q37">第 37 題 (p.3-38)</a></li><li><a href="#q38">第 38 題 (p.3-38)</a></li><li><a href="#q39">第 39 題 (p.3-39)</a></li><li><a href="#q40">第 40 題 (p.3-40)</a></li><li><a href="#q41">第 41 題 (p.3-40)</a></li><li><a href="#q42">第 42 題 (p.3-41)</a></li><li><a href="#q43">第 43 題 (p.3-42)</a></li><li><a href="#q44">第 44 題 (p.3-43)</a></li><li><a href="#q45">第 45 題 (p.3-44)</a></li></ul>
+      </div>
+    </div>
+  </nav>
+<div id="mod-1" class="module-title">一、歷屆試題（85～96 年）：微積分基礎與極值積分應用（p.3-25 ～ p.3-28 第 1 題 ～ 第 10 題）</div>
+<div id="q1" class="topic-card">
+<div class="topic-header"><span>第 1 題：導數定義與極限求值 『85自然組』</span><span class="page-badge">中叢 p.3-25</span></div>
+<div class="prob-text">1. 若多項式 $f(x)$ 滿足 $f(1)=0$ 及 $f'(1)=-15$，則 $\d\lim_{h\to 0}\frac{f(1+h)}{3h} =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。 &nbsp;&nbsp; 『85自然組』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>因為 $f(1)=0$，無中生有將分子改寫為 $f(1+h)-f(1)$，湊出導數定義 $f'(1)=\d\lim_{h\to 0}\frac{f(1+h)-f(1)}{h}$：
+        \[ \lim_{h\to 0}\frac{f(1+h)}{3h} = \frac{1}{3}\lim_{h\to 0}\frac{f(1+h)-f(1)}{h} = \frac{1}{3}f'(1) = \frac{1}{3}(-15) = \color{#dc2626}{-5} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>羅必達法則 2 秒驗算：</strong>$\d \frac{0}{0}$ 型對 $h$ 微分得 $\d\lim_{h\to 0}\frac{f'(1+h)}{3} = \frac{f'(1)}{3} = -5$！</div>
+<span class="ans-tag">答：$-5$</span>
+</div>
+<div id="q2" class="topic-card">
+<div class="topic-header"><span>第 2 題：二次多項式條件與定積分求兩根 『85自然組』</span><span class="page-badge">中叢 p.3-25</span></div>
+<div class="prob-text">2. 設二次多項式 $f(x)$ 滿足 $5f'(1)=2f(2)$，及 $\d\int_0^1 f(x)dx=0$，若 $f(x)=0$ 的兩個根為 $\alpha,\beta$，而 $\alpha \lt \beta$，則數對 $(\alpha,\beta) =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。 &nbsp;&nbsp; 『85自然組』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>設 $f(x)=a(x^2+bx+c)$（$a\neq 0$），則 $f'(x)=a(2x+b)$。兩條件均為齊次線性條件，故可直接消去 $a$：<br>
+        <strong>1. 由 $5f'(1)=2f(2)$：</strong>
+        \[ 5(2+b) = 2(4+2b+c) \implies 10+5b = 8+4b+2c \implies b = 2c-2 \]
+        <strong>2. 由 $\d\int_0^1 f(x)dx = 0$：</strong>
+        \[ \int_0^1 (x^2+bx+c)dx = \frac{1}{3} + \frac{b}{2} + c = 0 \implies 2 + 3b + 6c = 0 \]
+        將 $b=2c-2$ 代入：$2 + 3(2c-2) + 6c = 0 \implies 12c = 4 \implies c = \d\frac{1}{3}$，進而 $b = -\d\frac{4}{3}$。<br>
+        <strong>3. 解方程式 $f(x)=0$：</strong>
+        \[ x^2 - \frac{4}{3}x + \frac{1}{3} = 0 \implies (3x-1)(x-1) = 0 \implies x = \frac{1}{3} \text{ 或 } 1 \]
+        因為 $\alpha \lt \beta$，故 $(\alpha,\beta) = \color{#dc2626}{\left(\d\frac{1}{3}, 1\right)}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>代回驗算：</strong>令 $\d f(x)=(x-\frac{1}{3})(x-1)=x^2-\frac{4}{3}x+\frac{1}{3}$，則 $\d 5f'(1)=5(\frac{2}{3})=\frac{10}{3}$，$\d 2f(2)=2(\frac{5}{3})=\frac{10}{3}$，且 $\d \int_0^1 f(x)dx=\frac{1}{3}-\frac{2}{3}+\frac{1}{3}=0$，完全吻合！</div>
+<span class="ans-tag">答：$\left(\d\frac{1}{3},1\right)$</span>
+</div>
+<div id="q3" class="topic-card">
+<div class="topic-header"><span>第 3 題：微積分基本定理與單位圓面積函數導數 『88自然組』</span><span class="page-badge">中叢 p.3-25</span></div>
+<div class="flex-row"><div class="flex-text">3. 令 $f(x)$ 表下圖單位圓內斜線部分的面積，$0 \lt x \lt 1$，則 $f'(x)=$ ？ &nbsp;&nbsp; 『88自然組』<br>
+        (1) $\d \sqrt{1-x^2}$ &nbsp;&nbsp; (2) $\d -\sqrt{1-x^2}$ &nbsp;&nbsp; (3) $\d 2\sqrt{1-x^2}$ &nbsp;&nbsp; (4) $\d -2\sqrt{1-x^2}$ &nbsp;&nbsp; (5) $\pi$</div><div class="flex-svg"><svg width="215" height="190" viewBox="0 0 215 190"><polygon fill="rgba(37,99,235,0.28)" points="108,39 110,39 111,39 113,39 114,40 116,40 118,40 119,40 121,41 122,41 124,42 125,42 127,43 128,43 130,44 131,44 133,45 133,144 131,144 130,145 128,146 127,146 125,147 124,147 122,148 121,148 119,148 118,149 116,149 114,149 113,149 111,149 110,149 108,149"/><path class="sa" d="M29,94H195M108,171V13"/><polygon class="saf" points="199,94 193,91 193,97"/><polygon class="saf" points="108,9 105,15 111,15"/><text x="194" y="107" class="st" font-size="10">x</text><text x="114" y="17" class="st" font-size="10">y</text><text x="104" y="105" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="163,94 163,89 162,83 161,77 159,72 156,67 153,62 149,58 145,53 141,50 136,47 131,44 125,42 120,40 114,40 108,39 102,40 97,40 91,42 86,44 81,47 76,50 71,53 67,58 64,62 61,67 58,72 56,77 54,83 53,89 53,94 53,100 54,106 56,111 58,117 61,122 64,127 67,131 71,135 76,139 81,142 86,145 91,147 97,148 102,149 108,149 114,149 120,148 125,147 131,145 136,142 141,139 145,135 149,131 153,127 156,122 159,117 161,111 162,106 163,100 163,94"/><line x1="133" y1="144" x2="133" y2="45" stroke="#dc2626" stroke-width="1.8"/><text x="133" y="106" class="st" font-size="9" text-anchor="middle">x</text><text x="163" y="106" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M133,92v5M163,92v5"/><text x="120" y="75" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">f(x)</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>單位圓方程式為 $x^2+y^2=1$，對任一 $t\in [0,1]$，上半圓為 $\d y=\sqrt{1-t^2}$，下半圓為 $\d y=-\sqrt{1-t^2}$，垂直弦長為 $\d 2\sqrt{1-t^2}$。<br>
+        故斜線區域面積可表為定積分：
+        \[ f(x) = \int_0^x 2\sqrt{1-t^2}\,dt \]
+        由微積分第一基本定理，兩邊對 $x$ 微分立即得：
+        \[ f'(x) = \color{#dc2626}{2\sqrt{1-x^2}} \]
+        故選 <strong>(3)</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>幾何直覺 3 秒秒殺：</strong>當 $x$ 增加極小寬度 $\Delta x$ 時，面積增量 $\d \Delta f \approx \text{右邊界垂直弦長}\times \Delta x = 2\sqrt{1-x^2}\cdot\Delta x$，故導數 $f'(x)$ 直接就是右邊界高度 $\d 2\sqrt{1-x^2}$！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>切勿忘記圓在 $x$ 軸上下對稱，整條弦長是上半圓高度的 <strong>2 倍</strong>，以免誤選 (1)。</div>
+<span class="ans-tag">答：(3)</span>
+</div>
+<div id="q4" class="topic-card">
+<div class="topic-header"><span>第 4 題：三次曲線與切線所圍面積反求係數 『89自然組』</span><span class="page-badge">中叢 p.3-26</span></div>
+<div class="flex-row"><div class="flex-text">4. 設曲線 $y=x^3+ax^2+bx+c$ 之圖形(如下圖)，且與 $y=0$ 在原點相切。若此切線與曲線所圍的區域的面積為 $3$，試求常數 $a$、$b$、$c$ 之值。 &nbsp;&nbsp; 『89自然組』</div><div class="flex-svg"><svg width="225" height="185" viewBox="0 0 225 185"><path class="sg" d="M114,20V161M158,20V161M25,135H207M25,58H207"/><polygon fill="rgba(37,99,235,0.22)" points="69,84 69,84 74,85 78,86 83,89 88,93 92,97 97,102 101,107 106,112 110,117 115,122 119,127 124,131 128,135 133,138 137,139 142,140 146,139 151,137 155,133 160,128 165,120 169,110 174,99 178,84 178,84"/><path class="sa" d="M20,84H214M69,166V13"/><polygon class="saf" points="218,84 212,81 212,87"/><polygon class="saf" points="69,9 66,15 72,15"/><text x="213" y="97" class="st" font-size="10">x</text><text x="75" y="17" class="st" font-size="10">y</text><text x="65" y="95" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="36,130 40,118 45,108 49,99 54,93 58,89 62,86 67,84 71,84 75,85 80,87 84,90 89,94 93,98 97,103 102,108 106,113 111,118 115,122 119,127 124,131 128,135 132,137 137,139 141,140 146,139 150,138 154,134 159,130 163,123 167,114 172,104 176,91 181,75 185,57 189,37 194,14"/><text x="178" y="96" class="st" font-size="9" text-anchor="middle">√6</text><path class="sa" d="M178,82v5"/><circle cx="69" cy="84" r="3" fill="#dc2626"/><circle cx="178" cy="84" r="3" fill="#16a34a"/><text x="147" y="46" fill="#2563eb" font-size="8.5" font-weight="700" text-anchor="middle">y=x³+ax²+bx+c</text><text x="134" y="112" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">面積=3</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>步驟一：利用「與 $y=0$ 在原點相切」求 $b, c$</strong><br>
+        曲線過原點 $(0,0) \implies c=0$；切線為 $y=0$（斜率 $0$）$\implies y'(0)=b=0$。<br>
+        故曲線化簡為 $y=x^3+ax^2 = x^2(x+a)$，與 $x$ 軸另交於 $x=-a$。由原圖知該交點位於 $x$ 軸正向，故 $-a \gt 0 \implies a \lt 0$。<br>
+        <strong>步驟二：由所圍面積為 $3$ 求 $a$</strong><br>
+        在 $[0,-a]$ 上曲線位於 $x$ 軸下方（$y\le 0$），故面積為：
+        \[ A = \int_0^{-a} \bigl(-(x^3+ax^2)\bigr)\,dx = \left[-\frac{x^4}{4}-\frac{a x^3}{3}\right]_0^{-a} = -\frac{a^4}{4} + \frac{a^4}{3} = \frac{a^4}{12} = 3 \]
+        \[ \implies a^4 = 36 \implies a^2 = 6 \implies \color{#dc2626}{a = -\sqrt{6}} \text{（因 } a \lt 0 \text{）} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>十二分之一公式秒殺：</strong>$A = \d\frac{|1|}{12}(-a-0)^4 = \frac{a^4}{12} = 3 \implies a^4=36$，由圖知交點在右半軸（$-a\gt 0$），立得 $\d a=-\sqrt{6}$！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>別忽略原圖位置！若忘記從圖形判斷另一交點在 $x$ 軸正向，就會多寫出 $\d a=+\sqrt{6}$。</div>
+<span class="ans-tag">答：$\d -\sqrt{6}$ 、 $0$ 、 $0$</span>
+</div>
+<div id="q5" class="topic-card">
+<div class="topic-header"><span>第 5 題：拋物線、直線與 x 軸所圍區域面積 『90自然組』</span><span class="page-badge">中叢 p.3-26</span></div>
+<div class="flex-row"><div class="flex-text">5. 求拋物線 $y=x(2-x)$ 與直線 $y=x$ 與 $x$ 軸所圍之區域面積。 &nbsp;&nbsp; 『90自然組』</div><div class="flex-svg"><svg width="220" height="180" viewBox="0 0 220 180"><path class="sg" d="M114,20V156M175,20V156M27,69H200"/><polygon fill="rgba(37,99,235,0.22)" points="52,131 52,131 58,125 64,119 70,113 76,107 83,100 89,94 95,88 101,82 107,76 114,69 114,131"/><polygon fill="rgba(220,38,38,0.20)" points="114,131 114,69 117,70 120,70 124,71 127,73 131,74 134,76 138,79 141,82 144,85 148,89 151,93 155,97 158,102 162,107 165,112 168,118 172,125 175,131 175,131"/><path class="sa" d="M22,131H207M52,161V13"/><polygon class="saf" points="211,131 205,128 205,134"/><polygon class="saf" points="52,9 49,15 55,15"/><text x="206" y="144" class="st" font-size="10">x</text><text x="58" y="17" class="st" font-size="10">y</text><text x="48" y="142" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="42,151 47,140 53,130 58,120 63,111 68,103 73,96 78,90 83,84 88,80 93,76 98,73 103,71 108,70 114,69 119,70 124,71 129,73 134,76 139,80 144,84 149,90 154,96 159,103 164,111 169,120 174,130 180,140 185,151"/><line x1="39" y1="144" x2="154" y2="29" stroke="#dc2626" stroke-width="2.0"/><line x1="114" y1="131" x2="114" y2="69" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,2"/><text x="114" y="143" class="st" font-size="9" text-anchor="middle">1</text><text x="175" y="143" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M114,129v5M175,129v5"/><text x="46" y="72" class="st" font-size="9" text-anchor="end">1</text><path class="sa" d="M49,69h5"/><circle cx="114" cy="69" r="3" fill="#16a34a"/><text x="141" y="35" fill="#dc2626" font-size="9.0" font-weight="700" text-anchor="middle">y=x</text><text x="163" y="76" fill="#2563eb" font-size="8.6" font-weight="700" text-anchor="middle">y=x(2-x)</text></svg><div class="svg-cap">（輔助示意圖；兩軸單位長 1:1）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先求交點：$x(2-x)=x \implies x(1-x)=0 \implies x=0$ 或 $1$（交於 $(0,0)$ 與 $(1,1)$）；拋物線與 $x$ 軸交於 $(0,0)$ 與 $(2,0)$。<br>
+        由右圖可知，拋物線、直線 $y=x$ 與 $x$ 軸所圍成的有界區域被 $x=1$ 分成左右兩塊：<br>
+        • 左塊 $[0,1]$：上界 $y=x$、下界 $x$ 軸，面積為直角三角形 $\d\frac{1}{2}\times 1\times 1 = \frac{1}{2}$。<br>
+        • 右塊 $[1,2]$：上界 $y=2x-x^2$、下界 $x$ 軸，面積為：
+        \[ \int_1^2 (2x-x^2)\,dx = \left[x^2 - \frac{x^3}{3}\right]_1^2 = \left(4-\frac{8}{3}\right) - \left(1-\frac{1}{3}\right) = \frac{4}{3} - \frac{2}{3} = \frac{2}{3} \]
+        總面積 $= \d\frac{1}{2} + \frac{2}{3} = \color{#dc2626}{\frac{7}{6}}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>扣減法秒殺：</strong>整塊拋物線與 $x$ 軸圍成的總面積 $= \d\frac{1}{6}(2-0)^3 = \frac{4}{3}$，減去 $y=x$ 上方的拋物線弓形面積 $= \d\frac{1}{6}(1-0)^3 = \frac{1}{6}$，立刻得 $\d\frac{4}{3}-\frac{1}{6} = \frac{7}{6}$！</div>
+<span class="ans-tag">答：$\d\frac{7}{6}$</span>
+</div>
+<div id="q6" class="topic-card">
+<div class="topic-header"><span>第 6 題：由三次函數圖形與反曲點判別導函數 『99數甲』</span><span class="page-badge">中叢 p.3-26</span></div>
+<div class="flex-row"><div class="flex-text">6. 設 $f(x)$ 為實係數三次多項式，右圖所示為函數 $y=f(x)$ 的圖形，其中 $(5,f(5))$ 為反曲點。試問 $f(x)$ 的導函數 $f'(x)$ 可能為下列哪一個選項？ &nbsp;&nbsp; 『99數甲』<br>
+        (1) $(x-5)^2-1$ &nbsp;&nbsp; (2) $(x-5)^2+1$ &nbsp;&nbsp; (3) $(x-5)^2$ &nbsp;&nbsp; (4) $-(x-5)^2+1$ &nbsp;&nbsp; (5) $-(x-5)^2-1$</div><div class="flex-svg"><svg width="225" height="180" viewBox="0 0 225 180"><path class="sa" d="M20,146H214M34,161V13"/><polygon class="saf" points="218,146 212,143 212,149"/><polygon class="saf" points="34,9 31,15 37,15"/><text x="213" y="159" class="st" font-size="10">x</text><text x="40" y="17" class="st" font-size="10">y</text><text x="30" y="157" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="56,159 60,151 64,144 68,137 72,131 76,126 80,121 84,116 88,113 93,109 97,106 101,104 105,101 109,99 113,97 117,96 121,94 125,92 129,91 133,89 137,87 141,85 145,83 150,81 154,78 158,75 162,72 166,68 170,64 174,59 178,54 182,47 186,41 190,33 194,25"/><line x1="125" y1="146" x2="125" y2="92" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,2"/><text x="125" y="158" class="st" font-size="9" text-anchor="middle">5</text><path class="sa" d="M125,144v5"/><circle cx="125" cy="92" r="3.2" fill="#dc2626"/><text x="165" y="40" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">y=f(x)</text><text x="129" y="107" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="start">反曲點(5,f(5))</text></svg><div class="svg-cap">（原題示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由圖形判讀三個關鍵性質：<br>
+        1. <strong>整體趨勢：</strong>$x\to +\infty$ 時 $f(x)\to +\infty$，且全圖嚴格遞增，故 $f(x)$ 首項係數為正 $\implies f'(x)$ 開口向上（排除 (4)(5)）。<br>
+        2. <strong>反曲點在 $x=5$：</strong>$f''(5)=0 \implies$ 拋物線 $y=f'(x)$ 的頂點在 $x=5$。<br>
+        3. <strong>反曲點處切線斜率為正：</strong>圖中在 $x=5$ 處並非水平切線，而是有明顯正向斜率，即 $f'(5) \gt 0$，且全圖嚴格遞增無極值 $\implies f'(x) \gt 0$ 恆成立。<br>
+        檢驗各選項在 $x=5$ 之值：僅 <strong>(2) $(x-5)^2+1$</strong> 滿足開口向上且 $f'(5)=1\gt 0$，故選 <strong>(2)</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>速刪法：</strong>遞增 $\Rightarrow f'(x)\ge 0$ 恆成立（刪 (1)(4)(5)）；在 $x=5$ 處切線非水平 $\Rightarrow f'(5)\neq 0$（刪 (3)），3 秒鎖定 <strong>(2)</strong>！</div>
+<span class="ans-tag">答：(2)</span>
+</div>
+<div id="q7" class="topic-card">
+<div class="topic-header"><span>第 7 題：多項式恆正與重根導數性質（多選） 『93數甲』</span><span class="page-badge">中叢 p.3-27</span></div>
+<div class="prob-text">7. 已知整係數多項式 $f(x)$ 滿足 $f(2)=f(4)=f(6)=0$，而且除了 $x=2$、$4$、$6$ 之外，$f(x)$ 的函數值恆正。下列選項有哪些必定是正確的？ &nbsp;&nbsp; 『93數甲』<br>
+        (1) $f(x)$ 的次數至少為 $6$<br>
+        (2) $f(x)$ 的次數為奇數<br>
+        (3) $f(1)$ 為奇數<br>
+        (4) $f'(4)=0$</div>
+<div class="tip-box"><span class="box-title">⚠️ 【核心定理：相切不穿透定理】</span>當多項式在某個根的值為 $0$，且在其左右兩側符號「不改變」（本題為恆正），代表圖形在此<strong>「觸底反彈（相切）」</strong>；對應代數上，該根的重數必為<strong>偶數次（至少 2 重根）</strong>！</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>故可寫為 $f(x)=(x-2)^{2m}(x-4)^{2n}(x-6)^{2k} Q(x)$，其中 $m,n,k\ge 1$ 且 $Q(x)$ 為恆正的整係數多項式（次數必為偶數）。<br>
+        • <strong>(1) 正確：</strong>次數至少為 $2+2+2=6$。<br>
+        • <strong>(2) 錯誤：</strong>因為 $x\to\pm\infty$ 時 $f(x)\to +\infty$，次數必為<strong>偶數</strong>。<br>
+        • <strong>(3) 錯誤：</strong>反例 $f(x)=2(x-2)^2(x-4)^2(x-6)^2$，此時 $f(1)$ 為偶數。<br>
+        • <strong>(4) 正確：</strong>$x=4$ 為 $f(x)$ 的至少二重根（亦為局部極小值點），切線必水平，故 $f'(4)=0$。</div>
+<span class="ans-tag">答：(1)(4)</span>
+</div>
+<div id="q8" class="topic-card">
+<div class="topic-header"><span>第 8 題：五次多項式的極限、導數與圖形交點（多選） 『95數甲』</span><span class="page-badge">中叢 p.3-27</span></div>
+<div class="prob-text">8. 考慮多項式函數 $f(x)=x^5+2x^4-x^3-5x^2+3$，試問以下哪些選項是正確的？ &nbsp;&nbsp; 『95數甲』<br>
+        (1) $\d\lim_{k\to\infty}\frac{f(k)}{f(k+100)}=0$（$k$ 為正整數）<br>
+        (2) $\d\lim_{x\to 1}\frac{f(x)-f(1)}{x-1}=0$<br>
+        (3) 函數 $f$ 在區間 $\left[\d\frac{1}{2},1\right]$ 遞增<br>
+        (4) 若 $x\ge 0$，則 $f(x)\ge 0$<br>
+        (5) 在坐標平面上 $y=f(x)$ 的圖形與直線 $y=3$ 恰有兩個交點</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先求導函數並因式分解：
+        \[ f'(x) = 5x^4+8x^3-3x^2-10x = x(5x^3+8x^2-3x-10) = x(x-1)(5x^2+13x+10) \]
+        注意到二次式 $5x^2+13x+10$ 的判別式 $\Delta = 169-200 = -31 \lt 0$，故恆正！因此 $f'(x)$ 的正負號完全由 $x(x-1)$ 決定：<br>
+        • $x\lt 0$：$f'(x)\gt 0$（遞增）；$0\lt x\lt 1$：$f'(x)\lt 0$（遞減）；$x\gt 1$：$f'(x)\gt 0$（遞增）。<br>
+        • 極大值 $f(0)=3$；極小值 $f(1)=1+2-1-5+3=0$。<br>
+        逐項判斷：<br>
+        • <strong>(1) 錯誤：</strong>分子分母皆為首項 $k^5$ 的五次式，極限值為 $\d\frac{1}{1}=1 \neq 0$。<br>
+        • <strong>(2) 正確：</strong>即導數 $f'(1)=0$。<br>
+        • <strong>(3) 錯誤：</strong>在 $[0,1]$ 上 $f'(x)\le 0$，應為<strong>遞減</strong>。<br>
+        • <strong>(4) 正確：</strong>在 $x\ge 0$ 上最小值發生在 $x=1$ 處，且 $f(1)=0$，故恆有 $f(x)\ge 0$。<br>
+        • <strong>(5) 正確：</strong>解 $f(x)=3 \implies x^2(x^3+2x^2-x-5)=0$。因 $f$ 在 $(-\infty,0]$ 遞增至 $3$、$[0,1]$ 遞減至 $0$、$[1,+\infty)$ 遞增至 $+\infty$，故 $y=3$ 與圖形恰切於 $(0,3)$ 並於 $x\gt 1$ 另交於一點，共恰有 <strong>2 個交點</strong>！</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>(5) 快速確認：</strong>在 $x=0$ 是極大值 $3$（切點，算 1 個交點），$x\lt 0$ 嚴格小於 $3$，$x\gt 1$ 從 $0$ 單調衝向 $+\infty$ 必與 $y=3$ 再交 1 次，合計 2 個交點！</div>
+<span class="ans-tag">答：(2)(4)(5)</span>
+</div>
+<div id="q9" class="topic-card">
+<div class="topic-header"><span>第 9 題：嚴格遞增三次函數的極值、對稱性與面積（多選） 『96數甲』</span><span class="page-badge">中叢 p.3-27</span></div>
+<div class="prob-text">9. 考慮坐標平面上函數 $y=x^3+2x+3$ 的圖形($x$ 為任意實數)，試問下列哪些選項是正確的？ &nbsp;&nbsp; 『96數甲』<br>
+        (1) 圖形有最高點，也有最低點<br>
+        (2) 圖形有水平切線<br>
+        (3) 圖形與任一水平直線恰有一交點<br>
+        (4) 若 $(a,b)$ 在圖形上，則 $(-a,-b+6)$ 也在圖形上<br>
+        (5) 圖形與三直線 $x=0, x=1, y=0$ 所圍成的區域之面積大於 $4$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>令 $f(x)=x^3+2x+3$，微分得 $f'(x)=3x^2+2 \ge 2 \gt 0$ 恆成立，故 $f(x)$ 在 $\mathbb{R}$ 上<strong>嚴格遞增</strong>且值域為 $(-\infty,+\infty)$。<br>
+        • <strong>(1) 錯誤：</strong>值域無界，既無最高點也無最低點。<br>
+        • <strong>(2) 錯誤：</strong>$f'(x)=3x^2+2\ge 2$，切線斜率永不為 $0$，無水平切線。<br>
+        • <strong>(3) 正確：</strong>嚴格遞增且值域為全體實數，與任一水平線 $y=k$ 恰交於一點。<br>
+        • <strong>(4) 正確：</strong>$f(-a)=(-a)^3+2(-a)+3 = -(a^3+2a+3)+6 = -b+6$（圖形關於反曲點 $(0,3)$ 點對稱）。<br>
+        • <strong>(5) 正確：</strong>在 $[0,1]$ 上 $f(x)\gt 0$，所圍面積為：
+        \[ \int_0^1 (x^3+2x+3)\,dx = \left[\frac{x^4}{4}+x^2+3x\right]_0^1 = \frac{1}{4}+1+3 = \frac{17}{4} = 4.25 \gt 4 \]</div>
+<span class="ans-tag">答：(3)(4)(5)</span>
+</div>
+<div id="q10" class="topic-card">
+<div class="topic-header"><span>第 10 題：無蓋正方形底長方體紙盒最大容量 『96數甲』</span><span class="page-badge">中叢 p.3-28</span></div>
+<div class="prob-text">10. 張師傅想為公司設計底面為正方形且沒有蓋子的一個長方體紙盒，裡面白色，外面灰色。在灰色部分的面積為 $432$ 平方公分的限制之下，為了使紙盒的容量達到最大，他應將此無蓋長方體紙盒的底面每邊邊長設計為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 公分。 &nbsp;&nbsp; 『96數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>設無蓋紙盒底面正方形邊長為 $x$ 公分，高為 $h$ 公分（$x,h\gt 0$）。<br>
+        <strong>1. 外表面積（灰色面積）限制：</strong>
+        \[ x^2 + 4xh = 432 \implies h = \frac{432-x^2}{4x} \]
+        <strong>2. 體積函數 $V(x)$ 微分求極大值：</strong>
+        \[ V(x) = x^2 h = \frac{432x - x^3}{4} \implies V'(x) = \frac{432 - 3x^2}{4} = 0 \implies 3x^2 = 432 \implies x^2 = 144 \implies \color{#dc2626}{x = 12} \]
+        當 $0\lt x\lt 12$ 時 $V'(x)\gt 0$，$x\gt 12$ 時 $V'(x)\lt 0$，故 $x=12$ 公分時容量達最大。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／算幾不等式 10 秒解】</span>將表面積拆成「底面 $x^2$」＋「兩對側面 $2xh + 2xh$」三項：$\d 432 = x^2 + 2xh + 2xh \ge 3\sqrt[3]{4x^4h^2} = 3\sqrt[3]{4V^2}$，等號成立於三項相等，即 $x^2 = \d\frac{432}{3} = 144 \implies x = 12$！</div>
+<span class="ans-tag">答：$12$</span>
+</div>
+<div id="mod-2" class="module-title">二、歷屆試題（97～101 年）：反曲點、切線面積與微積分基本定理（p.3-28 ～ p.3-31 第 11 題 ～ 第 21 題）</div>
+<div id="q11" class="topic-card">
+<div class="topic-header"><span>第 11 題：由兩點函數值與切線斜率求三次多項式 『97數甲』</span><span class="page-badge">中叢 p.3-28</span></div>
+<div class="prob-text">11. 設 $P(x)$ 為三次實係數多項式函數，其圖形通過 $(1,3)$、$(-1,5)$ 兩點。若 $P(x)$ 的圖形在點 $(1,3)$ 的切線斜率為 $7$，而在點 $(-1,5)$ 的切線斜率為 $-5$，試求 $P(x)$。 &nbsp;&nbsp; 『97數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>設 $P(x)=ax^3+bx^2+cx+d$，則 $P'(x)=3ax^2+2bx+c$。代入四個條件：<br>
+        (1) $P(1) = a+b+c+d = 3$ &nbsp;&nbsp; (2) $P(-1) = -a+b-c+d = 5$<br>
+        (3) $P'(1) = 3a+2b+c = 7$ &nbsp;&nbsp; (4) $P'(-1) = 3a-2b+c = -5$<br>
+        <strong>奇偶項配對速解：</strong><br>
+        • (3)-(4)：$4b = 12 \implies b = 3$。<br>
+        • (3)+(4)：$6a+2c = 2 \implies 3a+c = 1$。<br>
+        • (1)-(2)：$2a+2c = -2 \implies a+c = -1$。<br>
+        聯立得 $2a = 2 \implies a = 1$，代回得 $c = -2$。<br>
+        • (1)+(2)：$2b+2d = 8 \implies b+d = 4 \implies d = 1$。<br>
+        故 $P(x) = \color{#dc2626}{x^3+3x^2-2x+1}$。</div>
+<span class="ans-tag">答：$x^3+3x^2-2x+1$</span>
+</div>
+<div id="q12" class="topic-card">
+<div class="topic-header"><span>第 12 題：四次多項式的雙反曲點與奇偶對稱性質（多選） 『98數甲』</span><span class="page-badge">中叢 p.3-28</span></div>
+<div class="prob-text">12. 設 $y=f(x)$ 是一個實係數四次多項式，其函數圖形在 $(-1,2)$ 和 $(1,2)$ 各有一個反曲點，且知在 $(-1,2)$ 和 $(1,2)$ 此函數圖形切線的斜率分別為 $1$ 和 $-1$，則下列哪些選項是正確的？ &nbsp;&nbsp; 『98數甲』<br>
+        (1) $x+1$ 是 $f''(x)$ 的因式<br>
+        (2) $f'(x)$ 的常數項不等於零<br>
+        (3) $f'(-x)=-f'(x)$<br>
+        (4) $f(x)$ 的首項係數是 $1$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>步驟一：由雙反曲點建立 $f''(x)$</strong><br>
+        因 $f(x)$ 為四次式，故 $f''(x)$ 為二次式，且在 $x=-1, 1$ 處為反曲點 $\implies f''(-1)=f''(1)=0$，可設：
+        \[ f''(x) = k(x+1)(x-1) = k(x^2-1) \quad (k\neq 0) \]
+        → <strong>(1) 正確</strong>。<br>
+        <strong>步驟二：積分求 $f'(x)$ 並代入切線斜率</strong>
+        \[ f'(x) = k\left(\frac{x^3}{3}-x\right) + c \]
+        代入 $f'(-1)=1$ 與 $f'(1)=-1$：
+        \[ \begin{cases} \frac{2}{3}k + c = 1 \\ -\frac{2}{3}k + c = -1 \end{cases} \implies c = 0,\quad k = \frac{3}{2} \]
+        故 $f'(x) = \d\frac{1}{2}x^3 - \frac{3}{2}x$：<br>
+        • <strong>(2) 錯誤：</strong>常數項 $c=0$。<br>
+        • <strong>(3) 正確：</strong>$f'(x)$ 僅含奇次項，滿足奇函數 $f'(-x)=-f'(x)$。<br>
+        • <strong>(4) 錯誤：</strong>再積分得 $f(x) = \d\frac{1}{8}x^4 - \frac{3}{4}x^2 + d$，首項係數為 $\d\frac{1}{8} \neq 1$。</div>
+<span class="ans-tag">答：(1)(3)</span>
+</div>
+<div id="q13" class="topic-card">
+<div class="topic-header"><span>第 13 題：四次多項式定積分最大值與對稱區間恆負證明 『98數甲』</span><span class="page-badge">中叢 p.3-29</span></div>
+<div class="flex-row"><div class="flex-text">13. 設四次多項式 $f(x)=x(1-x)(1+x^2)$<br>
+        (1) 選取積分區間 $a\le x\le b$，使得定積分 $\d\int_a^b f(x)dx$ 達到最大值，並求此最大值。<br>
+        (2) 設 $c\gt 0$，求證 $\d\int_{-c}^{c} f(x)dx$ 恆為負值。 &nbsp;&nbsp; 『98數甲』</div><div class="flex-svg"><svg width="225" height="180" viewBox="0 0 225 180"><path class="sg" d="M166,20V156M25,43H207"/><polygon fill="rgba(37,99,235,0.26)" points="83,63 83,63 87,59 90,56 94,53 98,51 102,48 105,46 109,44 113,42 117,41 121,39 124,38 128,38 132,37 136,37 139,38 143,39 147,41 151,43 154,47 158,51 162,56 166,63 166,63"/><path class="sa" d="M20,63H214M83,161V13"/><polygon class="saf" points="218,63 212,60 212,66"/><polygon class="saf" points="83,9 80,15 86,15"/><text x="213" y="76" class="st" font-size="10">x</text><text x="89" y="17" class="st" font-size="10">y</text><text x="79" y="74" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="35,158 40,141 44,127 49,115 54,104 59,95 64,86 68,79 73,73 78,68 83,63 87,59 92,55 97,51 102,48 106,46 111,43 116,41 121,39 126,38 130,37 135,37 140,38 145,40 149,43 154,47 159,52 164,59 168,68 173,80 178,94 183,110 188,130 192,154 197,181"/><text x="166" y="75" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M166,60v5"/><circle cx="83" cy="63" r="2.8" fill="#dc2626"/><circle cx="166" cy="63" r="2.8" fill="#dc2626"/><text x="124" y="30" fill="#dc2626" font-size="8.5" font-weight="700" text-anchor="middle">f(x)&gt;0 僅在 (0,1)</text><text x="124" y="52" fill="#2563eb" font-size="8.8" font-weight="700" text-anchor="middle">13/60</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 判別 $f(x)$ 的正負號：</strong><br>
+        因為 $1+x^2 \gt 0$ 恆成立，故 $f(x)$ 與 $x(1-x)$ 同號：僅在區間 <strong>$(0,1)$</strong> 上 $f(x)\gt 0$，其餘範圍皆 $\le 0$。<br>
+        要使定積分 $\d\int_a^b f(x)dx$ 達最大值，必須完整涵蓋所有正值區間且不包含任何負值區間，故取 <strong>$a=0,\; b=1$</strong>。<br>
+        展開 $f(x) = (x-x^2)(1+x^2) = x - x^2 + x^3 - x^4$，其最大值為：
+        \[ \int_0^1 (x - x^2 + x^3 - x^4)\,dx = \left[\frac{x^2}{2}-\frac{x^3}{3}+\frac{x^4}{4}-\frac{x^5}{5}\right]_0^1 = \frac{1}{2}-\frac{1}{3}+\frac{1}{4}-\frac{1}{5} = \frac{30-20+15-12}{60} = \color{#dc2626}{\frac{13}{60}} \]
+        <strong>(2) 奇偶函數對稱積分證明：</strong><br>
+        在對稱區間 $[-c, c]$ 上，奇次項 $x$ 與 $x^3$ 的定積分均為 $0$，僅保留偶次項 $-x^2-x^4$：
+        \[ \int_{-c}^{c} (x-x^2+x^3-x^4)\,dx = 2\int_0^c (-x^2-x^4)\,dx = -2\left(\frac{c^3}{3}+\frac{c^5}{5}\right) \]
+        因為 $c\gt 0$，故 $\d\frac{c^3}{3}+\frac{c^5}{5} \gt 0$，因此 $\d\int_{-c}^{c} f(x)dx \lt 0$ 恆成立，得證。</div>
+<span class="ans-tag">答：(1) $a=0$ 、 $b=1$ ； $\d\frac{13}{60}$ &nbsp;｜&nbsp; (2) 證明見詳解</span>
+</div>
+<div id="q14" class="topic-card">
+<div class="topic-header"><span>第 14 題：已知二階導函數與極值點反求一階導數值 『99數甲』</span><span class="page-badge">中叢 p.3-29</span></div>
+<div class="prob-text">14. 已知多項式 $f(x)$ 滿足 $f''(x)=8x+11$，且 $y=f(x)$ 在 $x=1$ 有局部極值，則 $f'(0) =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。 &nbsp;&nbsp; 『99數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>因為 $f(x)$ 在 $x=1$ 有局部極值，由費馬定理得 $f'(1)=0$。<br>
+        對 $f''(x)=8x+11$ 求反導函數：$f'(x)=4x^2+11x+C$。代入 $f'(1)=0$：
+        \[ 4(1)^2 + 11(1) + C = 0 \implies C = -15 \]
+        故 $f'(0) = C = \color{#dc2626}{-15}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>微積分基本定理秒算：</strong>$f'(1)-f'(0) = \d\int_0^1 (8x+11)dx = 4+11 = 15$，因 $f'(1)=0$，立得 $f'(0)=-15$！</div>
+<span class="ans-tag">答：$-15$</span>
+</div>
+<div id="q15" class="topic-card">
+<div class="topic-header"><span>第 15 題：三次奇函數反曲點、切線與有界區域面積 『99數甲』</span><span class="page-badge">中叢 p.3-29</span></div>
+<div class="flex-row"><div class="flex-text">15. 設 $f(x)=ax^3+bx^2+cx+d$ 為實係數三次多項式。已知原點 $(0,0)$ 為函數 $y=f(x)$ 的圖形之反曲點，且此圖形在原點的切線為 $y=-x$。<br>
+        (1) 試求 $b$、$c$、$d$。<br>
+        (2) 若 $a\gt 0$ 且 $y=f(x)$ 的圖形與直線 $y=0$ 所圍的有界區域面積為 $2$，試求 $a$。 『99數甲』</div><div class="flex-svg"><svg width="225" height="180" viewBox="0 0 225 180"><path class="sg" d="M46,20V156M186,20V156M25,126H207M25,50H207"/><polygon fill="rgba(37,99,235,0.22)" points="46,88 46,88 49,82 52,76 56,71 59,68 62,64 65,62 68,60 71,59 75,59 78,59 81,60 84,61 87,62 91,64 94,66 97,69 100,72 103,75 106,78 110,81 113,85 116,88 116,88"/><polygon fill="rgba(220,38,38,0.20)" points="116,88 116,88 119,91 122,95 126,98 129,101 132,104 135,107 138,110 141,112 145,114 148,115 151,116 154,117 157,117 161,117 164,116 167,114 170,112 173,108 176,105 180,100 183,94 186,88 186,88"/><path class="sa" d="M20,88H214M116,161V13"/><polygon class="saf" points="218,88 212,85 212,91"/><polygon class="saf" points="116,9 113,15 119,15"/><text x="213" y="101" class="st" font-size="10">x</text><text x="122" y="17" class="st" font-size="10">y</text><text x="112" y="99" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="34,122 38,107 43,95 47,85 52,77 57,70 61,65 66,62 70,60 75,59 79,59 84,61 89,63 93,66 98,70 102,74 107,78 111,83 116,88 121,93 125,98 130,102 134,106 139,110 143,113 148,115 153,117 157,117 162,116 166,114 171,111 175,106 180,99 185,91 189,81 194,69 198,54"/><line x1="64" y1="31" x2="168" y2="145" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3,2"/><text x="46" y="100" class="st" font-size="9" text-anchor="middle">-2</text><text x="186" y="100" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M46,86v5M186,86v5"/><text x="176" y="33" fill="#2563eb" font-size="9.0" font-weight="700" text-anchor="middle">y=ax³-x</text><text x="74" y="37" fill="#16a34a" font-size="8.4" font-weight="700" text-anchor="middle">切線 y=-x</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 由反曲點與原點切線求係數：</strong><br>
+        • 圖形過 $(0,0) \implies f(0)=d=0$。<br>
+        • $f'(x)=3ax^2+2bx+c$，原點切線為 $y=-x$（斜率 $-1$）$\implies f'(0)=c=-1$。<br>
+        • $f''(x)=6ax+2b$，原點為反曲點 $\implies f''(0)=2b=0 \implies b=0$。<br>
+        故 $b=0,\; c=-1,\; d=0$，即 $f(x)=ax^3-x$。<br>
+        <strong>(2) 由對稱面積求 $a$：</strong><br>
+        解 $ax^3-x=0 \implies x(ax^2-1)=0 \implies x=0,\; \pm\d\frac{1}{\sqrt{a}}$。因 $f(x)$ 為奇函數，左右兩塊區域面積相等，總面積為：
+        \[ 2\int_0^{1/\sqrt{a}} (x - ax^3)\,dx = 2\left[\frac{x^2}{2} - \frac{a x^4}{4}\right]_0^{1/\sqrt{a}} = 2\left(\frac{1}{2a} - \frac{1}{4a}\right) = \frac{1}{2a} = 2 \implies \color{#dc2626}{a = \frac{1}{4}} \]</div>
+<span class="ans-tag">答：(1) $b=0$ ， $c=-1$ ， $d=0$ &nbsp;｜&nbsp; (2) $a=\d\frac{1}{4}$</span>
+</div>
+<div id="q16" class="topic-card">
+<div class="topic-header"><span>第 16 題：由三次方程式實根個數表反推極小值範圍 『100數甲』</span><span class="page-badge">中叢 p.3-30</span></div>
+<div class="flex-row"><div class="flex-text">16. 設 $f$ 為實係數三次多項式函數。已知五個方程式的相異實根個數如表所述：<br>
+        <table style="border-collapse:collapse;margin:8px 0;font-size:14px"><tr><th style="border:1px solid var(--border);padding:4px 12px">方程式</th><th style="border:1px solid var(--border);padding:4px 12px">相異實根的個數</th></tr><tr><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$f(x)-20=0$</td><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$1$</td></tr><tr><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$f(x)-10=0$</td><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$3$</td></tr><tr><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$f(x)=0$</td><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$3$</td></tr><tr><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$f(x)+10=0$</td><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$1$</td></tr><tr><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$f(x)+20=0$</td><td style="border:1px solid var(--border);padding:3px 12px;text-align:center">$1$</td></tr></table>
+        關於 $f$ 的極小值 $\alpha$，試問下列哪一個選項是正確的？ &nbsp;&nbsp; 『100數甲』<br>
+        (1) $\alpha$ 不存在 &nbsp;&nbsp; (2) $-20 \lt \alpha \lt -10$ &nbsp;&nbsp; (3) $-10 \lt \alpha \lt 0$ &nbsp;&nbsp; (4) $0 \lt \alpha \lt 10$ &nbsp;&nbsp; (5) $10 \lt \alpha \lt 20$<br>
+        註：極小值是指相對極小值，或稱為局部極小值</div><div class="flex-svg"><svg width="225" height="185" viewBox="0 0 225 185"><line x1="31" y1="149" x2="201" y2="149" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><line x1="31" y1="120" x2="201" y2="120" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><line x1="31" y1="61" x2="201" y2="61" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><line x1="31" y1="32" x2="201" y2="32" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><path class="sa" d="M20,90H214M116,166V13"/><polygon class="saf" points="218,90 212,88 212,94"/><polygon class="saf" points="116,9 113,15 119,15"/><text x="213" y="104" class="st" font-size="10">x</text><text x="122" y="17" class="st" font-size="10">y</text><text x="112" y="102" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="43,72 47,61 52,52 56,46 60,41 64,37 69,35 73,34 77,35 81,36 86,39 90,43 94,47 98,52 103,57 107,63 111,69 115,75 119,81 124,87 128,93 132,98 136,103 141,108 145,111 149,114 153,116 158,117 162,117 166,116 170,113 175,108 179,102 183,94 187,84"/><text x="110" y="152" class="st" font-size="9" text-anchor="end">-20</text><text x="110" y="123" class="st" font-size="9" text-anchor="end">-10</text><text x="110" y="64" class="st" font-size="9" text-anchor="end">10</text><text x="110" y="35" class="st" font-size="9" text-anchor="end">20</text><path class="sa" d="M114,149h5M114,120h5M114,61h5M114,32h5"/><circle cx="159" cy="117" r="3.2" fill="#16a34a"/><text x="163" y="131" fill="#16a34a" font-size="8.0" font-weight="700" text-anchor="middle">極小值 α∈(-10,0)</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>方程式 $f(x)=k$ 的相異實根個數即為「曲線 $y=f(x)$ 與水平線 $y=k$ 的交點個數」。<br>
+        三次函數 $y=f(x)$ 與水平線 $y=k$ 交於 3 個相異點的充要條件為：<strong>極小值 $\alpha \lt k \lt$ 極大值 $\beta$</strong>！<br>
+        查表可知：<br>
+        • $k=0$ 與 $k=10$ 時有 3 個相異實根 $\implies \alpha \lt 0 \lt 10 \lt \beta$。<br>
+        • $k=-10$ 時僅有 1 個相異實根 $\implies -10 \lt \alpha$（若 $-10=\alpha$ 會有 2 個相異實根）。<br>
+        綜合得 <strong>$-10 \lt \alpha \lt 0$</strong>，故選 <strong>(3)</strong>。</div>
+<span class="ans-tag">答：(3)</span>
+</div>
+<div id="q17" class="topic-card">
+<div class="topic-header"><span>第 17 題：三次曲線與其切線所圍區域的面積 『100數甲』</span><span class="page-badge">中叢 p.3-30</span></div>
+<div class="prob-text">17. 坐標平面上，已知函數 $f(x)=4x^3+x-2$ 的圖形以 $A(1,3)$ 為切點的切線為 $L$，則以切線 $L$ 及曲線 $y=f(x)$ 為界所圍成區域的面積為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。 &nbsp;&nbsp; 『100數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>步驟一：求切線 $L$ 與另一交點</strong><br>
+        $f'(x)=12x^2+1 \implies m=f'(1)=13$，切線 $L$：$y-3=13(x-1) \implies y=13x-10$。<br>
+        解聯立 $4x^3+x-2 = 13x-10 \implies 4x^3-12x+8=0 \implies 4(x-1)^2(x+2)=0 \implies x=1$（重根）或 $x=-2$。<br>
+        <strong>步驟二：定積分求面積</strong><br>
+        在 $[-2,1]$ 上，$f(x)-L(x) = 4(x-1)^2(x+2) \ge 0$：
+        \[ A = \int_{-2}^{1} (4x^3-12x+8)\,dx = \left[x^4 - 6x^2 + 8x\right]_{-2}^{1} = (1-6+8) - (16-24-16) = 3 - (-24) = \color{#dc2626}{27} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>十二分之一公式 5 秒秒殺：</strong>因 $f(x)$ 無二次項，三根和 $=0$，切點 $x=1$ 為二重根 $\implies$ 另一交點 $x=-2$；直接套公式 $A = \d\frac{|4|}{12}\bigl(1-(-2)\bigr)^4 = \frac{1}{3}\times 81 = 27$！</div>
+<span class="ans-tag">答：$27$</span>
+</div>
+<div id="q18" class="topic-card">
+<div class="topic-header"><span>第 18 題：三次函數點對稱反曲點與對稱區間積分 『100數甲』</span><span class="page-badge">中叢 p.3-30</span></div>
+<div class="prob-text">18. 已知實係數三次多項式函數 $y=f(x)$ 的最高次項係數為 $12$，其圖形與水平線 $y=25$ 交於相異的三點 $(0,25)$，$(1,25)$ 及 $(2,25)$。<br>
+        (1) 試求曲線 $y=f(x)$ 圖形上的反曲點坐標。<br>
+        (2) 試求定積分 $\d\int_0^2 f(x)dx$ 之值。 &nbsp;&nbsp; 『100數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由題意可直接寫出 $f(x) = 12x(x-1)(x-2) + 25 = 12x^3 - 36x^2 + 24x + 25$。<br>
+        <strong>(1) 求反曲點：</strong><br>
+        $f'(x)=36x^2-72x+24$，$f''(x)=72x-72=0 \implies x=1$，代入得 $f(1)=25$，故反曲點為 <span class="hl-red">$(1,25)$</span>。<br>
+        <strong>(2) 求定積分：</strong>
+        \[ \int_0^2 (12x^3-36x^2+24x+25)\,dx = \left[3x^4-12x^3+12x^2+25x\right]_0^2 = (48-96+48+50) - 0 = \color{#dc2626}{50} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>三次函數點對稱 3 秒秒殺：</strong>$(0,25),(1,25),(2,25)$ 等距排列，正中央的 <strong>$(1,25)$</strong> 必是對稱中心（反曲點）！因此 $[0,2]$ 上方凸出與下方凹入的面積完全抵銷，積分值直接等於寬 $2$、高 $25$ 的矩形面積 $2\times 25 = 50$！</div>
+<span class="ans-tag">答：(1) $(1,25)$ &nbsp;｜&nbsp; (2) $50$</span>
+</div>
+<div id="q19" class="topic-card">
+<div class="topic-header"><span>第 19 題：微積分基本定理轉化為方程式實根個數 『101數甲』</span><span class="page-badge">中叢 p.3-31</span></div>
+<div class="prob-text">19. 令 $f(x)=x(x-1)(x^3-2)$，試問有多少個實數 $a$ 滿足 $\d\int_0^a f'(x)dx=0$ ？ &nbsp;&nbsp; 『101數甲』<br>
+        (1) $1$ 個 &nbsp;&nbsp; (2) $2$ 個 &nbsp;&nbsp; (3) $3$ 個 &nbsp;&nbsp; (4) $4$ 個 &nbsp;&nbsp; (5) $5$ 個</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由微積分基本定理：
+        \[ \int_0^a f'(x)\,dx = f(a) - f(0) = 0 \]
+        因為 $f(0) = 0$，方程式等價於 $f(a)=0$，即：
+        \[ a(a-1)(a^3-2) = 0 \]
+        在實數範圍內，此方程式有 $\d a=0,\; a=1,\; a=\sqrt[3]{2}$ 共 <strong>3 個相異實數解</strong>（$\d a^2+\sqrt[3]{2}a+\sqrt[3]{4}=0$ 無實根）。故選 <strong>(3)</strong>。</div>
+<span class="ans-tag">答：(3)</span>
+</div>
+<div id="q20" class="topic-card">
+<div class="topic-header"><span>第 20 題：由一階與二階導數正負表判讀多項式性質（多選） 『101數甲』</span><span class="page-badge">中叢 p.3-31</span></div>
+<div class="prob-text">20. 已知一個 $n$ 次實係數多項式 $f(x)$ 滿足下列性質：<br>
+        當 $x\lt 0$ 時，$f'(x)\lt 0$ 且 $f''(x)\gt 0$；當 $0\lt x\lt 1$ 時，$f'(x)\lt 0$ 且 $f''(x)\lt 0$；<br>
+        當 $1\lt x\lt 4$ 時，$f'(x)\lt 0$ 且 $f''(x)\gt 0$；當 $x\gt 4$ 時，$f'(x)\gt 0$ 且 $f''(x)\gt 0$。<br>
+        請選出正確的選項。 &nbsp;&nbsp; 『101數甲』<br>
+        (1) $f'(2)\gt f'(3)$<br>
+        (2) $f(x)$ 在 $x=4$ 時有最小值<br>
+        (3) $f(x)$ 的圖形只有一個反曲點<br>
+        (4) $n$ 可能為 $3$<br>
+        (5) $f(x)$ 的最高次項係數必為正</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>整理各區間變化：<br>
+        • <strong>單調性（看 $f'$）：</strong>在 $(-\infty, 4)$ 上恆遞減（$f'\lt 0$），在 $(4,+\infty)$ 上恆遞增（$f'\gt 0$）$\implies x=4$ 為<strong>全域最小值</strong>點 → <strong>(2) 正確</strong>。<br>
+        • <strong>凹凸性（看 $f''$）：</strong>在 $x=0$（由 $+$ 變 $-$）與 $x=1$（由 $-$ 變 $+$）兩處變號，故<strong>至少有 2 個反曲點</strong> → <strong>(3) 錯誤</strong>；又 $f''(x)$ 至少有 2 個相異實根，故 $\deg(f'')\ge 2 \implies n\ge 4$ → <strong>(4) 錯誤</strong>。<br>
+        • <strong>選項 (1)：</strong>在 $(1,4)$ 上 $f''(x)\gt 0$，表示 $f'(x)$ 嚴格遞增，故 $f'(2) \lt f'(3)$ → <strong>(1) 錯誤</strong>。<br>
+        • <strong>選項 (5)：</strong>當 $x\to +\infty$ 時 $f'(x)\gt 0$（遞增往 $+\infty$），故最高次項係數必為正（且因 $x\to -\infty$ 時 $f'\lt 0$，$n$ 必為偶數）→ <strong>(5) 正確</strong>。</div>
+<span class="ans-tag">答：(2)(5)</span>
+</div>
+<div id="q21" class="topic-card">
+<div class="topic-header"><span>第 21 題：數列極限、函數極限與對稱區間定積分 『101數甲』</span><span class="page-badge">中叢 p.3-31</span></div>
+<div class="prob-text">21. 設 $f$ 為一實係數多項式函數。<br>
+        (1) 設 $\langle a_n\rangle$ 為一數列，其中 $a_n = \d\frac{f(n)}{n^4}$。若 $\d\lim_{n\to\infty} a_n = 5$，試求 $f$ 的次數與最高次項係數。<br>
+        (2) 若 $\d\lim_{x\to 0}\frac{f(x)}{x}=3$，試求 $f$ 的函數圖形在 $x=0$ 時的切線方程式。<br>
+        (3) 若 $f$ 滿足上面 (1) 與 (2) 的假設，且 $f''(0)=2$，試求 $\d\int_{-1}^{1} f(x)dx$ 之值。 &nbsp;&nbsp; 『101數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 數列極限判別次數與首項：</strong><br>
+        $\d\lim_{n\to\infty}\frac{f(n)}{n^4}=5$（非零常數），故 $f(x)$ 為 <strong>四次</strong>多項式，最高次項係數為 <strong>$5$</strong>。<br>
+        <strong>(2) 由極限求 $f(0)$ 與 $f'(0)$：</strong><br>
+        分母趨近 $0$ 而極限存在，故分子必滿足 $f(0)=0$；再由導數定義 $f'(0)=\d\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=3$。<br>
+        故在 $x=0$ 處切點為 $(0,0)$、斜率為 $3$，切線方程式為 <span class="hl-red">$y=3x$</span>。<br>
+        <strong>(3) 結合 $f''(0)=2$ 與偶函數積分：</strong><br>
+        設 $f(x)=5x^4 + b x^3 + c x^2 + 3x + 0$，因 $f''(0)=2c=2 \implies c=1$。<br>
+        在對稱區間 $[-1,1]$ 上，奇次項 $bx^3$ 與 $3x$ 的定積分均為 $0$（無需知道 $b$！）：
+        \[ \int_{-1}^{1} (5x^4 + bx^3 + x^2 + 3x)\,dx = 2\int_0^1 (5x^4 + x^2)\,dx = 2\left[x^5 + \frac{x^3}{3}\right]_0^1 = 2\left(1+\frac{1}{3}\right) = \color{#dc2626}{\frac{8}{3}} \]</div>
+<span class="ans-tag">答：(1) 四次，$5$ &nbsp;｜&nbsp; (2) $y=3x$ &nbsp;｜&nbsp; (3) $\d\frac{8}{3}$</span>
+</div>
+<div id="mod-3" class="module-title">三、歷屆試題（102～107 年）：多項式圖形、黎曼和與立體極值（p.3-32 ～ p.3-36 第 22 題 ～ 第 32 題）</div>
+<div id="q22" class="topic-card">
+<div class="topic-header"><span>第 22 題：三次多項式極值、切線與函數值大小判斷（多選） 『103數甲』</span><span class="page-badge">中叢 p.3-32</span></div>
+<div class="prob-text">22. 考慮多項式函數 $f(x)=4x^3-11x^2+6x$。請選出正確的選項： &nbsp;&nbsp; 『103數甲』<br>
+        (1) 函數 $f$ 的圖形在點 $(1,-1)$ 的切線斜率為正<br>
+        (2) 函數 $f$ 的圖形與直線 $y=1$ 交於三點<br>
+        (3) 函數 $f$ 的唯一相對極小值為 $-\d\frac{9}{4}$<br>
+        (4) $f(\pi) \gt 0$<br>
+        (5) $f\left(\cos\d\frac{4\pi}{7}\right) \gt 0$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先求導數並分解：
+        \[ f'(x) = 12x^2 - 22x + 6 = 2(6x^2-11x+3) = 2(2x-3)(3x-1) \]
+        臨界點為 $x=\d\frac{1}{3}$（極大）與 $x=\d\frac{3}{2}$（極小）。<br>
+        • <strong>(1) 錯誤：</strong>$f'(1) = 12-22+6 = -4 \lt 0$。<br>
+        • <strong>(2) 錯誤：</strong>極大值 $\d f\left(\frac{1}{3}\right) = \frac{4}{27} - \frac{11}{9} + 2 = \frac{25}{27} \lt 1$，故直線 $y=1$ 在極大值上方，僅交於 <strong>1 點</strong>。<br>
+        • <strong>(3) 正確：</strong>唯一極小值為 $f\left(\frac{3}{2}\right) = 4\cdot\frac{27}{8} - 11\cdot\frac{9}{4} + 9 = \frac{54-99+36}{4} = \color{#dc2626}{-\d\frac{9}{4}}$。<br>
+        • <strong>(4) 正確：</strong>$f(x)=x(4x^2-11x+6)=x(x-2)(4x-3)$，根為 $\d 0,\; \frac{3}{4},\; 2$。因 $\pi\approx 3.14 \gt 2$，三因式皆正，故 $f(\pi)\gt 0$。<br>
+        • <strong>(5) 錯誤：</strong>$\d \frac{4\pi}{7}$ 在第二象限，故 $\d \cos\frac{4\pi}{7} \lt 0$；而 $x\lt 0$ 時三因式皆負，乘積 $f(x)\lt 0$。</div>
+<span class="ans-tag">答：(3)(4)</span>
+</div>
+<div id="q23" class="topic-card">
+<div class="topic-header"><span>第 23 題：面積函數與微積分基本定理反求多項式 『102數甲』</span><span class="page-badge">中叢 p.3-32</span></div>
+<div class="prob-text">23. 設 $p(x)$ 為一實係數多項式，其各項係數均大於或等於 $0$。在坐標平面上，已知對所有的 $t\ge 1$，函數 $y=p(x)$、$y=-1-x^2$ 的圖形與直線 $x=1$、$x=t$ 所圍成有界區域的面積為 $t^4+t^3+t^2+t+C$（其中 $C$ 為常數）。<br>
+        (1) 試說明 $p(x) \gt -1-x^2$ 對所有的 $x\ge 1$ 均成立。<br>
+        (2) 設 $t\ge 1$，試求 $\d\int_1^t (-1-x^2)dx$。<br>
+        (3) 試求 $C$。<br>
+        (4) 試求 $p(x)$。 &nbsp;&nbsp; 『102數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 說明不等式：</strong><br>
+        因為 $p(x)$ 各項係數均 $\ge 0$，對所有 $x\ge 1$，每一項皆 $\ge 0$，故 $p(x)\ge 0$；而 $-1-x^2 \le -2 \lt 0$，因此 $p(x)\ge 0 \gt -1-x^2$ 對所有 $x\ge 1$ 恆成立。<br>
+        <strong>(2) 直接計算定積分：</strong>
+        \[ \int_1^t (-1-x^2)\,dx = \left[-x - \frac{x^3}{3}\right]_1^t = \left(-t - \frac{t^3}{3}\right) - \left(-1 - \frac{1}{3}\right) = \color{#dc2626}{\frac{4}{3} - t - \frac{t^3}{3}} \]
+        <strong>(3) 代入 $t=1$ 求 $C$：</strong><br>
+        由 (1) 知面積 $A(t) = \d\int_1^t \bigl(p(x) - (-1-x^2)\bigr)\,dx = t^4+t^3+t^2+t+C$。當 $t=1$ 時積分上下限相同，面積為 $0$：
+        \[ 1^4+1^3+1^2+1+C = 0 \implies \color{#dc2626}{C = -4} \]
+        <strong>(4) 兩邊對 $t$ 微分求 $p(x)$：</strong><br>
+        由微積分第一基本定理，對面積式兩邊同時對 $t$ 微分：
+        \[ p(t) - (-1-t^2) = 4t^3 + 3t^2 + 2t + 1 \implies p(t) = 4t^3 + 2t^2 + 2t \]
+        故 $p(x) = \color{#dc2626}{4x^3+2x^2+2x}$（係數皆 $\ge 0$，符合題意）。</div>
+<span class="ans-tag">答：(1) 證明見詳解 &nbsp;｜&nbsp; (2) $\d\frac{4}{3}-t-\frac{t^3}{3}$ &nbsp;｜&nbsp; (3) $-4$ &nbsp;｜&nbsp; (4) $4x^3+2x^2+2x$</span>
+</div>
+<div id="q24" class="topic-card">
+<div class="topic-header"><span>第 24 題：過原點直線平分拋物線弓形面積 『103數甲』</span><span class="page-badge">中叢 p.3-33</span></div>
+<div class="flex-row"><div class="flex-text">24. 在坐標平面上以 $\Omega$ 表曲線 $y=x-x^2$ 與直線 $y=0$ 所圍的有界區域。<br>
+        (1) 試求 $\Omega$ 的面積。<br>
+        (2) 若直線 $y=cx$ 將 $\Omega$ 分成面積相等的兩塊區域，試求 $c$ 之值。 &nbsp;&nbsp; 『103數甲』</div><div class="flex-svg"><svg width="225" height="180" viewBox="0 0 225 180"><path class="sg" d="M113,20V156M180,20V156M25,51H207"/><polygon fill="rgba(37,99,235,0.24)" points="45,136 50,124 55,113 60,103 65,94 70,85 74,78 79,71 84,66 89,61 94,57 99,54 104,52 108,51 113,51 118,51 123,53 128,55 133,58 138,62 142,67 147,73 152,80 152,80 147,82 142,85 138,88 133,90 128,93 123,95 118,98 113,100 108,103 104,105 99,108 94,110 89,113 84,115 79,118 74,120 70,123 65,125 60,128 55,131 50,133 45,136"/><polygon fill="rgba(220,38,38,0.16)" points="45,136 45,136 54,131 63,126 72,122 81,117 90,112 99,108 108,103 117,98 125,94 134,89 143,85 152,80 152,136"/><polygon fill="rgba(220,38,38,0.16)" points="152,136 152,80 155,84 158,89 161,94 163,99 166,104 169,110 172,116 174,122 177,129 180,136 180,136"/><path class="sa" d="M20,136H214M45,161V13"/><polygon class="saf" points="218,136 212,133 212,139"/><polygon class="saf" points="45,9 42,15 48,15"/><text x="213" y="149" class="st" font-size="10">x</text><text x="51" y="17" class="st" font-size="10">y</text><text x="41" y="147" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="45,136 50,124 55,113 60,103 64,94 69,86 74,78 79,72 84,66 89,61 93,58 98,55 103,52 108,51 113,51 117,51 122,52 127,55 132,58 137,61 142,66 146,72 151,78 156,86 161,94 166,103 170,113 175,124 180,136"/><line x1="45" y1="136" x2="191" y2="60" stroke="#dc2626" stroke-width="1.9"/><text x="152" y="148" class="st" font-size="9" text-anchor="middle">1-c</text><text x="180" y="148" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M152,133v5M180,133v5"/><text x="39" y="54" class="st" font-size="9" text-anchor="end">1/4</text><path class="sa" d="M43,51h5"/><circle cx="152" cy="80" r="3" fill="#16a34a"/><text x="106" y="37" fill="#2563eb" font-size="9.0" font-weight="700" text-anchor="middle">y=x-x²</text><text x="169" y="51" fill="#dc2626" font-size="9.0" font-weight="700" text-anchor="middle">y=cx</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 求 $\Omega$ 的面積：</strong><br>
+        $y=x(1-x)$ 與 $x$ 軸交於 $x=0$ 與 $x=1$：
+        \[ \text{Area}(\Omega) = \int_0^1 (x-x^2)\,dx = \left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1 = \color{#dc2626}{\frac{1}{6}} \]
+        <strong>(2) 求直線 $y=cx$ 與拋物線上半部所圍面積並令其等於 $\d\frac{1}{12}$：</strong><br>
+        解聯立 $x-x^2 = cx \implies x\bigl((1-c)-x\bigr)=0 \implies x=0$ 或 $x=1-c$（須 $0\lt c\lt 1$）。<br>
+        直線 $y=cx$ 上方的區域面積為：
+        \[ \int_0^{1-c} \bigl((x-x^2)-cx\bigr)\,dx = \int_0^{1-c} \bigl((1-c)x - x^2\bigr)\,dx = \frac{(1-c)^3}{6} \]
+        令此面積等於總面積的一半 $\d\frac{1}{12}$：
+        \[ \frac{(1-c)^3}{6} = \frac{1}{12} \implies (1-c)^3 = \frac{1}{2} \implies 1-c = \frac{1}{\sqrt[3]{2}} \implies \color{#dc2626}{c = 1 - \frac{1}{\sqrt[3]{2}}} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>六分之一公式 5 秒秒殺：</strong>$\Omega$ 與上方弓形均由開口係數 $|a|=1$ 的同一條拋物線所截，面積比等於水平投影寬度比的三次方：$\d\frac{(1-c)^3}{1^3} = \frac{1}{2} \implies c = 1 - \frac{1}{\sqrt[3]{2}}$！</div>
+<span class="ans-tag">答：(1) $\d\frac{1}{6}$ &nbsp;｜&nbsp; (2) $1-\d\frac{1}{\sqrt[3]{2}}$</span>
+</div>
+<div id="q25" class="topic-card">
+<div class="topic-header"><span>第 25 題：二次與三次多項式根、極小值與奇對稱（多選） 『104數甲』</span><span class="page-badge">中叢 p.3-33</span></div>
+<div class="prob-text">25. 設 $f(x)$ 為實係數二次多項式，$g(x)$ 為實係數三次多項式。已知 $y=f(x)$ 的圖形與 $x$ 軸交於 $x=-4$ 與 $x=0$，而 $y=g(x)$ 的圖形與 $x$ 軸交於 $x=-4, x=0$ 及 $x=4$，且 $f(x)$ 與 $g(x)$ 的（相對）極小值皆發生於 $-4\lt x\lt 0$。請選出正確的選項。 &nbsp;&nbsp; 『104數甲』<br>
+        (1) $f(x)$ 與 $g(x)$ 的最高次項係數皆為正<br>
+        (2) $f(x)$ 的（相對）極小值發生於 $x=-2$<br>
+        (3) $g(x)$ 的（相對）極小值發生於 $x=-2$<br>
+        (4) $g(-1)=g(-3)$<br>
+        (5) $g(-1)=-g(1)$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>設 $f(x)=a x(x+4)$，$g(x)=b x(x+4)(x-4) = b(x^3-16x)$（$a,b\neq 0$）。<br>
+        • <strong>$f(x)$：</strong>對稱軸為 $x=\d\frac{-4+0}{2}=-2$，因在 $(-4,0)$ 有極小值，故開口向上（$a\gt 0$）且極小值就在 $x=-2$ → <strong>(2) 正確</strong>。<br>
+        • <strong>$g(x)$：</strong>$g'(x)=b(3x^2-16)=0 \implies x=\pm\d\frac{4}{\sqrt{3}} \approx \pm 2.31$。要在 $x=-\d\frac{4}{\sqrt{3}}\in (-4,0)$ 處發生<strong>極小值</strong>，則 $\d g''\left(-\frac{4}{\sqrt{3}}\right) = 6b\left(-\frac{4}{\sqrt{3}}\right) \gt 0 \implies \color{#dc2626}{b \lt 0}$！<br>
+        逐項判斷：<br>
+        • <strong>(1) 錯誤：</strong>$a\gt 0$，但 $b\lt 0$。<br>
+        • <strong>(3) 錯誤：</strong>發生在 $x=-\d\frac{4}{\sqrt{3}} \neq -2$。<br>
+        • <strong>(4) 錯誤：</strong>$g(-1)=15b$，$g(-3)=21b$（$b\neq 0$），不相等。<br>
+        • <strong>(5) 正確：</strong>$g(x)=b(x^3-16x)$ 為奇函數，恆滿足 $g(-x)=-g(x)$，故 $g(-1)=-g(1)$。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>$g(x)$ 的三個根雖然等距，但三次函數在相鄰兩根之間的極值點並不在正中點 $-2$，而是偏向外側的 $\d -\frac{4}{\sqrt{3}}$！</div>
+<span class="ans-tag">答：(2)(5)</span>
+</div>
+<div id="q26" class="topic-card">
+<div class="topic-header"><span>第 26 題：微積分基本定理與連鎖律反求參數 『104數甲』</span><span class="page-badge">中叢 p.3-33</span></div>
+<div class="prob-text">26. 設 $a,b$ 為實數，$f(x)$ 為 $5$ 次實係數多項式且其最高次項係數為 $a$。若 $f(x)$ 滿足 $\d\int_b^x f(t)\,\mathrm{d}t = \frac{3}{2}(x^2+4x+5)^3 - \frac{3}{2}$，則 $a =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> ， $b =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> &nbsp;&nbsp; 『104數甲』</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>1. 兩邊對 $x$ 微分求 $a$：</strong>
+        \[ f(x) = \frac{3}{2}\cdot 3(x^2+4x+5)^2 (2x+4) = \frac{9}{2}(x^4+\cdots)(2x+4) = 9x^5 + \cdots \]
+        比較最高次項係數得 <span class="hl-red">$a = 9$</span>。<br>
+        <strong>2. 代入 $x=b$（上下限相同積分為 $0$）求 $b$：</strong>
+        \[ 0 = \frac{3}{2}(b^2+4b+5)^3 - \frac{3}{2} \implies (b^2+4b+5)^3 = 1 \implies b^2+4b+5 = 1 \]
+        \[ \implies (b+2)^2 = 0 \implies \color{#dc2626}{b = -2} \]</div>
+<span class="ans-tag">答：$9$ 、 $-2$</span>
+</div>
+<div id="q27" class="topic-card">
+<div class="topic-header"><span>第 27 題：三次函數最大值、描圖與反導函數最小值 『105數甲』</span><span class="page-badge">中叢 p.3-34</span></div>
+<div class="flex-row"><div class="flex-text">27. 設三次實係數多項式 $f(x)$ 的最高次項係數為 $a$。已知在 $0\le x\le 3$ 的範圍中，$f(x)$ 的最大值 $12$ 發生在 $x=0, x=2$ 兩處。另一多項式 $G(x)$ 滿足 $G(0)=0$，以及對任意實數 $s,r\;(s\le r)$，$\d\int_s^r f(t)dt = G(r)-G(s)$ 恆成立，且函數 $y=G(x)$ 在 $x=1$ 處有(相對)極值。<br>
+        (1) 試描繪 $y=f(x)$ 在 $0\le x\le 3$ 的範圍中可能的圖形，在圖上標示 $(0,f(0))$、$(2,f(2))$ 並由此說明 $a$ 為正或負。<br>
+        (2) 試求方程式 $f(x)-12=0$ 的實數解(如有重根須標示)，並利用 $y=G(x)$ 在 $x=1$ 處有極值，求 $a$ 之值。<br>
+        (3) 在 $0\le x\le 2$ 的範圍中，求 $G(x)$ 之最小值。 &nbsp;&nbsp; 『105數甲』</div><div class="flex-svg"><svg width="235" height="190" viewBox="0 0 235 190"><path class="sg" d="M97,20V166M150,20V166M204,20V166M25,153H217M25,33H217"/><path class="sa" d="M20,73H224M44,171V13"/><polygon class="saf" points="228,73 222,70 222,76"/><polygon class="saf" points="44,9 41,15 47,15"/><text x="223" y="86" class="st" font-size="10">x</text><text x="50" y="17" class="st" font-size="10">y</text><text x="40" y="84" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="44,33 48,45 53,56 57,64 61,70 66,75 70,78 75,80 79,80 84,80 88,78 93,76 97,73 101,70 106,66 110,61 115,57 119,52 124,48 128,44 133,41 137,38 141,35 146,34 150,33 155,34 159,36 164,39 168,44 173,50 177,58 181,68 186,80 190,95 195,112 199,131 204,153"/><line x1="44" y1="33" x2="166" y2="33" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/><text x="97" y="85" class="st" font-size="9" text-anchor="middle">1</text><text x="150" y="85" class="st" font-size="9" text-anchor="middle">2</text><text x="204" y="85" class="st" font-size="9" text-anchor="middle">3</text><path class="sa" d="M97,71v5M150,71v5M204,71v5"/><text x="38" y="156" class="st" font-size="9" text-anchor="end">-24</text><text x="38" y="36" class="st" font-size="9" text-anchor="end">12</text><path class="sa" d="M41,153h5M41,33h5"/><circle cx="44" cy="33" r="3" fill="#dc2626"/><circle cx="150" cy="33" r="3" fill="#dc2626"/><circle cx="97" cy="73" r="3" fill="#16a34a"/><text x="52" y="28" fill="#dc2626" font-size="8.4" font-weight="700" text-anchor="start">(0,12)</text><text x="150" y="27" fill="#dc2626" font-size="8.4" font-weight="700" text-anchor="middle">(2,12)</text><text x="172" y="113" fill="#2563eb" font-size="8.2" font-weight="700" text-anchor="middle">(3,-24)</text></svg><div class="svg-cap">（(1)題描繪圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 描圖並判斷 $a$ 的正負：</strong><br>
+        在閉區間 $[0,3]$ 上，最大值 $12$ 同時發生於左端點 $x=0$ 與內部點 $x=2$。因 $x=2$ 為內部最大點，必為局部極大值點（$f'(2)=0$，與 $y=12$ 相切於 $(2,12)$），而在 $2\lt x\le 3$ 上函數值向下遞減低於 $12$；故當 $x\to +\infty$ 時 $f(x)\to -\infty$，因此首項係數 <strong>$a \lt 0$</strong>（如右圖）。<br>
+        <strong>(2) 求 $f(x)-12=0$ 的解與 $a$ 值：</strong><br>
+        由 (1) 知 $f(x)-12$ 有單根 $x=0$ 與二重根 $x=2$，故實數解為 <strong>$x=0,\; 2$（重根）</strong>，且可寫為：
+        \[ f(x) = ax(x-2)^2 + 12 \]
+        由 $\d \int_s^r f(t)dt = G(r)-G(s)$ 知 $G'(x)=f(x)$。因為 $G(x)$ 在 $x=1$ 處有極值，必有 $G'(1)=f(1)=0$：
+        \[ a(1)(1-2)^2 + 12 = 0 \implies \color{#dc2626}{a = -12} \]
+        <strong>(3) 求 $G(x)$ 在 $[0,2]$ 的最小值：</strong><br>
+        $f(x) = -12x(x-2)^2 + 12 = -12(x^3-4x^2+4x-1) = -12(x-1)(x^2-3x+1)$。解 $G'(x)=f(x)=0$ 得在 $[0,2]$ 內的臨界點為 $x_1 = \d\frac{3-\sqrt{5}}{2} \approx 0.382$ 與 $x_2 = 1$。<br>
+        檢查 $G'(x)=f(x)$ 的正負：在 $[0, x_1)$ 為正（$G$ 遞增），在 $(x_1, 1)$ 為負（$G$ 遞減），在 $(1, 2]$ 為正（$G$ 遞增）。<br>
+        因此 $G(x)$ 在 $[0,2]$ 上的最小值只可能出現在左端點 $x=0$ 或局部極小點 $x=1$：<br>
+        • $G(0) = 0$<br>
+        • $G(1) = \d\int_0^1 (-12x^3+48x^2-48x+12)\,dx = \left[-3x^4+16x^3-24x^2+12x\right]_0^1 = -3+16-24+12 = 1 \gt 0$<br>
+        比較得 $G(x)$ 在 $[0,2]$ 的<strong>最小值為 $0$</strong>（發生在 $x=0$）。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>第 (3) 小題千萬別算完 $G(1)=1$ 就直接寫 $1$！務必與端點 $G(0)=0$ 比較大小。</div>
+<span class="ans-tag">答：(1) 圖見右；$a\lt 0$ &nbsp;｜&nbsp; (2) $x=0,2$（重根）；$a=-12$ &nbsp;｜&nbsp; (3) 最小值為 $0$</span>
+</div>
+<div id="q28" class="topic-card">
+<div class="topic-header"><span>第 28 題：二階導數定積分與微積分基本定理 『106數甲』</span><span class="page-badge">中叢 p.3-34</span></div>
+<div class="prob-text">28. 已知一實係數三次多項式 $f(x)$ 在 $x=1$ 有極大值 $3$，且圖形 $y=f(x)$ 在 $(4,f(4))$ 之切線方程式為 $y-f(4)+5(x-4)=0$，試問 $\d\int_1^4 f''(x)dx$ 之值為下列哪一選項？ &nbsp;&nbsp; 『106數甲』<br>
+        (1) $-5$ &nbsp;&nbsp; (2) $-3$ &nbsp;&nbsp; (3) $0$ &nbsp;&nbsp; (4) $3$ &nbsp;&nbsp; (5) $5$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>• 在 $x=1$ 有極大值 $\implies f'(1)=0$。<br>
+        • 在 $x=4$ 的切線方程式可寫為 $y-f(4)=-5(x-4) \implies$ 切線斜率 $f'(4)=-5$。<br>
+        由微積分基本定理直接得：
+        \[ \int_1^4 f''(x)\,dx = f'(4) - f'(1) = -5 - 0 = \color{#dc2626}{-5} \]
+        故選 <strong>(1)</strong>。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>「極大值 $3$」是干擾資訊，計算 $\d \int_1^4 f''(x)dx$ 只需要一階導數值 $f'(4)$ 與 $f'(1)$！</div>
+<span class="ans-tag">答：(1)</span>
+</div>
+<div id="q29" class="topic-card">
+<div class="topic-header"><span>第 29 題：三次曲線與切線僅交於一點的充要條件（多選） 『106數甲』</span><span class="page-badge">中叢 p.3-34</span></div>
+<div class="prob-text">29. 設實係數三次多項式 $f(x)$ 的首項係數為正。已知 $y=f(x)$ 的圖形和直線 $y=g(x)$ 在 $x=1$ 相切，且兩圖形只有一個交點。試選出正確的選項。 &nbsp;&nbsp; 『106數甲』<br>
+        (1) $f(1)=g(1)$<br>
+        (2) $f'(1)=g'(1)$<br>
+        (3) $f''(1)=0$<br>
+        (4) 存在實數 $a\neq 1$ 使得 $f'(a)=g'(a)$<br>
+        (5) 存在實數 $a\neq 1$ 使得 $f''(a)=g''(a)$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>令 $h(x)=f(x)-g(x)$，因 $g(x)$ 為一次式（或常數），故 $h(x)$ 仍為首項係數 $c\gt 0$ 的三次多項式。<br>
+        兩圖形在 $x=1$ 相切 $\implies (x-1)^2 \mid h(x)$；又兩圖形<strong>只有一個交點</strong>，代表 $h(x)=0$ 沒有 $x=1$ 以外的實根，而實係數三次式必有三個實根或一實二虛，已有二重實根 $x=1$，第三根必也為實根，故只能是 <strong>三重根 $x=1$</strong>！<br>
+        因此 $h(x) = c(x-1)^3 \implies h'(x) = 3c(x-1)^2,\; h''(x) = 6c(x-1)$。<br>
+        逐項檢驗：<br>
+        • <strong>(1) 正確：</strong>$h(1)=0 \implies f(1)=g(1)$。<br>
+        • <strong>(2) 正確：</strong>$h'(1)=0 \implies f'(1)=g'(1)$。<br>
+        • <strong>(3) 正確：</strong>$h''(1)=0$ 且 $g''(x)=0 \implies f''(1)=0$（切點即反曲點）。<br>
+        • <strong>(4) 錯誤：</strong>$h'(a)=3c(a-1)^2=0$ 僅在 $a=1$ 成立，不存在 $a\neq 1$。<br>
+        • <strong>(5) 錯誤：</strong>$h''(a)=6c(a-1)=0$ 僅在 $a=1$ 成立。</div>
+<span class="ans-tag">答：(1)(2)(3)</span>
+</div>
+<div id="q30" class="topic-card">
+<div class="topic-header"><span>第 30 題：遞減上凸函數之定積分、上和、下和與梯形和比較（多選） 『107數甲』</span><span class="page-badge">中叢 p.3-35</span></div>
+<div class="flex-row"><div class="flex-text">30. 設 $f(x)=-x^2+499$，且 $A=\d\int_0^{10} f(x)dx$、$B=\d\sum_{n=0}^{9} f(n)$、$C=\d\sum_{n=1}^{10} f(n)$、$D=\d\sum_{n=0}^{9}\frac{f(n)+f(n+1)}{2}$；試選出正確的選項。 &nbsp;&nbsp; 『107數甲』<br>
+        (1) $A$ 表示在坐標平面上函數 $y=-x^2+499$ 的圖形與直線 $y=0$、$x=0$、$x=10$ 所圍成的有界區域的面積<br>
+        (2) $B \lt C$<br>
+        (3) $B \lt A$<br>
+        (4) $C \lt D$<br>
+        (5) $A \lt D$</div><div class="flex-svg"><svg width="230" height="185" viewBox="0 0 230 185"><rect x="37" y="37" width="31" height="124" fill="rgba(220,38,38,0.10)" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="37" y="41" width="31" height="120" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.0"/><rect x="69" y="41" width="31" height="120" fill="rgba(220,38,38,0.10)" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="69" y="53" width="31" height="108" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.0"/><rect x="100" y="53" width="31" height="108" fill="rgba(220,38,38,0.10)" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="100" y="74" width="31" height="87" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.0"/><rect x="131" y="74" width="31" height="87" fill="rgba(220,38,38,0.10)" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="131" y="104" width="31" height="57" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.0"/><rect x="162" y="104" width="31" height="57" fill="rgba(220,38,38,0.10)" stroke="#dc2626" stroke-width="1.0" stroke-dasharray="3,2"/><rect x="162" y="141" width="31" height="20" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.0"/><polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="37,37 43,37 49,37 55,38 61,39 67,41 73,42 79,44 85,47 91,49 97,52 103,55 109,59 115,63 121,67 127,71 133,76 139,81 145,87 151,92 157,99 163,105 169,111 175,118 181,126 187,133 193,141"/><line x1="37" y1="37" x2="193" y2="141" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,2"/><text x="119" y="38" fill="#2563eb" font-size="8.6" font-weight="700" text-anchor="middle">f(x)=-x²+499 (上凸遞減)</text><text x="119" y="128" fill="#dc2626" font-size="7.8" font-weight="700" text-anchor="middle">C(下和) &lt; D(梯形) &lt; A(真值) &lt; B(上和)</text></svg><div class="svg-cap">（概念對照圖；縱軸從 380 起）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>在區間 $[0,10]$ 上，檢查 $f(x)=-x^2+499$ 的三個關鍵性質：<br>
+        1. <strong>恆正：</strong>$f(10)=399\gt 0$，故 $\d A=\int_0^{10} f(x)dx$ 正是所圍區域面積 → <strong>(1) 正確</strong>。<br>
+        2. <strong>嚴格遞減（$f'(x)=-2x\lt 0$）：</strong>取左端點之和 $B$ 為<strong>上和</strong>，取右端點之和 $C$ 為<strong>下和</strong>，故必有 $C \lt A \lt B$ → <strong>(2) 錯誤、(3) 錯誤</strong>。<br>
+        3. <strong>凹口向下／上凸（$f''(x)=-2\lt 0$）：</strong>每小段的割線（梯形上邊）恆在曲線下方，故梯形面積和 $D$ 必小於曲線下真實面積 $A$，但大於下和 $C$（因 $\d D=\frac{B+C}{2}$）！<br>
+        完整大小關係為：<strong>$C \lt D \lt A \lt B$</strong> → <strong>(4) 正確、(5) 錯誤</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>幾何一句秒殺：</strong>上凸遞減曲線必然滿足「下和 $C \lt$ 梯形 $D \lt$ 積分 $A \lt$ 上和 $B$」，完全不必把 $499$ 真的加起來！</div>
+<span class="ans-tag">答：(1)(4)</span>
+</div>
+<div id="q31" class="topic-card">
+<div class="topic-header"><span>第 31 題：空間正八角錐向量內積與體積極大值 『106數甲』</span><span class="page-badge">中叢 p.3-35</span></div>
+<div class="flex-row"><div class="flex-text">31. 坐標空間中，$O(0,0,0)$ 為原點。平面 $z=h$（其中 $0\le h\le 1$）上有一以 $(0,0,h)$ 為圓心的圓，在此圓上依逆時鐘順序取 $8$ 點構成正八邊形 $P_0P_1P_2P_3P_4P_5P_6P_7$，使得各線段 $\overline{OP_j}\;(0\le j\le 7)$ 的長度都是 $1$。請參見示意圖。 &nbsp;&nbsp; 『106數甲』<br>
+        (1) 試以 $h$ 表示向量內積 $\overrightarrow{OP_0}\cdot\overrightarrow{OP_4}$。<br>
+        (2) 若 $V(h)$ 為以 $O$ 為頂點、正八邊形 $P_0P_1P_2P_3P_4P_5P_6P_7$ 為底的正八角錐體積，試將 $V(h)$ 表為 $h$ 的函數（註：角錐體積 $=\d\frac{1}{3}$ 底面積 $\times$ 高）。<br>
+        (3) 在 $\overrightarrow{OP_0}$ 和 $\overrightarrow{OP_4}$ 夾角不超過 $90^\circ$ 的條件下，試問正八角錐體積 $V(h)$ 的最大值為何？</div><div class="flex-svg"><svg width="235" height="195" viewBox="0 0 235 195"><line x1="121" y1="132" x2="78" y2="159" stroke="var(--svg-stroke)" stroke-width="1.3"/><line x1="121" y1="132" x2="202" y2="132" stroke="var(--svg-stroke)" stroke-width="1.3"/><line x1="121" y1="132" x2="121" y2="38" stroke="var(--svg-stroke)" stroke-width="1.3"/><text x="75" y="161" fill="var(--svg-stroke)" font-size="9.5" font-weight="700" text-anchor="middle">x</text><text x="208" y="132" fill="var(--svg-stroke)" font-size="9.5" font-weight="700" text-anchor="middle">y</text><text x="121" y="34" fill="var(--svg-stroke)" font-size="9.5" font-weight="700" text-anchor="middle">z</text><text x="126" y="139" fill="var(--svg-stroke)" font-size="9.0" font-weight="700" text-anchor="middle">O</text><polygon fill="rgba(226,232,240,0.35)" stroke="#64748b" stroke-width="1.1" points="19,98 151,98 223,51 91,51"/><polygon fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.8" points="97,90 135,85 164,74 168,64 145,59 107,64 78,74 74,85"/><line x1="121" y1="132" x2="97" y2="90" stroke="#dc2626" stroke-width="1.6"/><line x1="121" y1="132" x2="135" y2="85" stroke="#2563eb" stroke-width="1.0" stroke-dasharray="3,2"/><line x1="121" y1="132" x2="164" y2="74" stroke="#2563eb" stroke-width="1.0" stroke-dasharray="3,2"/><line x1="121" y1="132" x2="168" y2="64" stroke="#2563eb" stroke-width="1.0" stroke-dasharray="3,2"/><line x1="121" y1="132" x2="145" y2="59" stroke="#dc2626" stroke-width="1.6"/><line x1="121" y1="132" x2="74" y2="85" stroke="#2563eb" stroke-width="1.0" stroke-dasharray="3,2"/><circle cx="97" cy="90" r="2.8" fill="#dc2626"/><circle cx="145" cy="59" r="2.8" fill="#dc2626"/><text x="86" y="93" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">P₀</text><text x="156" y="55" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">P₄</text><text x="46" y="100" fill="var(--svg-stroke)" font-size="8.8" font-weight="700" text-anchor="middle">z=h</text><text x="100" y="118" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">1</text></svg><div class="svg-cap">（立體示意圖）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 求向量內積：</strong><br>
+        在平面 $z=h$ 上，該圓的半徑為 $\d r = \sqrt{1^2 - h^2}$。因為 $P_0$ 與 $P_4$ 為正八邊形對稱直徑兩端點，可設 $P_0=(r,0,h)$、$P_4=(-r,0,h)$：
+        \[ \overrightarrow{OP_0}\cdot\overrightarrow{OP_4} = -r^2 + 0 + h^2 = -(1-h^2) + h^2 = \color{#dc2626}{2h^2 - 1} \]
+        <strong>(2) 求正八角錐體積函數 $V(h)$：</strong><br>
+        正八邊形由 $8$ 個頂角 $45^\circ$、腰長 $r$ 的等腰三角形組成，底面積 $= 8\cdot\d\frac{1}{2}r^2\sin 45^\circ = 2\sqrt{2}r^2 = 2\sqrt{2}(1-h^2)$。故體積為：
+        \[ V(h) = \frac{1}{3}\cdot 2\sqrt{2}(1-h^2)\cdot h = \color{#dc2626}{\frac{2\sqrt{2}}{3}(-h^3+h)} \]
+        <strong>(3) 結合夾角限制求最大值（大考陷阱！）：</strong><br>
+        夾角不超過 $90^\circ \iff \overrightarrow{OP_0}\cdot\overrightarrow{OP_4} \ge 0 \iff 2h^2-1 \ge 0 \iff \d\frac{\sqrt{2}}{2} \le h \le 1$。<br>
+        微分檢驗單調性：$V'(h) = \d\frac{2\sqrt{2}}{3}(-3h^2+1) = 0 \implies h = \frac{1}{\sqrt{3}} \approx 0.577$。<br>
+        因為 $\d\frac{1}{\sqrt{3}} \lt \frac{\sqrt{2}}{2} \approx 0.707$，故在可行區間 $\left[\d\frac{\sqrt{2}}{2}, 1\right]$ 上恆有 $V'(h) \lt 0$（嚴格遞減）！<br>
+        因此最大值發生於左端點 $h = \d\frac{\sqrt{2}}{2}$：
+        \[ V\left(\frac{\sqrt{2}}{2}\right) = \frac{2\sqrt{2}}{3}\left(1-\frac{1}{2}\right)\frac{\sqrt{2}}{2} = \frac{2\sqrt{2}}{3}\cdot\frac{\sqrt{2}}{4} = \color{#dc2626}{\frac{1}{3}} \]</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>本題最大陷阱：求出臨界點 $\d h=\frac{1}{\sqrt{3}}$ 後一定要檢查是否在可行範圍 $\d \left[\frac{\sqrt{2}}{2},1\right]$ 內！該臨界點已超出範圍，故極大值必取端點 $\d h=\frac{\sqrt{2}}{2}$。</div>
+<span class="ans-tag">答：(1) $2h^2-1$ &nbsp;｜&nbsp; (2) $V(h)=\d\frac{2\sqrt{2}}{3}(-h^3+h)$ &nbsp;｜&nbsp; (3) $\d\frac{1}{3}$</span>
+</div>
+<div id="q32" class="topic-card">
+<div class="topic-header"><span>第 32 題：三次函數描圖、勘根與合成方程式實根個數 『107數甲』</span><span class="page-badge">中叢 p.3-36</span></div>
+<div class="flex-row"><div class="flex-text">32. 考慮三次多項式 $f(x)=-x^3-3x^2+3$。試回答下列問題。 &nbsp;&nbsp; 『107數甲』<br>
+        (1) 在坐標平面上，試描繪 $y=f(x)$ 的函數圖形，並標示極值所在點之坐標。<br>
+        (2) 令 $f(x)=0$ 的實根為 $a_1, a_2, a_3$，其中 $a_1 \lt a_2 \lt a_3$。試求 $a_1, a_2, a_3$ 分別在哪兩個相鄰整數之間。<br>
+        (3) 承 (2)，試說明 $f(x)=a_1$、$f(x)=a_2$、$f(x)=a_3$ 各有幾個相異實根。<br>
+        (4) 試求 $f(f(x))=0$ 有幾個相異實根。（註：$f(f(x)) = -(f(x))^3 - 3(f(x))^2 + 3$）。</div><div class="flex-svg"><svg width="235" height="190" viewBox="0 0 235 190"><path class="sg" d="M43,20V166M79,20V166M116,20V166M188,20V166M25,128H217M25,58H217"/><path class="sa" d="M20,110H224M152,171V13"/><polygon class="saf" points="228,110 222,107 222,113"/><polygon class="saf" points="152,9 149,15 155,15"/><text x="223" y="123" class="st" font-size="10">x</text><text x="158" y="17" class="st" font-size="10">y</text><text x="148" y="121" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="34,12 38,36 43,57 47,75 52,90 56,102 61,111 65,118 69,123 74,126 78,128 83,127 87,126 91,123 96,119 100,114 105,108 109,102 114,96 118,90 122,83 127,77 131,72 136,67 140,63 144,60 149,59 153,58 158,60 162,63 166,68 171,75 175,85 180,97 184,112 189,130 193,151 197,175 202,203"/><text x="43" y="122" class="st" font-size="9" text-anchor="middle">-3</text><text x="79" y="122" class="st" font-size="9" text-anchor="middle">-2</text><text x="116" y="122" class="st" font-size="9" text-anchor="middle">-1</text><text x="188" y="122" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M43,108v5M79,108v5M116,108v5M188,108v5"/><text x="146" y="131" class="st" font-size="9" text-anchor="end">-1</text><text x="146" y="61" class="st" font-size="9" text-anchor="end">3</text><path class="sa" d="M149,128h5M149,58h5"/><circle cx="79" cy="128" r="3.2" fill="#dc2626"/><circle cx="152" cy="58" r="3.2" fill="#dc2626"/><text x="79" y="142" fill="#dc2626" font-size="8.5" font-weight="700" text-anchor="middle">(-2,-1)</text><text x="158" y="54" fill="#dc2626" font-size="8.5" font-weight="700" text-anchor="start">(0,3)</text><text x="192" y="39" fill="#2563eb" font-size="8.4" font-weight="700" text-anchor="end">f(x)=-x³-3x²+3</text></svg><div class="svg-cap">（(1)題描繪圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 求極值點並描圖（見右圖）：</strong><br>
+        $f'(x) = -3x^2-6x = -3x(x+2) = 0 \implies x=-2$ 或 $x=0$。<br>
+        • $x\lt -2$ 遞減，$-2\lt x\lt 0$ 遞增，$x\gt 0$ 遞減。<br>
+        • 相對極小點 <strong>$(-2,-1)$</strong>；相對極大點 <strong>$(0,3)$</strong>。<br>
+        <strong>(2) 勘根定理定位三根：</strong><br>
+        計算整數點函數值：$f(-3)=3\gt 0$、$f(-2)=-1\lt 0$、$f(-1)=1\gt 0$、$f(0)=3\gt 0$、$f(1)=-1\lt 0$。<br>
+        由勘根定理得：<span class="hl-red">$-3 \lt a_1 \lt -2$</span>、<span class="hl-red">$-2 \lt a_2 \lt -1$</span>、<span class="hl-red">$0 \lt a_3 \lt 1$</span>。<br>
+        <strong>(3) 判斷 $f(x)=a_i$ 之實根個數：</strong><br>
+        曲線 $y=f(x)$ 與水平線 $y=k$ 的交點數取決於 $k$ 與極值 $-1, 3$ 的相對大小：<br>
+        • $a_1 \lt -2 \lt -1$（低於極小值 $-1$）$\implies f(x)=a_1$ 恰有 <strong>1 個</strong>相異實根。<br>
+        • $a_2 \lt -1$（亦低於極小值 $-1$）$\implies f(x)=a_2$ 恰有 <strong>1 個</strong>相異實根。<br>
+        • $-1 \lt 0 \lt a_3 \lt 1 \lt 3$（介於極小值與極大值之間）$\implies f(x)=a_3$ 恰有 <strong>3 個</strong>相異實根。<br>
+        <strong>(4) 求 $f(f(x))=0$ 的相異實根個數：</strong><br>
+        $f(f(x))=0 \iff f(x)=a_1$ 或 $f(x)=a_2$ 或 $f(x)=a_3$。因 $a_1,a_2,a_3$ 互異，三組解絕不重複，總個數 $= 1 + 1 + 3 = \color{#dc2626}{5}$ 個。</div>
+<span class="ans-tag">答：(1) $(-2,-1)$ ， $(0,3)$ &nbsp;｜&nbsp; (2) $-3\lt a_1\lt -2$ ， $-2\lt a_2\lt -1$ ， $0\lt a_3\lt 1$ &nbsp;｜&nbsp; (3) $f(x)=a_1$、$f(x)=a_2$ 皆有一實根，$f(x)=a_3$ 有三相異實根 &nbsp;｜&nbsp; (4) $5$</span>
+</div>
+<div id="mod-4" class="module-title">四、歷屆試題（108～115 年）：近年數甲綜合題組與高階應用（p.3-36 ～ p.3-44 第 33 題 ～ 第 45 題）</div>
+<div id="q33" class="topic-card">
+<div class="topic-header"><span>第 33 題：由三次函數局部圖形判別係數、實根與反曲點（多選） 『108數甲』</span><span class="page-badge">中叢 p.3-36</span></div>
+<div class="flex-row"><div class="flex-text">33. 已知三次實係數多項式函數 $f(x)=ax^3+bx^2+cx+2$，在 $-2\le x\le 1$ 範圍內的圖形如示意圖。試選出正確的選項。 &nbsp;&nbsp; 『108數甲』<br>
+        (1) $a\gt 0$ &nbsp;&nbsp; (2) $b\gt 0$ &nbsp;&nbsp; (3) $c\gt 0$ &nbsp;&nbsp; (4) 方程式 $f(x)=0$ 恰有三實根 &nbsp;&nbsp; (5) $y=f(x)$ 圖形的反曲點的 $y$ 坐標為正</div><div class="flex-svg"><svg width="220" height="185" viewBox="0 0 220 185"><path class="sa" d="M20,144H209M124,166V13"/><polygon class="saf" points="213,144 207,141 207,147"/><polygon class="saf" points="124,9 121,15 127,15"/><text x="208" y="157" class="st" font-size="10">x</text><text x="130" y="17" class="st" font-size="10">y</text><text x="120" y="155" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="53,35 57,44 61,53 65,61 68,69 72,75 76,82 80,87 84,92 87,97 91,100 95,104 99,106 103,109 106,110 110,111 114,112 118,112 122,112 125,111 129,110 133,108 137,106 141,103 144,100 148,97 152,93 156,89 160,85"/><text x="53" y="156" class="st" font-size="9" text-anchor="middle">-2</text><text x="160" y="156" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M53,142v5M160,142v5"/><text x="118" y="114" class="st" font-size="9" text-anchor="end">2</text><path class="sa" d="M122,111h5"/><circle cx="124" cy="111" r="2.8" fill="#dc2626"/><text x="106" y="48" fill="#2563eb" font-size="8.5" font-weight="700" text-anchor="middle">y=f(x) (-2≤x≤1)</text></svg><div class="svg-cap">（原題示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由 $y$ 軸截距點 $(0,2)$ 的局部幾何特徵直接判讀係數：<br>
+        • <strong>(2) 正確：</strong>在 $x=0$ 附近圖形凹口向上，故 $f''(0)=2b \gt 0 \implies b\gt 0$。<br>
+        • <strong>(3) 正確：</strong>最低點位於 $y$ 軸左側，故在 $x=0$ 處切線斜率為正，即 $f'(0)=c \gt 0$。<br>
+        • <strong>(1) 錯誤：</strong>僅觀察局部凹口向上，無法確定 $a\gt 0$ 或 $a\lt 0$（例如 $a=-0.1, b=1.2, c=0.5$ 與 $a=0.1, b=1.2, c=0.5$ 在 $[-2,1]$ 上都呈現相同 U 形）。<br>
+        • <strong>(4) 錯誤：</strong>因為在 $[-2,1]$ 上圖形恆在 $x$ 軸上方，若 $a\gt 0$ 則在 $x\lt -2$ 有極大值（恆大於 $0$），故 $f(x)=0$ 僅有一負實根；若 $a\lt 0$ 則在 $x\gt 1$ 有極大值（恆大於 $0$），僅有一正實根！無論如何都<strong>只有 1 個實根</strong>。<br>
+        • <strong>(5) 正確：</strong>極小值在 $[-2,1]$ 內且大於 $0$，而三次函數的反曲點為極大點與極小點的中點，因極大值 $\gt$ 極小值 $\gt 0$，故反曲點的 $y$ 坐標（兩極值之平均）必 <strong>大於 $0$</strong>！</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>泰勒展開速讀技：</strong>$f(x)=2 + cx + bx^2 + ax^3$ 在 $x=0$ 處的斜率就是 $c$、凹凸性就是 $2b$，一眼秒殺 (2)(3)！</div>
+<span class="ans-tag">答：(2)(3)(5)</span>
+</div>
+<div id="q34" class="topic-card">
+<div class="topic-header"><span>第 34 題：含變上限積分之多項式方程式與勘根唯一性 『108數甲』</span><span class="page-badge">中叢 p.3-37</span></div>
+<div class="prob-text">34. 設 $f(x)$ 為實係數多項式函數，且 $xf(x)=3x^4-2x^3+x^2+\d\int_1^x f(t)\,dt$ 對 $x\ge 1$ 恆成立。試回答下列問題。 &nbsp;&nbsp; 『108數甲』<br>
+        (1) 試求 $f(1)$。<br>
+        (2) 試求 $f'(x)$。<br>
+        (3) 試求 $f(x)$。<br>
+        (4) 試證明恰有一個大於 $1$ 的正實數 $a$ 滿足 $\d\int_0^a f(x)\,dx = 1$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 代入 $x=1$：</strong>$1\cdot f(1) = 3-2+1+0 = \color{#dc2626}{2}$。<br>
+        <strong>(2) 兩邊對 $x$ 微分（左邊用乘法公式）：</strong>
+        \[ f(x) + x f'(x) = 12x^3 - 6x^2 + 2x + f(x) \implies x f'(x) = 12x^3 - 6x^2 + 2x \]
+        因 $f'(x)$ 為多項式且對 $x\ge 1$ 恆成立，兩邊同除 $x$ 得 <span class="hl-red">$f'(x) = 12x^2 - 6x + 2$</span>。<br>
+        <strong>(3) 積分並代入 $f(1)=2$：</strong>
+        \[ f(x) = 4x^3 - 3x^2 + 2x + C,\quad f(1) = 4-3+2+C = 2 \implies C = -1 \]
+        故 $f(x) = \color{#dc2626}{4x^3 - 3x^2 + 2x - 1}$。<br>
+        <strong>(4) 證明恰有一 $a\gt 1$ 滿足 $\d\int_0^a f(x)dx=1$：</strong><br>
+        令 $g(a) = \d\int_0^a (4x^3-3x^2+2x-1)\,dx = a^4 - a^3 + a^2 - a$。<br>
+        • 當 $a\ge 1$ 時，$g'(a) = f(a) = 4a^3-3a^2+2a-1 = a^2(4a-3)+(2a-1) \gt 0$，故 $g(a)$ 在 $[1,+\infty)$ 上<strong>嚴格遞增</strong>。<br>
+        • 檢查端點與極限：$g(1) = 1-1+1-1 = 0 \lt 1$，而 $g(2) = 16-8+4-2 = 10 \gt 1$。<br>
+        由勘根定理與嚴格遞增性，存在<strong>唯一</strong>實數 $a\in(1,2)$（必大於 $1$）滿足 $g(a)=1$，得證。</div>
+<span class="ans-tag">答：(1) $2$ &nbsp;｜&nbsp; (2) $12x^2-6x+2$ &nbsp;｜&nbsp; (3) $4x^3-3x^2+2x-1$ &nbsp;｜&nbsp; (4) 證明見詳解</span>
+</div>
+<div id="q35" class="topic-card">
+<div class="topic-header"><span>第 35 題：反導函數的微積分基本定理、因式整除與不等式（多選） 『109數甲』</span><span class="page-badge">中叢 p.3-37</span></div>
+<div class="prob-text">35. 設 $F(x)$、$f(x)$ 皆為實係數多項式函數。已知 $F'(x)=f(x)$，試選出正確的選項。 &nbsp;&nbsp; 『109數甲』<br>
+        (1) 若 $a\ge 0$，則 $F(a)-F(0)=\d\int_0^a f(t)dt$<br>
+        (2) 若 $F(x)$ 除以 $x$ 的商式為 $Q(x)$，則 $Q(0)=f(0)$<br>
+        (3) 若 $f(x)$ 可被 $x+1$ 整除，則 $F(x)-F(0)$ 可被 $(x+1)^2$ 整除<br>
+        (4) 若對所有實數 $x$，$F(x)\ge \d\frac{x^2}{2}$ 都成立，則對所有實數 $x$，$f(x)\ge x$ 也都成立<br>
+        (5) 若對所有 $x\gt 0$，$f(x)\ge x$ 都成立，則對所有 $x\gt 0$，$F(x)\ge \d\frac{x^2}{2}$ 也都成立</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>• <strong>(1) 正確：</strong>直接為微積分基本定理（事實上對任意實數 $a$ 皆成立）。<br>
+        • <strong>(2) 正確：</strong>由除法原理 $F(x)=xQ(x)+F(0)$，兩邊微分得 $f(x)=Q(x)+xQ'(x)$，代入 $x=0$ 得 $f(0)=Q(0)$。<br>
+        • <strong>(3) 錯誤：</strong>若 $(x+1)\mid f(x)$，即 $F'(-1)=0$，能被 $(x+1)^2$ 整除的是 <strong>$F(x)-F(-1)$</strong>，而非 $F(x)-F(0)$（反例：$\d f(x)=x+1, F(x)=\frac{x^2}{2}+x$，則 $\d F(-1)=-\frac{1}{2}\neq 0$）。<br>
+        • <strong>(4) 錯誤：</strong>反例 $\d F(x)=x^2+1 \ge \frac{x^2}{2}$，其導數 $f(x)=2x$ 在 $x=-1$ 時 $f(-1)=-2 \lt -1$。<br>
+        • <strong>(5) 錯誤：</strong>積分會差一個未知常數 $F(0)$！反例 $f(x)=x$，取 $\d F(x)=\frac{x^2}{2}-10$，顯然不滿足 $\d F(x)\ge\frac{x^2}{2}$。</div>
+<span class="ans-tag">答：(1)(2)</span>
+</div>
+<div id="q36" class="topic-card">
+<div class="topic-header"><span>第 36 題：貝茲曲線（Bézier curve）與絕對值定積分 『109數甲』</span><span class="page-badge">中叢 p.3-38</span></div>
+<div class="flex-row"><div class="flex-text">36. 坐標平面上，由 $A$、$B$、$C$、$D$ 四點所決定的「貝茲曲線」（Bézier curve）指的是次數不超過 $3$ 的多項式函數，其圖形通過 $A$、$D$ 兩點，且在點 $A$ 的切線通過點 $B$，在點 $D$ 的切線通過點 $C$。令 $y=f(x)$ 是由 $A(0,0)$、$B(1,4)$、$C(3,2)$、$D(4,0)$ 四點所決定的「貝茲曲線」，試回答下列問題。 &nbsp;&nbsp; 『109數甲』<br>
+        (1) 設 $y=f(x)$ 的圖形在點 $D$ 的切線方程式為 $y=ax+b$，其中 $a,b$ 為實數。求 $a,b$ 之值。<br>
+        (2) 試證明多項式 $f(x)$ 可以被 $x^2-4x$ 所整除。<br>
+        (3) 試求 $f(x)$。<br>
+        (4) 求定積分 $\d\int_2^6 |8f(x)|dx$ 之值。</div><div class="flex-svg"><svg width="235" height="185" viewBox="0 0 235 185"><path class="sg" d="M93,20V161M147,20V161M201,20V161M25,138H217M25,62H217M25,32H217"/><polygon fill="rgba(37,99,235,0.24)" points="93,93 93,47 95,48 98,49 101,51 103,52 106,54 109,56 112,58 114,60 117,62 120,64 122,67 125,69 128,72 130,75 133,78 136,81 139,84 141,87 144,90 147,93 147,93"/><polygon fill="rgba(220,38,38,0.22)" points="147,93 147,93 149,96 152,99 155,102 158,105 160,108 163,111 166,113 168,116 171,119 174,121 176,124 179,126 182,128 185,130 187,132 190,134 193,135 195,136 198,137 201,138 201,93"/><path class="sa" d="M20,93H224M39,166V13"/><polygon class="saf" points="228,93 222,90 222,96"/><polygon class="saf" points="39,9 36,15 42,15"/><text x="223" y="106" class="st" font-size="10">x</text><text x="45" y="17" class="st" font-size="10">y</text><text x="35" y="104" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="39,93 43,83 48,75 52,67 57,61 62,56 66,52 71,49 76,47 80,46 85,46 90,47 94,48 99,50 104,52 108,55 113,59 118,63 122,67 127,71 132,76 136,81 141,86 146,92 150,97 155,102 160,107 164,112 169,117 174,121 178,125 183,129 188,132 192,135 197,137 202,138 206,139"/><line x1="39" y1="93" x2="66" y2="32" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3,2"/><line x1="120" y1="62" x2="147" y2="93" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/><text x="93" y="105" class="st" font-size="9" text-anchor="middle">2</text><text x="147" y="105" class="st" font-size="9" text-anchor="middle">4</text><text x="201" y="105" class="st" font-size="9" text-anchor="middle">6</text><path class="sa" d="M93,90v5M147,90v5M201,90v5"/><text x="33" y="65" class="st" font-size="9" text-anchor="end">2</text><text x="33" y="35" class="st" font-size="9" text-anchor="end">4</text><path class="sa" d="M36,62h5M36,32h5"/><circle cx="39" cy="93" r="2.8" fill="#16a34a"/><circle cx="66" cy="32" r="2.8" fill="#16a34a"/><circle cx="120" cy="62" r="2.8" fill="#dc2626"/><circle cx="147" cy="93" r="2.8" fill="#dc2626"/><text x="70" y="34" fill="#16a34a" font-size="8.2" font-weight="700" text-anchor="start">B(1,4)</text><text x="124" y="58" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="start">C(3,2)</text><text x="176" y="141" fill="#2563eb" font-size="8.8" font-weight="700" text-anchor="middle">y=f(x)</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 求直線 $CD$（即點 $D$ 切線）：</strong><br>
+        斜率 $a = \d\frac{0-2}{4-3} = -2$，過 $D(4,0) \implies y = -2(x-4) = -2x+8$，故 <span class="hl-red">$a=-2,\; b=8$</span>。<br>
+        <strong>(2) 證明 $(x^2-4x)\mid f(x)$：</strong><br>
+        因為圖形通過 $A(0,0)$ 與 $D(4,0)$，故 $f(0)=0$ 且 $f(4)=0$；由因式定理知 $x$ 與 $x-4$ 均為 $f(x)$ 的因式，又兩者互質，故 $x(x-4)=x^2-4x$ 必整除 $f(x)$。<br>
+        <strong>(3) 求三次式 $f(x)$：</strong><br>
+        由 (2) 可設 $f(x)=x(x-4)(px+q)$。微分得 $f'(x)=(2x-4)(px+q)+x(x-4)p$。<br>
+        • 在 $A(0,0)$ 的切線過 $B(1,4) \implies f'(0)=\d\frac{4-0}{1-0}=4 \implies -4q=4 \implies q=-1$。<br>
+        • 在 $D(4,0)$ 的切線斜率 $f'(4)=-2 \implies 4(4p+q)=-2 \implies 4p-1=-\d\frac{1}{2} \implies p=\frac{1}{8}$。<br>
+        故 $f(x) = \color{#dc2626}{x(x-4)\left(\d\frac{1}{8}x-1\right)}$。<br>
+        <strong>(4) 拆絕對值求定積分：</strong><br>
+        $8f(x) = x(x-4)(x-8) = x^3 - 12x^2 + 32x$。<br>
+        在 $[2,4]$ 上 $8f(x)\ge 0$；在 $[4,6]$ 上 $8f(x)\le 0$。令 $F(x)=\d\frac{x^4}{4}-4x^3+16x^2$：<br>
+        $F(2)=4-32+64=36$，$F(4)=64-256+256=64$，$F(6)=324-864+576=36$。
+        \[ \int_2^6 |8f(x)|\,dx = \bigl(F(4)-F(2)\bigr) - \bigl(F(6)-F(4)\bigr) = (64-36) - (36-64) = 28 + 28 = \color{#dc2626}{56} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>(4) 對稱性驗算：</strong>$8f(x)=x(x-4)(x-8)$ 關於 $(4,0)$ 奇對稱，故 $[2,4]$ 與 $[4,6]$ 兩塊面積完全相等，只要算一塊 $28$ 再乘以 $2$ 即得 $56$！</div>
+<span class="ans-tag">答：(1) $a=-2,\; b=8$ &nbsp;｜&nbsp; (2) 證明見詳解 &nbsp;｜&nbsp; (3) $x(x-4)\left(\d\frac{1}{8}x-1\right)$ &nbsp;｜&nbsp; (4) $56$</span>
+</div>
+<div id="q37" class="topic-card">
+<div class="topic-header"><span>第 37 題：黎曼和極限轉化為定積分求值 『110數甲』</span><span class="page-badge">中叢 p.3-38</span></div>
+<div class="prob-text">37. 試求極限 $\d\lim_{n\to\infty}\frac{10^{10}}{n^{10}}\bigl(1^9+2^9+3^9+\cdots+(2n)^9\bigr)$ 的值。 &nbsp;&nbsp; 『110數甲』<br>
+        (1) $10^9$ &nbsp;&nbsp; (2) $10^9\times(2^{10}-1)$ &nbsp;&nbsp; (3) $2^9\times(10^{10}-1)$ &nbsp;&nbsp; (4) $10^9\times 2^{10}$ &nbsp;&nbsp; (5) $2^9\times 10^{10}$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>將原式改寫成標準黎曼和形式（區間 $[0,2]$ 分成 $2n$ 等分，步長 $\d \frac{1}{n}$）：
+        \[ \lim_{n\to\infty} 10^{10}\cdot\frac{1}{n}\sum_{k=1}^{2n}\left(\frac{k}{n}\right)^9 = 10^{10}\int_0^2 x^9\,dx = 10^{10}\left[\frac{x^{10}}{10}\right]_0^2 = 10^{10}\cdot\frac{2^{10}}{10} = \color{#dc2626}{10^9\times 2^{10}} \]
+        故選 <strong>(4)</strong>。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>注意求和上界是 <strong>$2n$</strong>（對應積分上限 $\d \frac{2n}{n}=2$），而非 $n$！</div>
+<span class="ans-tag">答：(4)</span>
+</div>
+<div id="q38" class="topic-card">
+<div class="topic-header"><span>第 38 題：由導函數恆正判別原函數與合成函數單調性（多選） 『110數甲』</span><span class="page-badge">中叢 p.3-38</span></div>
+<div class="prob-text">38. 設 $F(x)$ 為一實係數多項式且設 $F'(x)=f(x)$。已知 $f'(x)=x^2+1.1$ 對所有的實數 $x$ 均成立，試選出正確的選項。 &nbsp;&nbsp; 『110數甲』<br>
+        (1) $f'(x)$ 為遞增函數 &nbsp;&nbsp; (2) $f(x)$ 為遞增函數 &nbsp;&nbsp; (3) $F(x)$ 為遞增函數<br>
+        (4) $[f(x)]^2$ 為遞增函數 &nbsp;&nbsp; (5) $f(f(x))$ 為遞增函數</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>• <strong>(1) 錯誤：</strong>$f'(x)=x^2+1.1$ 在 $x\lt 0$ 遞減、$x\gt 0$ 遞增，非全域遞增。<br>
+        • <strong>(2) 正確：</strong>對所有實數 $x$，$f'(x)=x^2+1.1 \gt 0$，故 $f(x)$ 為嚴格遞增函數。<br>
+        • <strong>(3) 錯誤：</strong>$\d f(x)=\frac{x^3}{3}+1.1x+C$ 為三次多項式，當 $x\to -\infty$ 時 $F'(x)=f(x)\lt 0$，故 $F(x)$ 不可能全域遞增。<br>
+        • <strong>(4) 錯誤：</strong>$\bigl([f(x)]^2\bigr)' = 2f(x)f'(x)$；因三次式 $f(x)$ 必有負值區間，乘積會變號，非遞增。<br>
+        • <strong>(5) 正確：</strong>由連鎖律 $\bigl(f(f(x))\bigr)' = f'(f(x))\cdot f'(x) \gt 0$ 恆成立（或直觀：遞增函數合成遞增函數必為遞增函數）。</div>
+<span class="ans-tag">答：(2)(5)</span>
+</div>
+<div id="q39" class="topic-card">
+<div class="topic-header"><span>第 39 題：三次曲線與過原點直線之交點、面積與斜率範圍 『110數甲』</span><span class="page-badge">中叢 p.3-39</span></div>
+<div class="flex-row"><div class="flex-text">39. 坐標平面上，以 $\Gamma$ 表示多項式函數 $y=x^3-4x^2+5x$ 的圖形，且以 $L$ 表示直線 $y=mx$，其中 $m$ 為實數。根據上述，試回答下列問題。 &nbsp;&nbsp; 『110數甲』<br>
+        (1) 當 $m=2$ 時，試求出在 $x\ge 0$ 的範圍內，$\Gamma$ 與 $L$ 的三個相異交點的 $x$ 坐標。<br>
+        (2) 承 (1)，試求 $\Gamma$ 與 $L$ 所圍有界區域面積的值。<br>
+        (3) 在 $x\ge 0$ 的範圍內，若 $\Gamma$ 與 $L$ 有三個相異交點，則滿足此條件的 $m$ 之最大範圍為 $a\lt m\lt b$，試求 $a,b$ 之值。</div><div class="flex-svg"><svg width="235" height="190" viewBox="0 0 235 190"><path class="sg" d="M92,20V166M140,20V166M188,20V166M25,118H217M25,87H217M25,55H217"/><polygon fill="rgba(37,99,235,0.24)" points="44,150 47,146 50,142 52,139 55,135 58,133 60,130 63,128 66,126 68,124 71,123 74,122 76,121 79,120 82,119 84,119 87,119 90,118 92,118 92,118 90,120 87,122 84,124 82,125 79,127 76,129 74,131 71,132 68,134 66,136 63,138 60,140 58,141 55,143 52,145 50,147 47,148 44,150"/><polygon fill="rgba(220,38,38,0.20)" points="92,118 96,116 100,113 104,110 108,108 112,105 116,103 120,100 124,97 128,95 132,92 136,89 140,87 144,84 148,81 152,79 156,76 160,73 164,71 168,68 172,65 176,63 180,60 184,58 188,55 188,55 184,65 180,74 176,82 172,89 168,95 164,101 160,105 156,109 152,112 148,115 144,117 140,118 136,120 132,120 128,121 124,121 120,121 116,120 112,120 108,120 104,119 100,119 96,118 92,118"/><path class="sa" d="M20,150H224M44,171V13"/><polygon class="saf" points="228,150 222,147 222,153"/><polygon class="saf" points="44,9 41,15 47,15"/><text x="223" y="163" class="st" font-size="10">x</text><text x="50" y="17" class="st" font-size="10">y</text><text x="40" y="161" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="37,164 42,155 46,147 51,141 55,135 60,131 64,127 69,124 73,122 78,120 82,119 87,119 91,118 96,118 100,119 105,119 110,120 114,120 119,121 123,121 128,121 132,120 137,119 141,118 146,116 150,113 155,110 159,106 164,101 168,95 173,88 178,79 182,70 187,59 191,47 196,33 200,18"/><line x1="35" y1="156" x2="207" y2="42" stroke="#dc2626" stroke-width="1.9"/><text x="92" y="162" class="st" font-size="9" text-anchor="middle">1</text><text x="188" y="162" class="st" font-size="9" text-anchor="middle">3</text><path class="sa" d="M92,148v5M188,148v5"/><text x="38" y="121" class="st" font-size="9" text-anchor="end">2</text><text x="38" y="58" class="st" font-size="9" text-anchor="end">6</text><path class="sa" d="M42,118h5M42,55h5"/><circle cx="44" cy="150" r="2.8" fill="#16a34a"/><circle cx="92" cy="118" r="3" fill="#16a34a"/><circle cx="188" cy="55" r="3" fill="#16a34a"/><text x="87" y="114" fill="#16a34a" font-size="8.4" font-weight="700" text-anchor="end">(1,2)</text><text x="182" y="65" fill="#16a34a" font-size="8.4" font-weight="700" text-anchor="end">(3,6)</text><text x="159" y="42" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">L: y=2x</text><text x="155" y="128" fill="#2563eb" font-size="10.0" font-weight="700" text-anchor="middle">Γ</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 求 $m=2$ 時的交點：</strong>
+        \[ x^3-4x^2+5x = 2x \implies x(x^2-4x+3) = 0 \implies x(x-1)(x-3) = 0 \implies x = 0,\; 1,\; 3 \]
+        對應的三個相異交點坐標為 <strong>$(0,0)$、$(1,2)$、$(3,6)$</strong>（$x$ 坐標為 $0, 1, 3$）。<br>
+        <strong>(2) 分段求所圍有界區域面積：</strong><br>
+        在 $[0,1]$ 上 $\Gamma$ 在 $L$ 上方（$x^3-4x^2+3x\ge 0$）；在 $[1,3]$ 上 $L$ 在 $\Gamma$ 上方：
+        \[ A = \int_0^1 (x^3-4x^2+3x)\,dx + \int_1^3 (-x^3+4x^2-3x)\,dx \]
+        令 $F(x)=\d\frac{x^4}{4}-\frac{4x^3}{3}+\frac{3x^2}{2}$，算得 $F(0)=0$、$F(1)=\d\frac{5}{12}$、$F(3)=-\d\frac{9}{4}$：
+        \[ A = \bigl(F(1)-F(0)\bigr) + \bigl(F(1)-F(3)\bigr) = \frac{5}{12} + \left(\frac{5}{12} + \frac{27}{12}\right) = \color{#dc2626}{\frac{37}{12}} \]
+        <strong>(3) 求三個相異非負交點的 $m$ 範圍：</strong><br>
+        解 $x(x^2-4x+5-m)=0$，已知有一根 $x=0$，故二次方程式 $x^2-4x+(5-m)=0$ 必須有<strong>兩個相異正根</strong>：<br>
+        • 兩根和 $= 4 \gt 0$（恆成立）；<br>
+        • 判別式 $\Delta = (-4)^2 - 4(5-m) = 4m-4 \gt 0 \implies m \gt 1$；<br>
+        • 兩根積 $= 5-m \gt 0 \implies m \lt 5$。<br>
+        綜合得 $1 \lt m \lt 5$，故 <span class="hl-red">$a=1,\; b=5$</span>。</div>
+<span class="ans-tag">答：(1) $(0,0)$ 、 $(1,2)$ 、 $(3,6)$（$x$ 坐標 $0,1,3$） &nbsp;｜&nbsp; (2) $\d\frac{37}{12}$ &nbsp;｜&nbsp; (3) $a=1,\; b=5$</span>
+</div>
+<div id="q40" class="topic-card">
+<div class="topic-header"><span>第 40 題：數列不等式、夾擠定理與有限項下界推論（多選） 『111數甲』</span><span class="page-badge">中叢 p.3-40</span></div>
+<div class="prob-text">40. 假設兩數列 $\langle a_n\rangle$、$\langle b_n\rangle$，對所有正整數 $n$ 都滿足 $b_n+\d\frac{4n-1}{n} \lt a_n \lt 3b_n$。已知 $\d\lim_{n\to\infty} a_n = 6$。試選出正確的選項。 &nbsp;&nbsp; 『111數甲』<br>
+        (1) $b_n \lt 6-\d\frac{4n-1}{n}$ &nbsp;&nbsp; (2) $b_n \gt \d\frac{4n-1}{2n}$ &nbsp;&nbsp; (3) 數列 $\langle b_n\rangle$ 有可能發散<br>
+        (4) $a_{10000} \lt 6.1$ &nbsp;&nbsp; (5) $a_{10000} \gt 5.9$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由已知不等式 $b_n + \d\frac{4n-1}{n} \lt a_n \lt 3b_n$ 推出兩條核心關係：<br>
+        • <strong>(2) 正確：</strong>由頭尾得 $b_n+\d\frac{4n-1}{n} \lt 3b_n \implies 2b_n \gt \frac{4n-1}{n} \implies b_n \gt \frac{4n-1}{2n}$。<br>
+        • <strong>(3) 錯誤（必收斂）：</strong>結合左半邊得 $\d\frac{4n-1}{2n} \lt b_n \lt a_n - \frac{4n-1}{n}$。當 $n\to\infty$ 時，左界趨近 $2$、右界趨近 $6-4=2$，由夾擠定理必有 $\d\lim_{n\to\infty} b_n = 2$。<br>
+        • <strong>(5) 正確（超精彩推論！）：</strong>將 (2) 代回原不等式左半邊：
+        \[ a_n \gt b_n + \frac{4n-1}{n} \gt \frac{4n-1}{2n} + \frac{4n-1}{n} = \frac{3(4n-1)}{2n} = 6 - \frac{3}{2n} \]
+        代入 $n=10000$ 得 $a_{10000} \gt 6 - \d\frac{3}{20000} = 5.99985 \gt 5.9$！<br>
+        • <strong>(1)(4) 錯誤：</strong>極限為 $6$ 並不能限制單一有限項的上界！可構造 $a_n = 6 + \d\frac{10000}{n}$（此時 $a_{10000}=7 \gt 6.1$，且 $b_n$ 可取大於 $\d 6-\frac{4n-1}{n}$）。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>(4) 與 (5) 看似對稱，實則天差地遠：題目給的不等式對 $a_n$ 提供了<strong>嚴格的有限項下界 $\d 6-\frac{3}{2n}$</strong>，卻沒有提供任何有限項上界！</div>
+<span class="ans-tag">答：(2)(5)</span>
+</div>
+<div id="q41" class="topic-card">
+<div class="topic-header"><span>第 41 題：黎曼和極限與定積分式對應 『112數甲』</span><span class="page-badge">中叢 p.3-40</span></div>
+<div class="prob-text">41. 試問極限
+        \[ \lim_{n\to\infty}\frac{3}{n^2}\left(\sqrt{4n^2+9\times 1^2}+\sqrt{4n^2+9\times 2^2}+\cdots+\sqrt{4n^2+9\times(n-1)^2}\right) \]
+        的值可用下列哪一個定積分表示？ &nbsp;&nbsp; 『112數甲』<br>
+        (1) $\d\int_0^3 \sqrt{1+x^2}\,dx$ &nbsp;&nbsp; (2) $\d\int_0^3 \sqrt{1+9x^2}\,dx$ &nbsp;&nbsp; (3) $\d\int_0^3 \sqrt{4+x^2}\,dx$<br>
+        (4) $\d\int_0^3 \sqrt{4+9x^2}\,dx$ &nbsp;&nbsp; (5) $\d\int_0^3 \sqrt{4x^2+9}\,dx$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>將一個 $\d\frac{1}{n}$ 放入根號內（除以 $n^2$），保留 $\d\frac{3}{n}$ 作為分割寬度 $\Delta x$：
+        \[ \lim_{n\to\infty}\frac{3}{n}\sum_{k=1}^{n-1}\sqrt{4 + \left(\frac{3k}{n}\right)^2} \]
+        令分點 $x_k = \d\frac{3k}{n}$（當 $k$ 從 $1$ 到 $n-1$，$x_k$ 遍歷區間 $[0,3]$，且寬度 $\d \Delta x = \frac{3}{n}$），故此黎曼和極限即為：
+        \[ \int_0^3 \sqrt{4+x^2}\,dx \]
+        故選 <strong>(3)</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>防錯驗算：</strong>令 $\d x = \frac{3k}{n}$，則 $\d x^2 = \frac{9k^2}{n^2}$，恰好完美吸收了根號裡的係數 $9$，不會再多出一個 $9$！</div>
+<span class="ans-tag">答：(3)</span>
+</div>
+<div id="q42" class="topic-card">
+<div class="topic-header"><span>第 42 題：拋物線與圓的公切線及圓弧曲線所圍面積（題組） 『112數甲』</span><span class="page-badge">中叢 p.3-41</span></div>
+<div class="flex-row"><div class="flex-text">42. (1)-(3)題為題組<br>
+        設 $a,b$ 為實數，並設 $O$ 為坐標平面的原點。已知二次函數 $f(x)=ax^2$ 的圖形與圓 $\Omega: x^2+y^2-3y+b=0$ 皆通過點 $P\left(1,\d\frac{1}{2}\right)$，並令點 $C$ 為 $\Omega$ 的圓心。根據上述，試回答下列問題。 &nbsp;&nbsp; 『112數甲』<br>
+        (1) 試求向量 $\overrightarrow{CO}$ 與 $\overrightarrow{CP}$ 夾角的餘弦值。<br>
+        (2) 試證明 $y=f(x)$ 圖形與 $\Omega$ 在 $P$ 點有共同的切線。<br>
+        (3) 試求 $y=f(x)$ 圖形上方與 $\Omega$ 下半圓弧所圍區域的面積。</div><div class="flex-svg"><svg width="225" height="195" viewBox="0 0 225 195"><path class="sg" d="M74,20V171M158,20V171M40,135H192M40,93H192"/><polygon fill="rgba(37,99,235,0.26)" points="74,135 77,138 80,141 83,143 86,145 89,146 92,148 95,149 98,150 101,151 104,151 107,152 110,152 113,153 116,153 119,153 122,152 125,152 128,151 131,151 134,150 137,149 140,148 143,146 146,145 149,143 152,141 155,138 158,135 158,135 155,138 152,141 149,143 146,146 143,148 140,149 137,151 134,152 131,154 128,155 125,155 122,156 119,156 116,156 113,156 110,156 107,155 104,155 101,154 98,152 95,151 92,149 89,148 86,146 83,143 80,141 77,138 74,135"/><path class="sa" d="M36,156H198M116,176V13"/><polygon class="saf" points="202,156 196,153 196,159"/><polygon class="saf" points="116,9 113,15 119,15"/><text x="198" y="169" class="st" font-size="10">x</text><text x="122" y="17" class="st" font-size="10">y</text><text x="112" y="167" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.1" points="47,99 51,107 56,113 61,120 65,126 70,131 74,136 79,140 84,144 88,147 93,150 98,152 102,154 107,155 111,156 116,156 121,156 125,155 130,154 134,152 139,150 144,147 148,144 153,140 158,136 162,131 167,126 171,120 176,113 181,107 185,99"/><polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="175,93 175,87 174,81 172,75 170,69 167,64 164,59 160,54 156,49 151,45 146,42 140,39 134,37 128,35 122,34 116,34 110,34 104,35 98,37 92,39 86,42 81,45 76,49 72,54 68,59 65,64 62,69 60,75 58,81 57,87 57,93 57,100 58,106 60,112 62,118 65,123 68,128 72,133 76,137 81,141 86,145 92,148 98,150 104,151 110,152 116,153 122,152 128,151 134,150 140,148 146,145 151,141 156,137 160,133 164,128 167,123 170,118 172,112 174,106 175,100 175,93"/><line x1="116" y1="93" x2="158" y2="135" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="116" y1="93" x2="74" y2="135" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="116" cy="93" r="3" fill="#16a34a"/><circle cx="158" cy="135" r="3" fill="#dc2626"/><circle cx="74" cy="135" r="3" fill="#dc2626"/><text x="74" y="168" class="st" font-size="9" text-anchor="middle">-1</text><text x="158" y="168" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M74,154v5M158,154v5"/><text x="121" y="90" fill="#16a34a" font-size="8.2" font-weight="700" text-anchor="start">C(0,3/2)</text><text x="162" y="143" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="start">P(1,1/2)</text><text x="70" y="49" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle">Ω</text></svg><div class="svg-cap">（輔助示意圖；兩軸單位長 1:1）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>前置計算：</strong>將 $\d P\left(1,\frac{1}{2}\right)$ 代入兩式：<br>
+        • $f(1)=a=\d\frac{1}{2} \implies f(x)=\frac{1}{2}x^2$。<br>
+        • $1 + \d\frac{1}{4} - \frac{3}{2} + b = 0 \implies b = \frac{1}{4}$。圓配方得 $x^2 + \left(y-\d\frac{3}{2}\right)^2 = 2$，故圓心 $C\left(0,\d\frac{3}{2}\right)$，半徑 $\d r = \sqrt{2}$。<br>
+        <strong>(1) 求向量夾角餘弦值：</strong><br>
+        $\overrightarrow{CO}=\left(0,-\d\frac{3}{2}\right)$、$\overrightarrow{CP}=(1,-1)$：
+        \[ \cos\theta = \frac{\overrightarrow{CO}\cdot\overrightarrow{CP}}{|\overrightarrow{CO}||\overrightarrow{CP}|} = \frac{0 + \frac{3}{2}}{\frac{3}{2}\cdot\sqrt{2}} = \frac{1}{\sqrt{2}} = \color{#dc2626}{\frac{\sqrt{2}}{2}} \]
+        <strong>(2) 證明在 $P$ 點有共同切線：</strong><br>
+        • 拋物線在 $\d P\left(1,\frac{1}{2}\right)$ 的切線斜率為 $f'(1) = 1$。<br>
+        • 圓 $\Omega$ 在 $P$ 點的半徑向量 $\overrightarrow{CP}=(1,-1)$（斜率 $-1$），切線垂直於半徑，故圓在 $P$ 點的切線斜率亦為 $1$。<br>
+        兩切線過同一點 $P$ 且斜率相同，故為同一條公切線，得證。<br>
+        <strong>(3) 求拋物線上方與下半圓弧所圍面積：</strong><br>
+        由對稱性，兩圖形亦相切於 $\d Q\left(-1,\frac{1}{2}\right)$，且 $\angle PCQ = 2\times 45^\circ = 90^\circ$。<br>
+        以水平弦 $\d PQ\;(y=\frac{1}{2})$ 為基準分割：<br>
+        • 弦 $PQ$ 下方、拋物線上方之弓形面積 $= \d\int_{-1}^{1}\left(\frac{1}{2}-\frac{1}{2}x^2\right)dx = \left[\frac{x}{2}-\frac{x^3}{6}\right]_{-1}^{1} = \frac{2}{3}$。<br>
+        • 弦 $PQ$ 下方、圓弧上方之圓弓形面積 $= \text{扇形 }CPQ - \triangle CPQ = \d\frac{1}{4}\pi(\sqrt{2})^2 - \frac{1}{2}(\sqrt{2})^2 = \frac{\pi}{2} - 1$。<br>
+        兩者相減即得所求夾角區域面積：
+        \[ A = \frac{2}{3} - \left(\frac{\pi}{2} - 1\right) = \color{#dc2626}{\frac{5}{3} - \frac{\pi}{2}} \]</div>
+<span class="ans-tag">答：(1) $\d\frac{\sqrt{2}}{2}$ &nbsp;｜&nbsp; (2) 證明見詳解 &nbsp;｜&nbsp; (3) $\d\frac{5}{3}-\frac{\pi}{2}$</span>
+</div>
+<div id="q43" class="topic-card">
+<div class="topic-header"><span>第 43 題：三次函數導數、水平切線與所圍面積（題組） 『113數甲』</span><span class="page-badge">中叢 p.3-42</span></div>
+<div class="flex-row"><div class="flex-text">43. (1)-(3)題為題組<br>
+        坐標平面上，設 $\Gamma$ 為三次函數 $f(x)=x^3-9x^2+15x-4$ 的函數圖形。根據上述，試回答下列問題。 &nbsp;&nbsp; 『113數甲』<br>
+        (1) 試問下列何者為 $f(x)$ 的導函數？<br>
+        ① $x^2-9x+15$ &nbsp;&nbsp; ② $3x^3-18x^2+15x-4$ &nbsp;&nbsp; ③ $3x^3-18x^2+15x$<br>
+        ④ $3x^2-18x+15$ &nbsp;&nbsp; ⑤ $x^2-18x+15$<br>
+        (2) 試說明 $P(1,3)$ 為 $\Gamma$ 上之一點，並求 $\Gamma$ 在 $P$ 點的切線 $L$ 的方程式。<br>
+        (3) 承 (2)，試求 $\Gamma$ 和 $L$ 所圍成有界區域的面積。</div><div class="flex-svg"><svg width="235" height="185" viewBox="0 0 235 185"><path class="sg" d="M60,20V161M152,20V161M198,20V161M25,146H217M25,52H217"/><polygon fill="rgba(37,99,235,0.22)" points="60,52 64,52 69,52 74,52 78,52 83,52 87,52 92,52 97,52 101,52 106,52 111,52 115,52 120,52 124,52 129,52 134,52 138,52 143,52 148,52 152,52 157,52 161,52 166,52 171,52 175,52 180,52 185,52 189,52 194,52 198,52 198,52 194,72 189,89 185,104 180,116 175,126 171,134 166,139 161,143 157,146 152,146 148,146 143,144 138,141 134,137 129,132 124,126 120,120 115,113 111,106 106,99 101,92 97,85 92,79 87,73 83,67 78,62 74,58 69,55 64,53 60,52"/><path class="sa" d="M20,61H224M37,166V13"/><polygon class="saf" points="228,61 222,58 222,64"/><polygon class="saf" points="37,9 34,15 40,15"/><text x="223" y="74" class="st" font-size="10">x</text><text x="43" y="17" class="st" font-size="10">y</text><text x="33" y="72" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="30,89 34,78 38,69 43,63 47,58 52,55 56,53 61,52 65,53 69,55 74,58 78,62 83,67 87,72 92,78 96,84 100,91 105,98 109,104 114,111 118,117 123,123 127,129 131,134 136,138 140,142 145,145 149,146 154,146 158,145 162,143 167,139 171,133 176,125 180,116 184,104 189,90 193,74 198,56 202,35 207,11"/><line x1="30" y1="52" x2="210" y2="52" stroke="#dc2626" stroke-width="1.9"/><text x="60" y="73" class="st" font-size="9" text-anchor="middle">1</text><text x="152" y="73" class="st" font-size="9" text-anchor="middle">5</text><text x="198" y="73" class="st" font-size="9" text-anchor="middle">7</text><path class="sa" d="M60,59v5M152,59v5M198,59v5"/><text x="31" y="55" class="st" font-size="9" text-anchor="end">3</text><path class="sa" d="M34,52h5"/><circle cx="60" cy="52" r="3.2" fill="#dc2626"/><circle cx="198" cy="52" r="3.2" fill="#16a34a"/><text x="63" y="46" fill="#dc2626" font-size="8.4" font-weight="700" text-anchor="start">P(1,3)</text><text x="193" y="46" fill="#16a34a" font-size="8.4" font-weight="700" text-anchor="end">(7,3)</text><text x="134" y="99" fill="#2563eb" font-size="9.0" font-weight="700" text-anchor="middle">面積=108</text></svg><div class="svg-cap">（輔助示意圖；兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 求導函數：</strong>$f'(x) = 3x^2-18x+15$，故選 <strong>④</strong>。<br>
+        <strong>(2) 驗證 $P(1,3)$ 並求切線 $L$：</strong><br>
+        代入 $x=1$：$f(1)=1-9+15-4=3$，故 $P(1,3)$ 在 $\Gamma$ 上。<br>
+        切線斜率 $m=f'(1)=3-18+15=0$，故水平切線 $L$ 的方程式為 <span class="hl-red">$y=3$</span>。<br>
+        <strong>(3) 求 $\Gamma$ 與 $L$ 所圍面積：</strong><br>
+        解聯立 $x^3-9x^2+15x-4 = 3 \implies x^3-9x^2+15x-7 = 0 \implies (x-1)^2(x-7) = 0$，另一交點在 $x=7$。<br>
+        在 $[1,7]$ 上 $L$ 位於 $\Gamma$ 上方：
+        \[ A = \int_1^7 \bigl(3 - (x^3-9x^2+15x-4)\bigr)\,dx = \int_1^7 (-x^3+9x^2-15x+7)\,dx \]
+        \[ = \left[-\frac{x^4}{4}+3x^3-\frac{15x^2}{2}+7x\right]_1^7 = \frac{441}{4} - \frac{9}{4} = \frac{432}{4} = \color{#dc2626}{108} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸雙秒殺（根與係數＋十二分之一公式）】</span>
+        • <strong>常數項秒找第三根：</strong>$x^3-9x^2+15x-7=0$ 已知有二重根 $x=1$，觀察常數項 $-7 = (-1)^2 \times (-7)$，立即得知第三根為 <strong>$x=7$</strong>！<br>
+        • <strong>十二分之一公式秒算 (3)：</strong>$A = \d\frac{|1|}{12}(7-1)^4 = \frac{1296}{12} = 108$！</div>
+<span class="ans-tag">答：(1) ④ &nbsp;｜&nbsp; (2) $y=3$ &nbsp;｜&nbsp; (3) $108$</span>
+</div>
+<div id="q44" class="topic-card">
+<div class="topic-header"><span>第 44 題：含參數二次函數之定面積與最大旋轉體體積（題組） 『114數甲』</span><span class="page-badge">中叢 p.3-43</span></div>
+<div class="prob-text">44. (1)-(3)題為題組<br>
+        設實係數多項式函數 $f(x)=3ax^2+(1-a)$，其中 $-\d\frac{1}{2}\le a\le 1$。在坐標平面上，令 $\Gamma$ 為 $y=f(x)$ 與 $x$ 軸在 $-1\le x\le 1$ 所圍的區域。根據上述，試回答下列問題。 &nbsp;&nbsp; 『114數甲』<br>
+        (1) 證明當 $-1\le x\le 1$ 時，$f(x)\ge 0$ 皆成立。<br>
+        (2) 證明對於所有 $a\in\left[-\d\frac{1}{2},1\right]$，$\Gamma$ 的面積皆為 $2$。<br>
+        (3) 令 $V$ 為 $\Gamma$ 繞 $x$ 軸旋轉所得旋轉體的體積。試問對所有 $a\in\left[-\d\frac{1}{2},1\right]$，$V$ 是否都相等？若相等，則求其值；若不相等，則當 $a$ 為多少時，$V$ 有最大值，並求此最大值。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 分 $a$ 的正負證明 $f(x)\ge 0$：</strong><br>
+        因為 $-1\le x\le 1 \implies 0\le x^2\le 1$：<br>
+        • 若 $0\le a\le 1$，則 $3ax^2\ge 0$ 且 $1-a\ge 0 \implies f(x) \ge 1-a \ge 0$。<br>
+        • 若 $\d -\frac{1}{2}\le a\lt 0$，則 $3ax^2\ge 3a(1)=3a \implies f(x)\ge 3a+(1-a) = 2a+1 \ge 0$。<br>
+        故對所有 $x\in[-1,1]$ 與 $\d a\in[-\frac{1}{2},1]$，恆有 $f(x)\ge 0$，得證。<br>
+        <strong>(2) 證明面積恆為定值 $2$：</strong><br>
+        由 (1) 知 $f(x)\ge 0$ 且為偶函數，故 $\Gamma$ 的面積為：
+        \[ \text{Area}(\Gamma) = \int_{-1}^{1} \bigl(3ax^2+(1-a)\bigr)\,dx = 2\left[ax^3 + (1-a)x\right]_0^1 = 2\bigl(a+(1-a)\bigr) = 2 \]
+        與 $a$ 無關，恆為 $2$，得證。<br>
+        <strong>(3) 求旋轉體體積 $V(a)$ 與最大值：</strong>
+        \[ V(a) = \pi\int_{-1}^{1} \bigl(3ax^2+(1-a)\bigr)^2\,dx = 2\pi\int_0^1 \bigl(9a^2 x^4 + 6a(1-a)x^2 + (1-a)^2\bigr)\,dx \]
+        \[ = 2\pi\left[\frac{9}{5}a^2 x^5 + 2a(1-a)x^3 + (1-a)^2 x\right]_0^1 = 2\pi\left(\frac{9}{5}a^2 + 2a - 2a^2 + 1 - 2a + a^2\right) = 2\pi\left(\frac{4}{5}a^2 + 1\right) \]
+        因為 $V(a)$ 隨 $a^2$ 遞增，故對不同 $a$ <strong>不相等</strong>；在 $\d a\in\left[-\frac{1}{2},1\right]$ 上，當 <strong>$a=1$</strong> 時 $a^2$ 最大，此時 $V$ 達最大值：
+        \[ V(1) = 2\pi\left(\frac{4}{5}+1\right) = \color{#dc2626}{\frac{18}{5}\pi} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>柯西／變異數直覺：</strong>既然 $\d \int_{-1}^1 f(x)dx = 2$ 為定值（平均高度恆為 $1$），則 $\d \int_{-1}^1 [f(x)]^2 dx = \int_{-1}^1 (f(x)-1)^2 dx + 2$，其中 $f(x)-1 = a(3x^2-1)$，平方積分必正比於 $a^2$，立刻看出 $a=1$ 時體積最大！</div>
+<span class="ans-tag">答：(1) 證明見詳解 &nbsp;｜&nbsp; (2) 證明見詳解 &nbsp;｜&nbsp; (3) 不相等；$a=1$ 時最大值為 $\d\frac{18}{5}\pi$</span>
+</div>
+<div id="q45" class="topic-card">
+<div class="topic-header"><span>第 45 題：變上限積分恆等式反求多項式與閉區間最值（題組） 『115數甲』</span><span class="page-badge">中叢 p.3-44</span></div>
+<div class="prob-text">45. (1)-(3)題為題組<br>
+        設 $p(x),\; q(x)$ 為實係數多項式，已知 $q(x)$ 為首項係數為 $1$ 的二次式，且滿足 $[q(x)]^2 = x\d\int_1^x p(t)dt$。根據上述，試回答下列問題。 &nbsp;&nbsp; 『115數甲』<br>
+        (1) 試證明 $q(0)=q(1)$。<br>
+        (2) 試求 $p(x)$。<br>
+        (3) 試求多項式函數 $\d\int_1^x \bigl(p(t)-q(t)\bigr)dt$ 在閉區間 $\left[\d\frac{1}{2}, 3\right]$ 上的最大值與最小值。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 證明 $q(0)=q(1)$：</strong><br>
+        • 將 $x=0$ 代入原式：$[q(0)]^2 = 0\cdot\d\int_1^0 p(t)dt = 0 \implies q(0)=0$。<br>
+        • 將 $x=1$ 代入原式：$[q(1)]^2 = 1\cdot\d\int_1^1 p(t)dt = 0 \implies q(1)=0$。<br>
+        故 $q(0)=q(1)=0$，得證。<br>
+        <strong>(2) 求 $p(x)$：</strong><br>
+        因為 $q(x)$ 為首項係數 $1$ 的二次式且以 $0, 1$ 為根，故 $q(x)=x(x-1)=x^2-x$。<br>
+        代回原恆等式：
+        \[ x^2(x-1)^2 = x\int_1^x p(t)\,dt \implies \int_1^x p(t)\,dt = x(x-1)^2 = x^3 - 2x^2 + x \]
+        兩邊對 $x$ 微分（微積分第一基本定理），即得：
+        \[ p(x) = \color{#dc2626}{3x^2 - 4x + 1} \]
+        <strong>(3) 求閉區間 $\left[\d\frac{1}{2}, 3\right]$ 上之最大值與最小值：</strong><br>
+        令 $H(x) = \d\int_1^x \bigl(p(t)-q(t)\bigr)\,dt$，則：
+        \[ H'(x) = p(x)-q(x) = (3x^2-4x+1) - (x^2-x) = 2x^2 - 3x + 1 = (2x-1)(x-1) \]
+        在 $\left[\d\frac{1}{2}, 3\right]$ 上分析單調性：<br>
+        • $\d\frac{1}{2} \lt x \lt 1$：$H'(x)\lt 0$（遞減）；$1 \lt x \lt 3$：$H'(x)\gt 0$（遞增）。<br>
+        故<strong>最小值</strong>必發生於 $x=1$：$H(1) = \d\int_1^1 \bigl(p(t)-q(t)\bigr)dt = \color{#dc2626}{0}$。<br>
+        計算 $H(x) = \left[\d\frac{2}{3}t^3 - \frac{3}{2}t^2 + t\right]_1^x = \frac{2}{3}x^3 - \frac{3}{2}x^2 + x - \frac{1}{6}$，比較兩端點：<br>
+        • $H\left(\d\frac{1}{2}\right) = \frac{1}{12} - \frac{3}{8} + \frac{1}{2} - \frac{1}{6} = \frac{1}{24}$。<br>
+        • $H(3) = 18 - \d\frac{27}{2} + 3 - \frac{1}{6} = \frac{45}{6} - \frac{1}{6} = \color{#dc2626}{\frac{22}{3}}$。<br>
+        故最大值為 $\d\frac{22}{3}$，最小值為 $0$。</div>
+<span class="ans-tag">答：(1) 證明見詳解 &nbsp;｜&nbsp; (2) $p(x)=3x^2-4x+1$ &nbsp;｜&nbsp; (3) 最大值 $\d\frac{22}{3}$ ，最小值 $0$</span>
+</div>
+</div>
+<a href="#top-index" class="back-to-top">↑ 索引</a>
+<script>
+function setTheme(dark){document.body.classList.toggle('dark-mode',dark);}
+function printDoc(){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise().then(()=>{window.print();});}else{window.print();}}
+</script>
+</body>
+</html>

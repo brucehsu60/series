@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中叢第五冊 3-1 積分的意義（p.3-2～p.3-17）完整詳解與精準坐標圖解</title>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],macros:{d:'\\displaystyle'}},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--text:#1e293b;--subtext-color:#475569;--border:#cbd5e1;--primary:#1e3a8a;--hero-bg:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);--mod-bg:linear-gradient(90deg,#0f172a 0%,#1e3a8a 100%);--reg-bg:#eff6ff;--reg-bd:#3b82f6;--pro-bg:#fffbeb;--pro-bd:#f59e0b;--tip-bg:#fef2f2;--tip-bd:#ef4444;--ans-bg:#f0fdf4;--ans-bd:#16a34a;--svg-stroke:#334155;--svg-grid:#e2e8f0;--svg-halo:#ffffff;--hl-blue:#2563eb;--hl-red:#dc2626}
+body.dark-mode{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--subtext-color:#94a3b8;--border:#334155;--primary:#93c5fd;--hero-bg:linear-gradient(135deg,#020617 0%,#1e3a8a 100%);--mod-bg:linear-gradient(90deg,#020617 0%,#1e40af 100%);--reg-bg:#172554;--reg-bd:#60a5fa;--pro-bg:#451a03;--pro-bd:#fbbf24;--tip-bg:#450a0a;--tip-bd:#f87171;--ans-bg:#052e16;--ans-bd:#4ade80;--svg-stroke:#cbd5e1;--svg-grid:#334155;--svg-halo:#1e293b;--hl-blue:#60a5fa;--hl-red:#f87171}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.8;margin:0;padding:70px 18px 60px;transition:background .2s,color .2s}
+.toolbar{position:fixed;top:0;left:0;right:0;background:var(--card);border-bottom:1px solid var(--border);padding:9px 16px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.toolbar button{padding:8px 16px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s}
+.toolbar button:hover{border-color:#3b82f6;color:#2563eb}
+.container{max-width:1040px;margin:0 auto}
+.header-card{background:var(--hero-bg);color:#fff;border-radius:14px;padding:28px 24px;margin-bottom:24px;text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.15)}
+.header-card h1{margin:0 0 8px;font-size:25px;letter-spacing:.5px}
+.header-card p{margin:0;color:#cbd5e1;font-size:14.5px}
+.toc-card{background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);border-radius:12px;padding:22px 26px;margin-bottom:30px;box-shadow:0 6px 18px rgba(2,132,199,.25)}
+.toc-main-header{font-size:20px;font-weight:800;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.35);padding-bottom:8px;margin-bottom:14px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 24px}
+.toc-group-title{display:block;font-size:15.5px;font-weight:800;color:#fef08a;text-decoration:none;margin-bottom:6px}
+.toc-sublist{list-style:none;margin:0;padding:0 0 0 10px;border-left:2px solid rgba(255,255,255,.35);display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:4px 8px}
+.toc-sublist a{color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;display:block;padding:2px 6px;border-radius:4px}
+.toc-sublist a:hover{background:rgba(255,255,255,.2)}
+.module-title,.topic-card{scroll-margin-top:72px}
+.module-title{font-size:20px;font-weight:800;margin:36px 0 18px;padding:12px 18px;background:var(--mod-bg);color:#fff;border-left:6px solid #fbbf24;border-radius:8px}
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.topic-header{font-size:18.5px;font-weight:800;margin:0 0 14px;color:var(--primary);border-bottom:2px dashed var(--border);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.page-badge{font-size:12.5px;font-weight:700;color:var(--subtext-color);background:var(--bg);padding:2px 10px;border-radius:999px;border:1px solid var(--border)}
+.prob-text,.flex-text{font-size:15.5px;line-height:1.85}
+.flex-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.flex-text{flex:1 1 460px}
+.flex-svg{flex:0 0 auto;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px}
+.flex-svg svg{display:block;margin:0 auto}
+.flex-svg svg text{paint-order:stroke;stroke:var(--svg-halo,#ffffff);stroke-width:3px;stroke-linejoin:round}
+.sg{stroke:var(--svg-grid,#e2e8f0);stroke-width:1;fill:none}
+.sa{stroke:var(--svg-stroke,#334155);stroke-width:1.4;fill:none}
+.saf{fill:var(--svg-stroke,#334155)}
+.st{fill:var(--svg-stroke,#334155);font-weight:700}
+.svg-cap{font-size:11px;color:var(--subtext-color);text-align:center;margin-top:2px}
+.hl-blue{color:var(--hl-blue);font-weight:700}.hl-red{color:var(--hl-red);font-weight:700}
+.theorem-box{background:var(--reg-bg);border-left:6px solid var(--reg-bd);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+.example-box{background:var(--pro-bg);border-left:6px solid var(--pro-bd);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+.tip-box{background:var(--tip-bg);border:2px solid var(--tip-bd);border-left:8px solid var(--tip-bd);padding:13px 16px;border-radius:8px;margin:14px 0}
+.ans-tag{background:var(--ans-bg);border:1.5px solid var(--ans-bd);padding:6px 15px;border-radius:6px;font-weight:700;display:inline-block;margin-top:6px;font-size:15.5px}
+.box-title{font-weight:800;margin-bottom:6px;display:block;font-size:16px}
+.back-to-top{position:fixed;right:20px;bottom:22px;background:#1e3a8a;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:999}
+@media print{
+  body,body.dark-mode{padding:0;background:#fff!important;color:#000!important;--svg-stroke:#000;--svg-grid:#cbd5e1;--svg-halo:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .toolbar,.back-to-top{display:none!important}
+  .header-card,.module-title,.toc-card{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none!important}
+  .header-card p,.toc-main-header,.toc-group-title,.toc-sublist a{color:#000!important}
+  .topic-card{page-break-inside:auto;border:1px solid #000;box-shadow:none;background:#fff!important}
+  .theorem-box,.example-box{page-break-inside:auto}
+  .tip-box{border:3px solid #000!important;border-left:10px solid #000!important;page-break-inside:avoid}
+  .ans-tag{border:3px double #000!important;page-break-inside:avoid}
+  strong,.hl-blue,.hl-red{font-weight:700;text-decoration:none!important}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="document.getElementById('top-index').scrollIntoView({behavior:'smooth'})">📑 回到索引</button>
+  <button onclick="setTheme(false)">📄 預設好讀</button>
+  <button onclick="setTheme(true)">🌙 護眼暗色</button>
+  <button onclick="printDoc()">🖨️ 立即列印 (Ctrl+P)</button>
+</div>
+<div class="container">
+  <div class="header-card">
+    <h1>第三章 積分：3-1 積分的意義 完整詳解與精準圖解</h1>
+    <p>100% 完整對應中叢第五冊 p.3-2 ～ p.3-17（（一）第 1～4 題 ＋（二）第 1～32 題，共 36 題）｜精準坐標 SVG 圖解 ＋ 學霸秒殺與易錯防雷</p>
+  </div>
+  <nav id="top-index" class="toc-card" aria-label="章節快速索引">
+    <div class="toc-main-header">3-1 積分的意義（快速跳轉索引）</div>
+    <div class="toc-grid">
+      <div>
+        <a href="#mod-1" class="toc-group-title">（一）積分：上和、下和與逼近 (Q1～Q4)</a>
+        <ul class="toc-sublist">
+          <li><a href="#p1-q1">第 1 題 (p.3-2)</a></li>
+          <li><a href="#p1-q2">第 2 題 (p.3-2)</a></li>
+          <li><a href="#p1-q3">第 3 題 (p.3-3)</a></li>
+          <li><a href="#p1-q4">第 4 題 (p.3-3)</a></li>
+        </ul>
+      </div>
+      <div>
+        <a href="#mod-2" class="toc-group-title">（二）定積分與反導函數：面積與性質 (Q1～Q16)</a>
+        <ul class="toc-sublist">
+          <li><a href="#p2-q1">第 1 題 (p.3-6)</a></li><li><a href="#p2-q2">第 2 題 (p.3-6)</a></li>
+          <li><a href="#p2-q3">第 3 題 (p.3-6)</a></li><li><a href="#p2-q4">第 4 題 (p.3-7)</a></li>
+          <li><a href="#p2-q5">第 5 題 (p.3-8)</a></li><li><a href="#p2-q6">第 6 題 (p.3-8)</a></li>
+          <li><a href="#p2-q7">第 7 題 (p.3-9)</a></li><li><a href="#p2-q8">第 8 題 (p.3-9)</a></li>
+          <li><a href="#p2-q9">第 9 題 (p.3-9)</a></li><li><a href="#p2-q10">第 10 題 (p.3-10)</a></li>
+          <li><a href="#p2-q11">第 11 題 (p.3-10)</a></li><li><a href="#p2-q12">第 12 題 (p.3-10)</a></li>
+          <li><a href="#p2-q13">第 13 題 (p.3-10)</a></li><li><a href="#p2-q14">第 14 題 (p.3-11)</a></li>
+          <li><a href="#p2-q15">第 15 題 (p.3-11)</a></li><li><a href="#p2-q16">第 16 題 (p.3-11)</a></li>
+        </ul>
+      </div>
+      <div>
+        <a href="#p2-q17" class="toc-group-title">（二）定積分與反導函數：面積與綜合應用 (Q17～Q32)</a>
+        <ul class="toc-sublist">
+          <li><a href="#p2-q17">第 17 題 (p.3-12)</a></li><li><a href="#p2-q18">第 18 題 (p.3-12)</a></li>
+          <li><a href="#p2-q19">第 19 題 (p.3-12)</a></li><li><a href="#p2-q20">第 20 題 (p.3-13)</a></li>
+          <li><a href="#p2-q21">第 21 題 (p.3-13)</a></li><li><a href="#p2-q22">第 22 題 (p.3-13)</a></li>
+          <li><a href="#p2-q23">第 23 題 (p.3-14)</a></li><li><a href="#p2-q24">第 24 題 (p.3-14)</a></li>
+          <li><a href="#p2-q25">第 25 題 (p.3-14)</a></li><li><a href="#p2-q26">第 26 題 (p.3-15)</a></li>
+          <li><a href="#p2-q27">第 27 題 (p.3-15)</a></li><li><a href="#p2-q28">第 28 題 (p.3-15)</a></li>
+          <li><a href="#p2-q29">第 29 題 (p.3-16)</a></li><li><a href="#p2-q30">第 30 題 (p.3-16)</a></li>
+          <li><a href="#p2-q31">第 31 題 (p.3-16)</a></li><li><a href="#p2-q32">第 32 題 (p.3-17)</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<div id="mod-1" class="module-title">（一）積分：上和、下和與黎曼和逼近（中叢 p.3-2 ～ p.3-3 第 1 題 ～ 第 4 題）</div>
+<div id="p1-q1" class="topic-card">
+<div class="topic-header"><span>（一）第 1 題：一次函數的上和、下和與面積逼近</span><span class="page-badge">中叢 p.3-2</span></div>
+<div class="flex-row"><div class="flex-text">1. 用“分割求近似和”與“逼近求極限值”的方法。若 $f(x)=3x+1$ 的圖形與直線 $x=0$、$x=2$ 及 $x$ 軸所圍成的圖形區域為 $R$，將區間 $[0,2]$ 平分成 $n$ 等分，求 $f(x)$ 在區間 $[0,2]$ 的上和與下和，並求區域 $R$ 的面積。</div><div class="flex-svg"><svg width="240" height="190" viewBox="0 0 240 190"><path class="sg" d="M80,20V166M109,20V166M138,20V166M167,20V166M196,20V166M25,135H222M25,101H222M25,68H222M25,34H222"/><rect x="51" y="115" width="29" height="37" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="51" y="135" width="29" height="17" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="80" y="95" width="29" height="58" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="80" y="115" width="29" height="37" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="109" y="74" width="29" height="78" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="109" y="95" width="29" height="58" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="138" y="54" width="29" height="98" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="138" y="74" width="29" height="78" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="167" y="34" width="29" height="119" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="167" y="54" width="29" height="98" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><path class="sa" d="M20,152H229M51,171V13"/><polygon class="saf" points="233,152 227,149 227,155"/><polygon class="saf" points="51,9 48,15 54,15"/><text x="228" y="165" class="st" font-size="10">x</text><text x="57" y="17" class="st" font-size="10">y</text><text x="47" y="163" class="st" font-size="9" text-anchor="end">O</text><line x1="36" y1="146" x2="207" y2="26" stroke="#2563eb" stroke-width="2.2"/><line x1="196" y1="152" x2="196" y2="34" stroke="#334155" stroke-width="1.1" stroke-dasharray="3,2"/><text x="80" y="164" class="st" font-size="9" text-anchor="middle">2/n</text><text x="109" y="164" class="st" font-size="9" text-anchor="middle">4/n</text><text x="167" y="164" class="st" font-size="9" text-anchor="middle">2(n-1)/n</text><text x="196" y="164" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M80,150v5M109,150v5M167,150v5M196,150v5"/><text x="45" y="138" class="st" font-size="9" text-anchor="end">1</text><text x="45" y="37" class="st" font-size="9" text-anchor="end">7</text><path class="sa" d="M48,135h5M48,34h5"/><circle cx="51" cy="135" r="3" fill="#16a34a"/><circle cx="196" cy="34" r="3" fill="#dc2626"/><text x="131" y="39" fill="#2563eb" font-size="9.5" font-weight="700" text-anchor="middle">y=3x+1</text><text x="83" y="66" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="start">紅虛:上和 Uₙ</text><text x="83" y="85" fill="#2563eb" font-size="8.8" font-weight="700" text-anchor="start">藍實:下和 Lₙ</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>因為 $f(x)=3x+1$ 在 $[0,2]$ 上<strong>嚴格遞增</strong>，將 $[0,2]$ 平分成 $n$ 等分，每段寬度 $\Delta x = \d\frac{2}{n}$，分點為 $x_k = \d\frac{2k}{n}$（$k=0,1,\dots,n$）。<br>
+    <strong>1. 上和 $U_n$（各區間取右端點）：</strong>
+    \[ U_n = \sum_{k=1}^{n} f(x_k)\Delta x = \frac{2}{n}\sum_{k=1}^{n}\left(3\cdot\frac{2k}{n}+1\right) = \frac{2}{n}\left(\frac{6}{n}\cdot\frac{n(n+1)}{2}+n\right) = \frac{6(n+1)}{n}+2 = \color{#2563eb}{8+\frac{6}{n}} \]
+    <strong>2. 下和 $L_n$（各區間取左端點）：</strong>
+    \[ L_n = \sum_{k=0}^{n-1} f(x_k)\Delta x = \frac{2}{n}\sum_{k=0}^{n-1}\left(3\cdot\frac{2k}{n}+1\right) = \frac{2}{n}\left(\frac{6}{n}\cdot\frac{(n-1)n}{2}+n\right) = \frac{6(n-1)}{n}+2 = \color{#2563eb}{8-\frac{6}{n}} \]
+    <strong>3. 夾擠求區域 $R$ 的面積：</strong>因為 $L_n \le R \le U_n$，且 $\d\lim_{n\to\infty}\left(8-\frac{6}{n}\right)=\lim_{n\to\infty}\left(8+\frac{6}{n}\right)=8$，由夾擠定理得區域 $R$ 面積為 <span class="hl-red">$8$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場 10 秒驗算】</span><strong>1. 伸縮相消求下和（免重算級數）：</strong>遞增函數的上下和差值滿足
+    \[ U_n - L_n = \Delta x\bigl[f(2)-f(0)\bigr] = \frac{2}{n}\cdot(7-1) = \frac{12}{n} \]
+    故 $L_n = U_n - \d\frac{12}{n} = \left(8+\frac{6}{n}\right) - \frac{12}{n} = 8-\frac{6}{n}$，省下一半計算！<br>
+    <strong>2. 梯形公式驗算：</strong>上底 $f(0)=1$、下底 $f(2)=7$、高 $2$，面積 $= \d\frac{(1+7)\times 2}{2} = 8$，且線性函數的上下和必對稱落在面積兩側 $8\pm\d\frac{6}{n}$。</div>
+<span class="ans-tag">答：$U_n = 8+\d\frac{6}{n}$ ； $L_n = 8-\d\frac{6}{n}$ ； $R$ 面積為 $8$</span>
+</div>
+<div id="p1-q2" class="topic-card">
+<div class="topic-header"><span>（一）第 2 題：單調函數上和與下和的差值估算</span><span class="page-badge">中叢 p.3-2</span></div>
+<div class="prob-text">2. 設函數 $f(x)=x^3$ 的圖形與直線 $y=0$，$x=0$ 及 $x=1$ 所圍成的區域 $R$，將閉區間 $[0,1]$ 等分成 $n$ 個線段後，設其下和為 $L_n$，上和為 $U_n$，在下列空格內，填入適當的答案：<br>
+    (1) $U_n = \d\frac{1}{n}\left(f\left(\d\frac{1}{n}\right)+f(\quad)+f(\quad)+\cdots+f\left(\d\frac{\quad}{n}\right)+f\left(\d\frac{\quad}{n}\right)\right)$<br>
+    $L_n = \d\frac{1}{n}\left(f(0)+f(\quad)+f(\quad)+f(\quad)+\cdots+f\left(\d\frac{\quad}{n}\right)\right)$<br>
+    $U_n - L_n = \d\frac{1}{n}\bigl(f(\quad)-f(\quad)\bigr) =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u><br>
+    (2) 若 $U_n - L_n \lt \d\frac{1}{1000}$，則正整數 $n$ 的最小值為何?</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 填入各空格並以伸縮相消（對消法）化簡：</strong><br>
+    因為 $f(x)=x^3$ 在 $[0,1]$ 上嚴格遞增，每段寬度 $\Delta x = \d\frac{1}{n}$，故：<br>
+    • $U_n$ 各空格依序填入 $\d\frac{2}{n},\; \frac{3}{n},\; n-1,\; n$，即 $U_n = \d\frac{1}{n}\left(f\left(\frac{1}{n}\right)+f\left(\frac{2}{n}\right)+f\left(\frac{3}{n}\right)+\cdots+f\left(\frac{n-1}{n}\right)+f\left(\frac{n}{n}\right)\right)$。<br>
+    • $L_n$ 各空格依序填入 $\d\frac{1}{n},\; \frac{2}{n},\; \frac{3}{n},\; n-1$，即 $L_n = \d\frac{1}{n}\left(f(0)+f\left(\frac{1}{n}\right)+f\left(\frac{2}{n}\right)+f\left(\frac{3}{n}\right)+\cdots+f\left(\frac{n-1}{n}\right)\right)$。<br>
+    將 $U_n$ 與 $L_n$ 相減後，中間項 $f\left(\d\frac{1}{n}\right),\dots,f\left(\d\frac{n-1}{n}\right)$ 全部對消（空格依序填入 $1,\; 0$）：
+    \[ U_n - L_n = \frac{1}{n}\bigl(f(1)-f(0)\bigr) = \frac{1}{n}(1^3 - 0^3) = \color{#2563eb}{\frac{1}{n}} \]
+    <strong>(2) 解不等式：</strong><br>
+    \[ \frac{1}{n} \lt \frac{1}{1000} \implies n \gt 1000 \]
+    因為 $n$ 為正整數，故 $n$ 的最小值為 <span class="hl-red">$1001$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>幾何直覺：</strong>把所有「上和比下和多出的誤差小矩形」水平平移到 $y$ 軸（或最右側 $x=1$ 處），剛好疊成一個寬 $\Delta x=\d\frac{1}{n}$、高 $f(1)-f(0)=1$ 的大矩形，面積必為 $\d\frac{1}{n}$！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>注意不等式是嚴格小於「$\lt$」而非「$\le$」，因此 $n=1000$ 不合，正整數最小值必為 $1001$。</div>
+<span class="ans-tag">答：(1) $\d\frac{1}{n}$ &nbsp;｜&nbsp; (2) $1001$</span>
+</div>
+<div id="p1-q3" class="topic-card">
+<div class="topic-header"><span>（一）第 3 題：非單調二次函數的上和與下和（多選）</span><span class="page-badge">中叢 p.3-3</span></div>
+<div class="flex-row"><div class="flex-text">3. 設 $f(x)=x^2-2x+2$ 的圖形與直線 $y=0$、$x=0$ 及 $x=4$ 所圍成的區域為 $R$。將區間 $[0,4]$ 平分成 $n$ 等分，區域 $R$ 的下和為 $L_n$，上和為 $U_n$。選出正確的選項：(參考下兩圖的分割)<br>
+    (1) $U_2 = 24$ &nbsp;&nbsp; (2) $L_2 = 6$ &nbsp;&nbsp; (3) $U_4 = 19$ &nbsp;&nbsp; (4) $L_4 = 8$ &nbsp;&nbsp; (5) $L_5 \le \text{區域 } R \text{ 的面積} \le U_5$</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><div class="flex-svg"><svg width="225" height="175" viewBox="0 0 225 175"><path class="sg" d="M81,20V151M118,20V151M155,20V151M192,20V151M25,119H207M25,87H207M25,33H207"/><rect x="44" y="119" width="74" height="21" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,2"/><rect x="44" y="130" width="74" height="11" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="118" y="33" width="74" height="107" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,2"/><rect x="118" y="119" width="74" height="21" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><path class="sa" d="M20,140H214M44,156V13"/><polygon class="saf" points="218,140 212,137 212,143"/><polygon class="saf" points="44,9 41,15 47,15"/><text x="213" y="153" class="st" font-size="10">x</text><text x="50" y="17" class="st" font-size="10">y</text><text x="40" y="151" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="36,114 43,118 50,122 56,125 63,127 70,129 77,129 83,129 90,129 97,128 103,125 110,123 117,119 124,115 130,110 137,105 144,98 151,92 157,84 164,75 171,66 178,57 184,46 191,35 198,23"/><text x="81" y="152" class="st" font-size="9" text-anchor="middle">1</text><text x="118" y="152" class="st" font-size="9" text-anchor="middle">2</text><text x="155" y="152" class="st" font-size="9" text-anchor="middle">3</text><text x="192" y="152" class="st" font-size="9" text-anchor="middle">4</text><path class="sa" d="M81,138v5M118,138v5M155,138v5M192,138v5"/><text x="38" y="133" class="st" font-size="9" text-anchor="end">1</text><text x="38" y="122" class="st" font-size="9" text-anchor="end">2</text><text x="38" y="36" class="st" font-size="9" text-anchor="end">10</text><path class="sa" d="M41,130h5M41,119h5M41,33h5"/><circle cx="81" cy="130" r="3" fill="#16a34a"/><circle cx="44" cy="119" r="2.8" fill="#334155"/><text x="55" y="36" fill="#dc2626" font-size="9" font-weight="700" text-anchor="start">n=2 (U₂=24, L₂=6)</text><text x="81" y="106" fill="#16a34a" font-size="8.8" font-weight="700" text-anchor="middle">頂點(1,1)</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div><div class="flex-svg"><svg width="225" height="175" viewBox="0 0 225 175"><path class="sg" d="M81,20V151M118,20V151M155,20V151M192,20V151M25,119H207M25,87H207M25,33H207"/><rect x="44" y="119" width="37" height="21" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="44" y="130" width="37" height="11" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="81" y="119" width="37" height="21" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="81" y="130" width="37" height="11" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="118" y="87" width="37" height="54" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="118" y="119" width="37" height="21" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><rect x="155" y="33" width="37" height="107" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/><rect x="155" y="87" width="37" height="54" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/><path class="sa" d="M20,140H214M44,156V13"/><polygon class="saf" points="218,140 212,137 212,143"/><polygon class="saf" points="44,9 41,15 47,15"/><text x="213" y="153" class="st" font-size="10">x</text><text x="50" y="17" class="st" font-size="10">y</text><text x="40" y="151" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="36,114 43,118 50,122 56,125 63,127 70,129 77,129 83,129 90,129 97,128 103,125 110,123 117,119 124,115 130,110 137,105 144,98 151,92 157,84 164,75 171,66 178,57 184,46 191,35 198,23"/><text x="81" y="152" class="st" font-size="9" text-anchor="middle">1</text><text x="118" y="152" class="st" font-size="9" text-anchor="middle">2</text><text x="155" y="152" class="st" font-size="9" text-anchor="middle">3</text><text x="192" y="152" class="st" font-size="9" text-anchor="middle">4</text><path class="sa" d="M81,138v5M118,138v5M155,138v5M192,138v5"/><text x="38" y="133" class="st" font-size="9" text-anchor="end">1</text><text x="38" y="122" class="st" font-size="9" text-anchor="end">2</text><text x="38" y="90" class="st" font-size="9" text-anchor="end">5</text><text x="38" y="36" class="st" font-size="9" text-anchor="end">10</text><path class="sa" d="M41,130h5M41,119h5M41,87h5M41,33h5"/><circle cx="81" cy="130" r="3" fill="#16a34a"/><text x="55" y="36" fill="#dc2626" font-size="9" font-weight="700" text-anchor="start">n=4 (U₄=19, L₄=9)</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先配方找頂點：$f(x)=(x-1)^2+1$，開口向上，頂點在 <strong>$(1,1)$</strong>，故在 $[0,1]$ 遞減、$[1,4]$ 遞增。先列整數點函數值：<br>
+    $f(0)=2,\; f(1)=1,\; f(2)=2,\; f(3)=5,\; f(4)=10$。<br>
+    <strong>• $n=2$（每段寬 $2$，區間 $[0,2], [2,4]$）：</strong><br>
+    &nbsp;&nbsp;在 $[0,2]$ 上最大值 $f(0)=f(2)=2$、<strong>最小值在頂點 $f(1)=1$</strong>；在 $[2,4]$ 上最大值 $f(4)=10$、最小值 $f(2)=2$。<br>
+    &nbsp;&nbsp;$U_2 = 2(2+10) = 24$ → <strong>(1) 正確</strong>；&nbsp;&nbsp;$L_2 = 2(1+2) = 6$ → <strong>(2) 正確</strong>。<br>
+    <strong>• $n=4$（每段寬 $1$，區間 $[0,1],[1,2],[2,3],[3,4]$）：</strong><br>
+    &nbsp;&nbsp;各段最大值依序為 $2, 2, 5, 10 \implies U_4 = 1\cdot(2+2+5+10) = 19$ → <strong>(3) 正確</strong>。<br>
+    &nbsp;&nbsp;各段最小值依序為 $1, 1, 2, 5 \implies L_4 = 1\cdot(1+1+2+5) = \color{#dc2626}{9} \neq 8$ → <strong>(4) 錯誤</strong>。<br>
+    <strong>• (5) 定義必成立：</strong>對任意正整數 $n$，恆有 $L_n \le R \le U_n$ → <strong>(5) 正確</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>考場防雷驗算：</strong>真實面積 $\d\int_0^4 (x^2-2x+2)dx = \left[\frac{x^3}{3}-x^2+2x\right]_0^4 = \frac{40}{3} \approx 13.33$，介於 $L_4=9$ 與 $U_4=19$ 之間，且 $L_2=6 \lt L_4=9 \lt 13.33 \lt U_4=19 \lt U_2=24$，單調收斂完全吻合！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點（極度重要）】</span>遇到二次函數黎曼和，<strong>絕對不能直接只代左右端點！必須先找頂點！</strong>本題 $[0,2]$ 跨過頂點 $x=1$，最小值必取 $f(1)=1$；而在 $n=4$ 時，$[0,1]$ 與 $[1,2]$ 兩段的最小值也都是頂點 $f(1)=1$。</div>
+<span class="ans-tag">答：(1)(2)(3)(5)</span>
+</div>
+<div id="p1-q4" class="topic-card">
+<div class="topic-header"><span>（一）第 4 題：遞減函數的下和公式判別</span><span class="page-badge">中叢 p.3-3</span></div>
+<div class="flex-row"><div class="flex-text">4. 將閉區間 $[0,2]$ 等分成 $4$ 個線段，則函數 $f(x)=-x^2+4$ 與直線 $x=0$，$x=2$ 及 $x$ 軸所圍區域面積的下和為下列哪一個選項？<br>
+    (1) $f(0)+f\left(\d\frac{1}{2}\right)+f(1)+f\left(\d\frac{3}{2}\right)$ &nbsp;&nbsp; (2) $f\left(\d\frac{1}{2}\right)+f(1)+f\left(\d\frac{3}{2}\right)+f(2)$<br>
+    (3) $\d\frac{1}{4}\left[f(0)+f\left(\d\frac{1}{2}\right)+f(1)+f\left(\d\frac{3}{2}\right)\right]$ &nbsp;&nbsp; (4) $\d\frac{1}{2}\left[f(0)+f\left(\d\frac{1}{2}\right)+f(1)+f\left(\d\frac{3}{2}\right)\right]$<br>
+    (5) $\d\frac{1}{2}\left[f\left(\d\frac{1}{2}\right)+f(1)+f\left(\d\frac{3}{2}\right)+f(2)\right]$</div><div class="flex-svg"><svg width="225" height="170" viewBox="0 0 225 170"><path class="sg" d="M82,20V146M116,20V146M150,20V146M183,20V146M25,109H207M25,84H207M25,60H207M25,35H207"/><rect x="49" y="41" width="34" height="93" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="1.2"/><rect x="82" y="60" width="34" height="74" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="1.2"/><rect x="116" y="90" width="34" height="43" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="1.2"/><rect x="150" y="134" width="34" height="0" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="1.2"/><path class="sa" d="M20,134H214M49,151V13"/><polygon class="saf" points="218,134 212,131 212,137"/><polygon class="saf" points="49,9 46,15 52,15"/><text x="213" y="147" class="st" font-size="10">x</text><text x="55" y="17" class="st" font-size="10">y</text><text x="45" y="145" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="42,35 49,35 55,35 62,36 69,37 76,39 82,41 89,44 96,47 103,51 109,55 116,60 123,65 129,70 136,77 143,83 150,90 156,98 163,106 170,115 177,124 183,134 190,144"/><text x="82" y="146" class="st" font-size="9" text-anchor="middle">1/2</text><text x="116" y="146" class="st" font-size="9" text-anchor="middle">1</text><text x="150" y="146" class="st" font-size="9" text-anchor="middle">3/2</text><text x="183" y="146" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M82,131v5M116,131v5M150,131v5M183,131v5"/><text x="43" y="112" class="st" font-size="9" text-anchor="end">1</text><text x="43" y="87" class="st" font-size="9" text-anchor="end">2</text><text x="43" y="63" class="st" font-size="9" text-anchor="end">3</text><text x="43" y="38" class="st" font-size="9" text-anchor="end">4</text><path class="sa" d="M46,109h5M46,84h5M46,60h5M46,35h5"/><text x="143" y="37" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="middle">f(x)=-x²+4</text><text x="113" y="104" fill="#2563eb" font-size="8.5" font-weight="700" text-anchor="middle">遞減→右端點取下和</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>1. <strong>每段底寬：</strong>將 $[0,2]$ 平分成 $4$ 等分，每段寬度 $\Delta x = \d\frac{2-0}{4} = \color{#2563eb}{\frac{1}{2}}$（先淘汰 (1)(2)(3)）。<br>
+    2. <strong>判斷遞增／遞減：</strong>四個子區間為 $\d \left[0,\frac{1}{2}\right], \left[\frac{1}{2},1\right], \left[1,\frac{3}{2}\right], \left[\frac{3}{2},2\right]$。因為 $f(x)=-x^2+4$ 開口向下且頂點在 $(0,4)$，在 $[0,2]$ 上<strong>嚴格遞減</strong>，各區間的最小值皆出現在<strong>右端點</strong> $\d\frac{1}{2}, 1, \frac{3}{2}, 2$。<br>
+    故下和 $L_4 = \color{#dc2626}{\d\frac{1}{2}\left[f\left(\frac{1}{2}\right)+f(1)+f\left(\frac{3}{2}\right)+f(2)\right]}$，選 <strong>(5)</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸 5 秒秒殺】</span><strong>三步秒殺：</strong>① 觀察 $f(x)=-x^2+4$ 在 $[0,2]$ <strong>嚴格遞減</strong>；② 下和取各子區間最小值；③ 遞減函數最小值必在<strong>右端點</strong>，直接鎖定含 $f(2)$ 與寬度 $\d\frac{1}{2}$ 的選項 (5)！</div>
+<span class="ans-tag">答：(5)</span>
+</div>
+<div id="mod-2" class="module-title">（二）定積分與反導函數（中叢 p.3-6 ～ p.3-17 第 1 題 ～ 第 32 題）</div>
+<div id="p2-q1" class="topic-card">
+<div class="topic-header"><span>（二）第 1 題：利用線段與半圓幾何面積求定積分</span><span class="page-badge">中叢 p.3-6</span></div>
+<div class="flex-row"><div class="flex-text">1. 函數 $f(x)$ 的圖形由一些線段和半圓組成，如下圖所示，試求：<br>
+    (1) $\d\int_{-3}^{6} f(x)dx$ &nbsp;&nbsp; (2) $\d\int_{0}^{4} |f(x)|dx$ &nbsp;&nbsp; (3) $\d\int_{-3}^{3} \bigl(f(x)+1\bigr)dx$</div><div class="flex-svg"><svg width="265" height="170" viewBox="0 0 265 170"><path class="sg" d="M36,22V144M58,22V144M80,22V144M103,22V144M125,22V144M147,22V144M169,22V144M192,22V144M214,22V144M236,22V144M25,129H247M25,106H247M25,84H247M25,62H247M25,40H247"/><rect x="36" y="40" width="22" height="44" fill="rgba(37,99,235,0.13)" stroke="none" stroke-width="0"/><polygon fill="rgba(37,99,235,0.13)" points="58,84 58,40 103,84"/><polygon fill="rgba(22,163,74,0.17)" points="103,84 103,84 105,74 107,71 109,68 112,66 114,65 116,64 118,63 120,62 123,62 125,62 127,62 129,62 132,63 134,64 136,65 138,66 140,68 143,71 145,74 147,84 147,84"/><polygon fill="rgba(220,38,38,0.13)" points="147,84 192,129 236,84"/><path class="sa" d="M20,84H254M103,149V15"/><polygon class="saf" points="258,84 252,81 252,87"/><polygon class="saf" points="103,11 100,17 106,17"/><text x="253" y="97" class="st" font-size="10">x</text><text x="109" y="19" class="st" font-size="10">y</text><text x="99" y="95" class="st" font-size="9" text-anchor="end">O</text><line x1="36" y1="40" x2="58" y2="40" stroke="#2563eb" stroke-width="2.2"/><line x1="58" y1="40" x2="103" y2="84" stroke="#2563eb" stroke-width="2.2"/><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="103,84 105,74 107,71 109,68 112,66 114,65 116,64 118,63 120,62 123,62 125,62 127,62 129,62 132,63 134,64 136,65 138,66 140,68 143,71 145,74 147,84"/><line x1="147" y1="84" x2="192" y2="129" stroke="#2563eb" stroke-width="2.2"/><line x1="192" y1="129" x2="236" y2="84" stroke="#2563eb" stroke-width="2.2"/><text x="36" y="96" class="st" font-size="9" text-anchor="middle">-3</text><text x="58" y="96" class="st" font-size="9" text-anchor="middle">-2</text><text x="80" y="96" class="st" font-size="9" text-anchor="middle">-1</text><text x="125" y="96" class="st" font-size="9" text-anchor="middle">1</text><text x="147" y="96" class="st" font-size="9" text-anchor="middle">2</text><text x="169" y="96" class="st" font-size="9" text-anchor="middle">3</text><text x="192" y="96" class="st" font-size="9" text-anchor="middle">4</text><text x="214" y="96" class="st" font-size="9" text-anchor="middle">5</text><text x="236" y="96" class="st" font-size="9" text-anchor="middle">6</text><path class="sa" d="M36,82v5M58,82v5M80,82v5M125,82v5M147,82v5M169,82v5M192,82v5M214,82v5M236,82v5"/><text x="97" y="132" class="st" font-size="9" text-anchor="end">-2</text><text x="97" y="109" class="st" font-size="9" text-anchor="end">-1</text><text x="97" y="65" class="st" font-size="9" text-anchor="end">1</text><text x="97" y="43" class="st" font-size="9" text-anchor="end">2</text><path class="sa" d="M100,129h5M100,106h5M100,62h5M100,40h5"/><circle cx="58" cy="40" r="3" fill="#dc2626"/><circle cx="192" cy="129" r="3" fill="#dc2626"/><text x="58" y="34" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">(-2,2)</text><text x="192" y="140" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">(4,-2)</text><text x="209" y="44" fill="#2563eb" font-size="9.5" font-weight="700" text-anchor="middle">y=f(x)</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由圖形拆解各區間與 $x$ 軸所圍之<strong>有向面積</strong>：<br>
+    • $[-3,-2]$：矩形，面積 $= 1\times 2 = +2$。<br>
+    • $[-2,0]$：直角三角形，面積 $= \d\frac{2\times 2}{2} = +2$。<br>
+    • $[0,2]$：半徑 $r=1$ 的上半圓，面積 $= +\d\frac{1}{2}\pi(1)^2 = +\d\frac{\pi}{2}$。<br>
+    • $[2,6]$：位於 $x$ 軸下方、底 $4$ 高 $2$ 的三角形，有向面積 $= -\d\frac{4\times 2}{2} = -4$（其中 $[2,3]$ 為 $-\d\frac{1}{2}$， $[2,4]$ 為 $-2$）。<br>
+    <strong>(1)</strong> $\d\int_{-3}^{6} f(x)dx = 2 + 2 + \frac{\pi}{2} - 4 = \color{#dc2626}{\frac{\pi}{2}}$。<br>
+    <strong>(2)</strong> $|f(x)|$ 將 $x$ 軸下方翻正：$\d\int_0^4 |f(x)|dx = \frac{\pi}{2} + \left|-\frac{2\times 2}{2}\right| = \color{#dc2626}{\frac{\pi}{2}+2}$。<br>
+    <strong>(3)</strong> 利用線性性質拆解：$\d\int_{-3}^3 f(x)dx + \int_{-3}^3 1\,dx = \left(2 + 2 + \frac{\pi}{2} - \frac{1\times 1}{2}\right) + 1\cdot\bigl(3-(-3)\bigr) = \frac{7}{2}+\frac{\pi}{2}+6 = \color{#dc2626}{\frac{\pi+19}{2}}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>(3) 幾何平移視角：</strong>$+1$ 就是把整塊圖形往上墊高 $1$ 單位，底寬 $3-(-3)=6$，直接加上矩形面積 $6\times 1 = 6$ 即可，不必重畫圖！</div>
+<span class="ans-tag">答：(1) $\d\frac{\pi}{2}$ &nbsp;｜&nbsp; (2) $\d\frac{\pi}{2}+2$ &nbsp;｜&nbsp; (3) $\d\frac{\pi+19}{2}$</span>
+</div>
+<div id="p2-q2" class="topic-card">
+<div class="topic-header"><span>（二）第 2 題：有向面積與絕對值積分之區別</span><span class="page-badge">中叢 p.3-6</span></div>
+<div class="flex-row"><div class="flex-text">2. 如右下圖，設函數 $f(x)$ 的圖形與 $x$ 軸、直線 $x=a$、$x=b$ 圍成的四個區域 $\mathfrak{R}_1$、$\mathfrak{R}_2$、$\mathfrak{R}_3$、$\mathfrak{R}_4$ 中，其面積分別為 $4$、$8$、$6$、$5$，試求下列兩定積分值：<br>
+    (1) $\d\int_a^b f(x)dx$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $\d\int_a^b |f(x)|dx$。</div><div class="flex-svg"><div class="flex-svg"><svg width="255" height="165" viewBox="0 0 255 165"><polygon fill="rgba(37,99,235,0.16)" points="46,79 46,79 48,73 51,67 53,62 56,57 59,53 61,49 64,47 67,45 69,44 72,45 74,47 77,49 80,53 82,57 85,62 87,67 90,73 93,79 93,79"/><polygon fill="rgba(220,38,38,0.15)" points="93,79 93,79 96,87 99,96 102,103 104,110 107,116 110,120 113,124 116,126 119,127 122,126 125,124 128,120 131,116 134,110 137,103 140,96 143,87 146,79 146,79"/><polygon fill="rgba(37,99,235,0.16)" points="146,79 146,79 148,72 150,66 152,59 154,54 156,49 158,45 161,42 163,40 165,39 167,40 169,42 171,45 173,49 175,54 178,59 180,66 182,72 184,79 184,79"/><polygon fill="rgba(220,38,38,0.15)" points="184,79 184,79 186,83 187,86 189,90 191,93 192,96 194,99 195,102 197,105 199,107 200,110 202,112 204,114 205,115 207,117 209,118 210,119 212,119 213,119 213,79"/><path class="sa" d="M20,79H244M93,146V13"/><polygon class="saf" points="248,79 242,76 242,82"/><polygon class="saf" points="93,9 90,15 96,15"/><text x="243" y="92" class="st" font-size="10">x</text><text x="99" y="17" class="st" font-size="10">y</text><text x="89" y="90" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="41,89 44,82 47,75 50,68 53,62 57,56 60,51 63,48 66,45 69,44 72,45 75,47 78,50 81,55 84,61 87,67 90,74 93,81 97,90 100,98 103,106 106,113 109,118 112,122 115,125 118,127 121,127 124,125 127,121 130,117 133,111 137,104 140,96 143,88 146,79 149,69 152,60 155,52 158,45 161,41 164,39 167,40 170,43 173,49 177,56 180,65 183,75 186,83 189,89 192,96 195,101 198,106 201,111 204,114 207,117 210,119 213,119"/><line x1="213" y1="79" x2="213" y2="119" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/><text x="46" y="91" class="st" font-size="9" text-anchor="middle">a</text><text x="146" y="91" class="st" font-size="9" text-anchor="middle">c</text><text x="184" y="91" class="st" font-size="9" text-anchor="middle">d</text><text x="213" y="91" class="st" font-size="9" text-anchor="middle">b</text><path class="sa" d="M46,77v5M146,77v5M184,77v5M213,77v5"/><text x="69" y="63" fill="#2563eb" font-size="9.0" font-weight="700" text-anchor="middle">R₁=4</text><text x="119" y="100" fill="#dc2626" font-size="9.0" font-weight="700" text-anchor="middle">R₂=8</text><text x="165" y="62" fill="#2563eb" font-size="9.0" font-weight="700" text-anchor="middle">R₃=6</text><text x="204" y="94" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">R₄=5</text><text x="206" y="37" fill="#2563eb" font-size="9.5" font-weight="700" text-anchor="middle">y=f(x)</text></svg><div class="svg-cap">（原題附圖精準還原）</div></div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>定積分記錄<strong>有向面積（上方取正、下方取負）</strong>，而 $|f(x)|$ 的定積分等於<strong>總幾何面積</strong>：<br>
+    <strong>(1)</strong> $\d\int_a^b f(x)dx = (+4) + (-8) + (+6) + (-5) = \color{#dc2626}{-3}$。<br>
+    <strong>(2)</strong> $\d\int_a^b |f(x)|dx = 4 + 8 + 6 + 5 = \color{#dc2626}{23}$。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點：定積分 vs 絕對值面積】</span>定積分會帶有<strong>正負號</strong>（在 $x$ 軸下方為負）；而加上絕對值 $|f(x)|$ 後，相當於將圖形全部翻折至 $x$ 軸上方，此時積分值等於<strong>真實總面積</strong>！</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>考場心算檢驗：</strong>上方總和 $4+6=10$，下方總和 $8+5=13$；兩者相減 $10-13=-3$，相加 $10+13=23$。</div>
+<span class="ans-tag">答：(1) $-3$ &nbsp;｜&nbsp; (2) $23$</span>
+</div>
+<div id="p2-q3" class="topic-card">
+<div class="topic-header"><span>（二）第 3 題：分段直線與下半圓之定積分</span><span class="page-badge">中叢 p.3-6</span></div>
+<div class="flex-row"><div class="flex-text">3. 如右圖所示，設連續函數 $y=g(x)$ 的圖形包含兩條直線與一個半圓，試利用圖形的面積來計算下列定積分：<br>
+    (1) $\d\int_0^2 g(x)dx$ &nbsp;&nbsp; (2) $\d\int_2^6 g(x)dx$ &nbsp;&nbsp; (3) $\d\int_0^8 g(x)dx$</div><div class="flex-svg"><svg width="255" height="190" viewBox="0 0 255 190"><path class="sg" d="M62,20V166M80,20V166M98,20V166M115,20V166M133,20V166M150,20V166M168,20V166M186,20V166M203,20V166M48,154H214M48,136H214M48,119H214M48,101H214M48,83H214M48,66H214M48,48H214M48,31H214"/><polygon fill="rgba(37,99,235,0.14)" points="62,119 62,66 98,119"/><polygon fill="rgba(220,38,38,0.15)" points="98,119 98,119 101,133 104,139 107,143 110,146 114,148 117,150 120,151 123,152 126,153 130,154 133,154 136,154 139,153 142,152 146,151 149,150 152,148 155,146 158,143 162,139 165,133 168,119 168,119"/><polygon fill="rgba(22,163,74,0.15)" points="168,119 203,31 203,119"/><path class="sa" d="M43,119H221M62,171V13"/><polygon class="saf" points="225,119 219,116 219,122"/><polygon class="saf" points="62,9 59,15 65,15"/><text x="220" y="132" class="st" font-size="10">x</text><text x="68" y="17" class="st" font-size="10">y</text><text x="58" y="130" class="st" font-size="9" text-anchor="end">O</text><line x1="62" y1="66" x2="98" y2="119" stroke="#2563eb" stroke-width="2.2"/><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="98,119 101,133 104,139 107,143 110,146 114,148 117,150 120,151 123,152 126,153 130,154 133,154 136,154 139,153 142,152 146,151 149,150 152,148 155,146 158,143 162,139 165,133 168,119"/><line x1="168" y1="119" x2="203" y2="31" stroke="#2563eb" stroke-width="2.2"/><text x="98" y="131" class="st" font-size="9" text-anchor="middle">2</text><text x="133" y="131" class="st" font-size="9" text-anchor="middle">4</text><text x="168" y="131" class="st" font-size="9" text-anchor="middle">6</text><text x="203" y="131" class="st" font-size="9" text-anchor="middle">8</text><path class="sa" d="M98,116v5M133,116v5M168,116v5M203,116v5"/><text x="56" y="157" class="st" font-size="9" text-anchor="end">-2</text><text x="56" y="69" class="st" font-size="9" text-anchor="end">3</text><text x="56" y="34" class="st" font-size="9" text-anchor="end">5</text><path class="sa" d="M60,154h5M60,66h5M60,31h5"/><circle cx="62" cy="66" r="3" fill="#2563eb"/><circle cx="133" cy="154" r="3" fill="#dc2626"/><circle cx="203" cy="31" r="3" fill="#16a34a"/><text x="75" y="101" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">+3</text><text x="133" y="134" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="middle">-2π</text><text x="189" y="94" fill="#16a34a" font-size="9.2" font-weight="700" text-anchor="middle">+5</text><text x="178" y="38" fill="#2563eb" font-size="9.5" font-weight="700" text-anchor="middle">y=g(x)</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>不用找函數方程式，直接看圖拆解三塊幾何形狀：<br>
+    <strong>(1)</strong> $[0,2]$ 為 $x$ 軸上方直角三角形（底 $2$、高 $3$）：$\d\int_0^2 g(x)dx = \frac{1}{2}\times 2\times 3 = \color{#dc2626}{3}$。<br>
+    <strong>(2)</strong> $[2,6]$ 為圓心 $(4,0)$、半徑 $r=2$ 且位於 $x$ 軸下方的半圓：$\d\int_2^6 g(x)dx = -\frac{1}{2}\pi(2)^2 = \color{#dc2626}{-2\pi}$。<br>
+    <strong>(3)</strong> $[6,8]$ 為 $x$ 軸上方直角三角形（底 $2$、高 $5$），面積 $= \d\frac{1}{2}\times 2\times 5 = 5$。合併得：<br>
+    \[ \int_0^8 g(x)dx = 3 + (-2\pi) + 5 = \color{#dc2626}{8 - 2\pi} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>正負檢驗：</strong>下半圓在 $x$ 軸下方必為負值；整體 $8 - 2\pi \approx 8 - 6.28 = 1.72 \gt 0$，與圖中上方兩塊面積略大於下方半圓吻合。</div>
+<span class="ans-tag">答：(1) $3$ &nbsp;｜&nbsp; (2) $-2\pi$ &nbsp;｜&nbsp; (3) $8-2\pi$</span>
+</div>
+<div id="p2-q4" class="topic-card">
+<div class="topic-header"><span>（二）第 4 題：拋物線積分對稱性與平移不變性</span><span class="page-badge">中叢 p.3-7</span></div>
+<div class="flex-row"><div class="flex-text">4. 求下列各式的值：(註：$c$ 為常數)<br>
+    (1) ❶ $\d\int_{-2}^0 x^2 dx$ &nbsp; ❷ $\d\int_0^2 x^2 dx$ &nbsp; ❸ $\d\int_{-2}^2 x^2 dx$ &nbsp; ❹ $\d\int_{-2}^1 x^2 dx$<br>
+    (2) ❶ $\d\int_{-2}^2 (x^2+1)dx$ &nbsp; ❷ $\d\int_{-2}^1 (x^2+1)dx$ &nbsp; ❸ $\d\int_{-1}^2 (x-1)^2 dx = \d\int_{-1}^2 (x^2-2x+1)dx$ <span style="font-size:14px;color:var(--subtext-color)">（註：與上題(1)的❹做比較）</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><div class="flex-svg"><svg width="225" height="165" viewBox="0 0 225 165"><path class="sg" d="M43,20V141M80,20V141M152,20V141M189,20V141M25,104H207M25,82H207M25,59H207M25,36H207"/><polygon fill="rgba(37,99,235,0.18)" points="43,127 43,36 48,47 52,57 57,67 61,76 66,84 70,92 75,98 80,104 84,110 89,114 93,118 98,122 102,124 107,126 111,127 116,127 116,127"/><polygon fill="rgba(22,163,74,0.16)" points="116,127 116,127 121,127 125,126 130,124 134,122 139,118 143,114 148,110 152,104 157,98 162,92 166,84 171,76 175,67 180,57 184,47 189,36 189,127"/><path class="sa" d="M20,127H214M116,146V13"/><polygon class="saf" points="218,127 212,124 212,130"/><polygon class="saf" points="116,9 113,15 119,15"/><text x="213" y="140" class="st" font-size="10">x</text><text x="122" y="17" class="st" font-size="10">y</text><text x="112" y="138" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="38,22 44,37 50,52 56,65 62,77 68,87 74,97 80,105 86,112 92,117 98,122 104,125 110,127 116,127 122,127 128,125 134,122 140,117 146,112 152,105 158,97 164,87 170,77 176,65 182,52 188,37 194,22"/><text x="43" y="139" class="st" font-size="9" text-anchor="middle">-2</text><text x="80" y="139" class="st" font-size="9" text-anchor="middle">-1</text><text x="152" y="139" class="st" font-size="9" text-anchor="middle">1</text><text x="189" y="139" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M43,125v5M80,125v5M152,125v5M189,125v5"/><text x="110" y="107" class="st" font-size="9" text-anchor="end">1</text><text x="110" y="39" class="st" font-size="9" text-anchor="end">4</text><path class="sa" d="M114,104h5M114,36h5"/><text x="70" y="45" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">f(x)=x²</text><text x="76" y="109" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">8/3</text><text x="156" y="109" fill="#16a34a" font-size="9" font-weight="700" text-anchor="middle">8/3</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div><div class="flex-svg"><svg width="225" height="165" viewBox="0 0 225 165"><path class="sg" d="M37,20V141M75,20V141M153,20V141M192,20V141M25,110H207M25,90H207M25,51H207M25,32H207"/><polygon fill="rgba(37,99,235,0.14)" points="37,129 37,32 43,44 50,56 56,66 62,75 69,83 75,90 82,96 88,101 95,105 101,108 108,109 114,110 121,109 127,108 133,105 140,101 146,96 153,90 153,129"/><polygon fill="rgba(220,38,38,0.15)" points="75,129 75,51 82,64 88,75 95,85 101,95 108,103 114,110 121,116 127,121 133,124 140,127 146,129 153,129 159,129 166,127 172,124 179,121 185,116 192,110 192,129"/><path class="sa" d="M20,129H214M114,146V13"/><polygon class="saf" points="218,129 212,126 212,132"/><polygon class="saf" points="114,9 111,15 117,15"/><text x="213" y="142" class="st" font-size="10">x</text><text x="120" y="17" class="st" font-size="10">y</text><text x="110" y="140" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="35,28 41,41 48,53 55,64 61,73 68,82 74,89 81,96 88,101 94,105 101,107 107,109 114,110 121,109 127,107 134,105 141,101 147,96 154,89 160,82 167,73 174,64 180,53 187,41 193,28"/><polyline fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="4,2" points="68,35 73,47 79,58 84,68 90,77 95,86 101,94 106,101 111,107 117,113 122,117 128,121 133,124 139,127 144,128 150,129 155,129 161,128 166,127 172,125 177,121 183,118 188,113 194,107 199,101"/><text x="37" y="141" class="st" font-size="9" text-anchor="middle">-2</text><text x="75" y="141" class="st" font-size="9" text-anchor="middle">-1</text><text x="153" y="141" class="st" font-size="9" text-anchor="middle">1</text><text x="192" y="141" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M37,127v5M75,127v5M153,127v5M192,127v5"/><text x="108" y="113" class="st" font-size="9" text-anchor="end">1</text><text x="108" y="54" class="st" font-size="9" text-anchor="end">4</text><text x="108" y="35" class="st" font-size="9" text-anchor="end">5</text><path class="sa" d="M112,110h5M112,51h5M112,32h5"/><text x="71" y="34" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">x²+1</text><text x="164" y="69" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">(x-1)² 右移1</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>利用反導函數 $\d\int x^2 dx = \frac{1}{3}x^3 + c$：<br>
+    <strong>(1)</strong><br>
+    • ❶ $\d\int_{-2}^0 x^2 dx = \left.\frac{1}{3}x^3\right|_{-2}^0 = 0 - \left(-\frac{8}{3}\right) = \color{#dc2626}{\frac{8}{3}}$。<br>
+    • ❷ $\d\int_0^2 x^2 dx = \left.\frac{1}{3}x^3\right|_0^2 = \frac{8}{3} - 0 = \color{#dc2626}{\frac{8}{3}}$。<br>
+    • ❸ 由偶函數對稱性：$\d\int_{-2}^2 x^2 dx = 2\int_0^2 x^2 dx = 2\times\frac{8}{3} = \color{#dc2626}{\frac{16}{3}}$。<br>
+    • ❹ $\d\int_{-2}^1 x^2 dx = \left.\frac{1}{3}x^3\right|_{-2}^1 = \frac{1}{3} - \left(-\frac{8}{3}\right) = \frac{9}{3} = \color{#dc2626}{3}$。<br>
+    <strong>(2)</strong><br>
+    • ❶ $\d\int_{-2}^2 (x^2+1)dx = \int_{-2}^2 x^2 dx + 1\cdot\bigl(2-(-2)\bigr) = \frac{16}{3} + 4 = \color{#dc2626}{\frac{28}{3}}$。<br>
+    • ❷ $\d\int_{-2}^1 (x^2+1)dx = \int_{-2}^1 x^2 dx + 1\cdot\bigl(1-(-2)\bigr) = 3 + 3 = \color{#dc2626}{6}$。<br>
+    • ❸ $\d\int_{-1}^2 (x^2-2x+1)dx = \left[\frac{1}{3}x^3 - x^2 + x\right]_{-1}^2 = \left(\frac{8}{3}-4+2\right) - \left(-\frac{1}{3}-1-1\right) = \frac{2}{3}+\frac{7}{3} = \color{#dc2626}{3}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>平移不變性秒殺 (2)❸：</strong>把 $y=x^2$ 連同區間 $[-2,1]$ 一起<strong>向右平移 $1$ 單位</strong>，圖形變成 $y=(x-1)^2$、區間變成 $[-1,2]$，面積完全不變！因此不用展開直接等於 (1)❹ 的答案 <span class="hl-red">$3$</span>！（若用變數變換，令 $u=x-1$，則當 $x:-1\to 2$ 時 $u:-2\to 1$，原式即 $\d\int_{-2}^1 u^2 du = 3$。）</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>原講義 p.3-7 在 (1)❷ 印刷的上下限誤植為 $|_{-2}^0$，實際計算應為 $\d \left.\frac{1}{3}x^3\right|_0^2 = \frac{8}{3}$。</div>
+<span class="ans-tag">答：(1) ❶ $\d\frac{8}{3}$ &nbsp; ❷ $\d\frac{8}{3}$ &nbsp; ❸ $\d\frac{16}{3}$ &nbsp; ❹ $3$ &nbsp;｜&nbsp; (2) ❶ $\d\frac{28}{3}$ &nbsp; ❷ $6$ &nbsp; ❸ $3$</span>
+</div>
+<div id="p2-q5" class="topic-card">
+<div class="topic-header"><span>（二）第 5 題：用面積觀點計算直線、絕對值與半圓定積分</span><span class="page-badge">中叢 p.3-8</span></div>
+<div class="flex-row"><div class="flex-text">5. 請用面積的觀點來計算下列各定積分：<br>
+    (1) $\d\int_{-4}^4 (2x-1)dx$ &nbsp;&nbsp; (2) $\d\int_{-2}^1 |x|dx$ &nbsp;&nbsp; (3) $\d\int_{-2}^4 (|x|+1)dx$<br>
+    (4) $\d\int_{-6}^6 \sqrt{36-x^2}dx$ &nbsp;&nbsp; (5) $\d\int_0^2 \left(1+\sqrt{4-x^2}\right)dx$ &nbsp;&nbsp; [提示：$\d f(x)=\sqrt{36-x^2}$ 與 $\d g(x)=1+\sqrt{4-x^2}$ 的圖形皆為一個半圓。]</div><div class="flex-svg"><svg width="225" height="165" viewBox="0 0 225 165"><path class="sg" d="M84,20V141M114,20V141M145,20V141M69,126H163M69,96H163M69,65H163M69,35H163"/><rect x="84" y="96" width="61" height="30" fill="rgba(37,99,235,0.15)" stroke="#2563eb" stroke-width="1"/><polygon fill="rgba(22,163,74,0.18)" points="84,96 84,35 87,35 90,35 93,36 96,36 99,37 102,38 105,39 108,40 111,42 114,43 118,45 121,47 124,50 127,52 130,56 133,59 136,64 139,69 142,77 145,96 145,96"/><path class="sa" d="M64,126H170M84,146V13"/><polygon class="saf" points="174,126 168,123 168,129"/><polygon class="saf" points="84,9 81,15 87,15"/><text x="169" y="139" class="st" font-size="10">x</text><text x="90" y="17" class="st" font-size="10">y</text><text x="80" y="137" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="84,35 87,35 90,35 93,36 96,36 99,37 102,38 105,39 108,40 111,42 114,43 118,45 121,47 124,50 127,52 130,56 133,59 136,64 139,69 142,77 145,96"/><line x1="84" y1="96" x2="145" y2="96" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/><text x="114" y="138" class="st" font-size="9" text-anchor="middle">1</text><text x="145" y="138" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M114,123v5M145,123v5"/><text x="78" y="99" class="st" font-size="9" text-anchor="end">1</text><text x="78" y="68" class="st" font-size="9" text-anchor="end">2</text><text x="78" y="38" class="st" font-size="9" text-anchor="end">3</text><path class="sa" d="M82,96h5M82,65h5M82,35h5"/><text x="110" y="68" fill="#16a34a" font-size="9.2" font-weight="700" text-anchor="middle">1/4 圓 = π</text><text x="114" y="112" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">矩形 = 2</text><text x="134" y="34" fill="#16a34a" font-size="9" font-weight="700" text-anchor="middle">1+√(4-x²)</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> 拆成奇函數 $2x$（對稱區間積分為 $0$）與常數 $-1$（底 $8$、高 $-1$）：$0 + (-1)\cdot 8 = \color{#dc2626}{-8}$。<br>
+    <strong>(2)</strong> $y=|x|$ 為 V 字形，在 $[-2,0]$ 與 $[0,1]$ 各圍出腰長 $2$ 與 $1$ 的等腰直角三角形：$\d\frac{2\times 2}{2} + \frac{1\times 1}{2} = \color{#dc2626}{\frac{5}{2}}$。<br>
+    <strong>(3)</strong> 拆為 $|x|$（兩等腰直角三角形，腰長 $2$ 與 $4$）加上常數 $1$（底 $6$、高 $1$）：$\d\frac{2^2}{2} + \frac{4^2}{2} + 6\times 1 = 2 + 8 + 6 = \color{#dc2626}{16}$。<br>
+    <strong>(4)</strong> $\d y=\sqrt{36-x^2}$ 為圓心 $(0,0)$、半徑 $r=6$ 的上半圓，在 $[-6,6]$ 剛好是整個上半圓：$\d\frac{1}{2}\pi(6)^2 = \color{#dc2626}{18\pi}$。<br>
+    <strong>(5)</strong> 如右圖，拆成矩形（底 $2$、高 $1$）加上半徑 $r=2$ 的<strong>第一象限 $\d\frac{1}{4}$ 圓</strong>：$2\times 1 + \d\frac{1}{4}\pi(2)^2 = \color{#dc2626}{2+\pi}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>(1) 梯形快速驗算：</strong>直線 $y=2x-1$ 端點高為 $f(-4)=-9$、$f(4)=7$，平均高 $\d\frac{-9+7}{2}=-1$，乘以區間寬 $8$ 得 $-8$。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>第 (5) 題積分上下限為 $[0,2]$ 而非 $[-2,2]$，因此 $\d \sqrt{4-x^2}$ 只佔<strong>四分之一圓</strong>（面積 $\pi$），切勿誤算成半圓 $2\pi$！</div>
+<span class="ans-tag">答：(1) $-8$ &nbsp;｜&nbsp; (2) $\d\frac{5}{2}$ &nbsp;｜&nbsp; (3) $16$ &nbsp;｜&nbsp; (4) $18\pi$ &nbsp;｜&nbsp; (5) $2+\pi$</span>
+</div>
+<div id="p2-q6" class="topic-card">
+<div class="topic-header"><span>（二）第 6 題：定積分的線性性質與區間可加性</span><span class="page-badge">中叢 p.3-8</span></div>
+<div class="prob-text">6. 設 $f(x)$ 是一個多項式函數，求下列問題：<br>
+    (1) 若 $\d\int_0^5 f(x)dx=6$，$\d\int_5^7 f(x)dx=2$，則 $\d\int_0^7 2f(x)dx =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。<br>
+    (2) 若 $\d\int_0^5 f(x)dx=\d\frac{8}{5}$，$\d\int_0^2 f(x)dx=\d\frac{3}{5}$，則 $\d\int_2^5 f(x)dx =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。<br>
+    (3) 若 $\d\int_2^4 f(x)dx=7$，$\d\int_2^4 g(x)dx=\d\frac{5}{2}$，則 $\d\int_2^4 \bigl(-3f(x)+4g(x)-8\bigr)dx =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。<br>
+    (4) 若 $\d\int_{-3}^3 f(x)dx + \int_3^6 f(x)dx - \int_a^b f(x)dx = \int_{-1}^6 f(x)dx$，則 $a =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>，$b =$ <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> $\d\int_0^7 2f(x)dx = 2\left(\int_0^5 f(x)dx + \int_5^7 f(x)dx\right) = 2(6+2) = \color{#dc2626}{16}$。<br>
+    <strong>(2)</strong> $\d\int_2^5 f(x)dx = \int_0^5 f(x)dx - \int_0^2 f(x)dx = \frac{8}{5} - \frac{3}{5} = \color{#dc2626}{1}$。<br>
+    <strong>(3)</strong> $\d -3\int_2^4 f(x)dx + 4\int_2^4 g(x)dx - \int_2^4 8\,dx = -3(7) + 4\left(\frac{5}{2}\right) - 8(4-2) = -21 + 10 - 16 = \color{#dc2626}{-27}$。<br>
+    <strong>(4)</strong> 前兩項合併為 $\d\int_{-3}^6 f(x)dx$，移項得：
+    \[ \int_a^b f(x)dx = \int_{-3}^6 f(x)dx - \int_{-1}^6 f(x)dx = \int_{-3}^{-1} f(x)dx \implies \color{#dc2626}{a=-3,\; b=-1} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>(4) 數線直覺：</strong>從 $-3$ 走到 $6$，扣掉「從 $a$ 走到 $b$」後剩下「從 $-1$ 走到 $6$」，顯然扣掉的是前半段 $[-3,-1]$。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>(3) 常數 $-8$ 的積分是 $-8\times(4-2)=-16$，千萬別忘記乘上區間長度 $(4-2)=2$！</div>
+<span class="ans-tag">答：(1) $16$ &nbsp;｜&nbsp; (2) $1$ &nbsp;｜&nbsp; (3) $-27$ &nbsp;｜&nbsp; (4) $a=-3,\; b=-1$</span>
+</div>
+<div id="p2-q7" class="topic-card">
+<div class="topic-header"><span>（二）第 7 題：多項式基礎定積分運算（一）</span><span class="page-badge">中叢 p.3-9</span></div>
+<div class="prob-text">7. 求下列各定積分的值：<br>
+    (1) $\d\int_0^2 x\,dx$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $\d\int_0^2 (3x^2+2x)dx$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> $\d\int_0^2 x\,dx = \left.\frac{1}{2}x^2\right|_0^2 = \frac{1}{2}(2^2 - 0^2) = \color{#dc2626}{2}$。<br>
+    <strong>(2)</strong> $\d\int_0^2 (3x^2+2x)dx = \bigl[x^3 + x^2\bigr]_0^2 = (8 + 4) - 0 = \color{#dc2626}{12}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>微分回檢：</strong>$(x^3+x^2)' = 3x^2+2x$，且 (1) 即底 $2$、高 $2$ 的直角三角形，面積 $\d \frac{2\times 2}{2}=2$。</div>
+<span class="ans-tag">答：(1) $2$ &nbsp;｜&nbsp; (2) $12$</span>
+</div>
+<div id="p2-q8" class="topic-card">
+<div class="topic-header"><span>（二）第 8 題：多項式定積分與奇偶對稱性化簡</span><span class="page-badge">中叢 p.3-9</span></div>
+<div class="prob-text">8. 求下列各定積分的值：<br>
+    (1) $\d\int_0^3 x^2 dx$ &nbsp;&nbsp; (2) $\d\int_0^2 (x^3-x^2+4x+3)dx$ &nbsp;&nbsp; (3) $\d\int_{-2}^2 (3x^7+5x^5+x^2-x+1)dx$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> $\d\int_0^3 x^2 dx = \left.\frac{1}{3}x^3\right|_0^3 = \frac{27}{3} = \color{#dc2626}{9}$。<br>
+    <strong>(2)</strong> $\d\int_0^2 (x^3-x^2+4x+3)dx = \left[\frac{1}{4}x^4 - \frac{1}{3}x^3 + 2x^2 + 3x\right]_0^2 = 4 - \frac{8}{3} + 8 + 6 = 18 - \frac{8}{3} = \color{#dc2626}{\frac{46}{3}}$。<br>
+    <strong>(3)</strong> 因積分區間 $[-2,2]$ 關於原點對稱，<strong>奇次項 $3x^7, 5x^5, -x$ 積分全為 $0$</strong>，偶次項取 $2$ 倍：
+    \[ \int_{-2}^2 (x^2+1)dx = 2\int_0^2 (x^2+1)dx = 2\left[\frac{1}{3}x^3 + x\right]_0^2 = 2\left(\frac{8}{3}+2\right) = \color{#dc2626}{\frac{28}{3}} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸降維打擊法】</span>看到<strong>對稱區間 $[-a, a]$</strong>，反射神經啟動：<strong>所有奇數次方項（$x^7, x^5, x^3, x$）積分直接歸零！</strong>偶數次方項只需算 $[0, a]$ 再乘以 $2$，計算量直接減半且大幅降低失誤率！</div>
+<span class="ans-tag">答：(1) $9$ &nbsp;｜&nbsp; (2) $\d\frac{46}{3}$ &nbsp;｜&nbsp; (3) $\d\frac{28}{3}$</span>
+</div>
+<div id="p2-q9" class="topic-card">
+<div class="topic-header"><span>（二）第 9 題：偶函數與奇函數在對稱區間的定積分</span><span class="page-badge">中叢 p.3-9</span></div>
+<div class="prob-text">9. (1) 已知 $f(x)$ 為偶函數且 $\d\int_0^9 f(x)dx=7$，試求 $\d\int_{-9}^9 f(x)dx$ 之值。<br>
+    (2) 已知 $g(x)$ 為奇函數，試求 $\d\int_{-5}^5 g(x)dx$ 之值。<br>
+    <span style="font-size:14px;color:var(--subtext-color)">(Hint：若函數 $f(x)$ 在定義域滿足 $f(-x)=f(x)$，則稱 $f(x)$ 為偶函數，$f(x)$ 圖形對稱於 $y$ 軸。)(Hint：若函數 $g(x)$ 在定義域滿足 $g(-x)=-g(x)$，則稱 $g(x)$ 為奇函數，$g(x)$ 圖形對稱於原點。)</span></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 偶函數圖形對稱於 $y$ 軸：</strong>左右兩側面積相等，故
+    \[ \int_{-9}^9 f(x)dx = 2\int_0^9 f(x)dx = 2\times 7 = \color{#dc2626}{14} \]
+    <strong>(2) 奇函數圖形對稱於原點：</strong>左右兩側面積大小相等、正負號相反，互相抵消，故
+    \[ \int_{-5}^5 g(x)dx = \color{#dc2626}{0} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>特例速檢：</strong>取偶函數 $\d f(x)=\frac{7}{9}$、奇函數 $g(x)=x$，立刻驗證 (1) 得 $14$、(2) 得 $0$。</div>
+<span class="ans-tag">答：(1) $14$ &nbsp;｜&nbsp; (2) $0$</span>
+</div>
+<div id="p2-q10" class="topic-card">
+<div class="topic-header"><span>（二）第 10 題：求多項式函數的反導函數</span><span class="page-badge">中叢 p.3-10</span></div>
+<div class="prob-text">10. 求下列函數的反導函數：<br>
+    (1) $4x^3+3x^2$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $x^3+2x^2-4$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>利用冪次反導公式 $\d\int x^n dx = \frac{1}{n+1}x^{n+1} + c$（$n \neq -1$）：<br>
+    <strong>(1)</strong> $\d\int (4x^3+3x^2)dx = \color{#dc2626}{x^4 + x^3 + c}$，其中 $c$ 為常數。<br>
+    <strong>(2)</strong> $\d\int (x^3+2x^2-4)dx = \color{#dc2626}{\frac{1}{4}x^4 + \frac{2}{3}x^3 - 4x + c}$，其中 $c$ 為常數。</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>求「反導函數」（不定積分）時，<strong>絕對不可以忘記加上任意常數項 $+c$</strong>（並註明 $c$ 為常數）！考場上漏寫常數項會直接扣分。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>10 秒驗算：</strong>把求出的反導函數直接微分一次，確認係數與原式完全吻合。</div>
+<span class="ans-tag">答：(1) $x^4+x^3+c$，其中 $c$ 為常數 &nbsp;｜&nbsp; (2) $\d\frac{1}{4}x^4+\frac{2}{3}x^3-4x+c$，其中 $c$ 為常數</span>
+</div>
+<div id="p2-q11" class="topic-card">
+<div class="topic-header"><span>（二）第 11 題：由導函數與初始條件反求原函數</span><span class="page-badge">中叢 p.3-10</span></div>
+<div class="prob-text">11. 已知 $f(x)$ 的導函數為 $x^3-3x$，且 $f(0)=-2$，求 $f(x)$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>因為 $f'(x) = x^3 - 3x$，對其求反導函數得：
+    \[ f(x) = \int (x^3-3x)dx = \frac{1}{4}x^4 - \frac{3}{2}x^2 + c \]
+    代入初始條件 $f(0)=-2$，得 $c = -2$，故 <span class="hl-red">$f(x) = \d\frac{1}{4}x^4 - \frac{3}{2}x^2 - 2$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>雙重回檢：</strong>① $f'(x) = x^3-3x$ 正確；② $f(0) = -2$ 正確。</div>
+<span class="ans-tag">答：$f(x) = \d\frac{1}{4}x^4 - \frac{3}{2}x^2 - 2$</span>
+</div>
+<div id="p2-q12" class="topic-card">
+<div class="topic-header"><span>（二）第 12 題：反導函數的唯一性與常數差（多選）</span><span class="page-badge">中叢 p.3-10</span></div>
+<div class="prob-text">12. 若多項式函數 $F(x)$ 是 $f(x)$ 的反導函數，則下列何者是 $-f(x)$ 的反導函數？<br>
+    (1) $4-F(x)$ &nbsp;&nbsp; (2) $F(x)-4$ &nbsp;&nbsp; (3) $x-F(x)$ &nbsp;&nbsp; (4) $100-F(x)$ &nbsp;&nbsp; (5) $-2F(x)$</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由題意知 $F'(x) = f(x)$。將各選項微分檢驗是否等於 $-f(x)$：<br>
+    • (1) $\bigl[4-F(x)\bigr]' = -F'(x) = -f(x)$ ✅<br>
+    • (2) $\bigl[F(x)-4\bigr]' = f(x)$ ❌<br>
+    • (3) $\bigl[x-F(x)\bigr]' = 1 - f(x)$ ❌<br>
+    • (4) $\bigl[100-F(x)\bigr]' = -F'(x) = -f(x)$ ✅<br>
+    • (5) $\bigl[-2F(x)\bigr]' = -2f(x)$ ❌<br>
+    故選 <strong>(1)(4)</strong>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>核心觀念：</strong>$-f(x)$ 的所有反導函數必為 $-F(x) + c$ 的形式（只差一個常數），直接挑出「$-F(x)$ 加常數」的選項即可。</div>
+<span class="ans-tag">答：(1)(4)</span>
+</div>
+<div id="p2-q13" class="topic-card">
+<div class="topic-header"><span>（二）第 13 題：多項式定積分綜合計算</span><span class="page-badge">中叢 p.3-10</span></div>
+<div class="prob-text">13. 求下列定積分的值：<br>
+    (1) $\d\int_1^3 (x^2+2x-1)dx$ &nbsp;&nbsp; (2) $\d\int_{-2}^2 (6x^2+x-1)dx$ &nbsp;&nbsp; (3) $\d\int_{-2}^{-1} (x+1)^2 dx$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> $\d\left[\frac{1}{3}x^3 + x^2 - x\right]_1^3 = (9+9-3) - \left(\frac{1}{3}+1-1\right) = 15 - \frac{1}{3} = \color{#dc2626}{\frac{44}{3}}$。<br>
+    <strong>(2)</strong> 區間 $[-2,2]$ 對稱，奇次項 $x$ 積分為 $0$：
+    \[ 2\int_0^2 (6x^2-1)dx = 2\bigl[2x^3 - x\bigr]_0^2 = 2(16-2) = \color{#dc2626}{28} \]
+    <strong>(3)</strong> 直接利用平移（或展開）：$\d\int_{-2}^{-1} (x+1)^2 dx = \left.\frac{1}{3}(x+1)^3\right|_{-2}^{-1} = 0 - \left(-\frac{1}{3}\right) = \color{#dc2626}{\frac{1}{3}}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>(3) 幾何平移秒殺：</strong>將 $y=(x+1)^2$ 與區間 $[-2,-1]$ 同時右移 $1$，即 $\d\int_{-1}^0 x^2 dx = \frac{1}{3}$，完全免展開！</div>
+<span class="ans-tag">答：(1) $\d\frac{44}{3}$ &nbsp;｜&nbsp; (2) $28$ &nbsp;｜&nbsp; (3) $\d\frac{1}{3}$</span>
+</div>
+<div id="p2-q14" class="topic-card">
+<div class="topic-header"><span>（二）第 14 題：多項式不定積分運算</span><span class="page-badge">中叢 p.3-11</span></div>
+<div class="prob-text">14. 試求下列各不定積分：<br>
+    (1) $\d\int 7\,dx$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $\d\int (4x^3-8x^2+3x-5)dx$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> $\d\int 7\,dx = \color{#dc2626}{7x + c}$，其中 $c$ 為常數。<br>
+    <strong>(2)</strong> $\d\int (4x^3-8x^2+3x-5)dx = \color{#dc2626}{x^4 - \frac{8}{3}x^3 + \frac{3}{2}x^2 - 5x + c}$，其中 $c$ 為常數。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>考場習慣：</strong>寫完不定積分務必確認末尾有 $+c$，並心算微分一次核對各項係數。</div>
+<span class="ans-tag">答：(1) $7x+c$，其中 $c$ 為常數 &nbsp;｜&nbsp; (2) $x^4-\d\frac{8}{3}x^3+\frac{3}{2}x^2-5x+c$，其中 $c$ 為常數</span>
+</div>
+<div id="p2-q15" class="topic-card">
+<div class="topic-header"><span>（二）第 15 題：微積分第一基本定理（變上限積分求導）</span><span class="page-badge">中叢 p.3-11</span></div>
+<div class="prob-text">15. 利用微積分基本定理，求下列各小題中 $g(x)$ 的導函數 $g'(x)$：<br>
+    (1) $g(x)=\d\int_{-1}^x (t-3)^{100}dt$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $g(x)=\d\int_5^x \frac{t}{t^2+1}dt$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由<strong>微積分基本定理（FTC）</strong>：若 $f(t)$ 連續，則 $\d\frac{d}{dx}\int_a^x f(t)dt = f(x)$（與下限常數 $a$ 無關）。<br>
+    <strong>(1)</strong> $g'(x) = \color{#dc2626}{(x-3)^{100}}$。<br>
+    <strong>(2)</strong> $g'(x) = \color{#dc2626}{\d\frac{x}{x^2+1}}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場 10 秒驗算】</span><strong>1. 下限無關性檢驗：</strong>設 $F(t)$ 為被積函數之任一反導函數，則 $g(x)=F(x)-F(a)$，微分時常數 $-F(a)$ 直接歸零，故不論下限是 $-1$、$5$ 還是 $2026$，答案皆為 $F'(x)=f(x)$。<br>
+    <strong>2. 進階延伸防雷：</strong>若上限是函數 $u(x)$（例如 $x^2$），別忘記乘上連鎖律 $u'(x)$；若變數在<strong>下限</strong>（如第 28 題），務必先加負號交換上下限！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【核心觀念：微積分基本定理 (FTC)】</span>對上限為變數 $x$、下限為常數的定積分進行微分，等於<strong>直接將被積函數裡面的變數 $t$ 替換成 $x$</strong>！這是大考必考送分題，千萬別手癢去把積分解出來。</div>
+<span class="ans-tag">答：(1) $(x-3)^{100}$ &nbsp;｜&nbsp; (2) $\d\frac{x}{x^2+1}$</span>
+</div>
+<div id="p2-q16" class="topic-card">
+<div class="topic-header"><span>（二）第 16 題：由變上限積分方程式反求函數與下限常數</span><span class="page-badge">中叢 p.3-11</span></div>
+<div class="prob-text">16. 設 $f(x)$ 為一個多項式函數，且滿足 $\d\int_a^x f(t)dt = x^2-2x$，試求：<br>
+    (1) $f(x)$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $a$ 的值。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 兩邊同時對 $x$ 微分：</strong>由微積分基本定理得
+    \[ f(x) = \frac{d}{dx}(x^2 - 2x) = \color{#dc2626}{2x - 2} \]
+    <strong>(2) 代入上下限相等 $x = a$：</strong>
+    \[ 0 = \int_a^a f(t)dt = a^2 - 2a = a(a-2) \implies \color{#dc2626}{a = 0 \text{ 或 } 2} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>標準動作二連擊：</strong>遇到 $\d\int_a^x f(t)dt = G(x)$ 題型，永遠先做「① 兩邊微分得 $f(x)=G'(x)$；② 代 $x=a$ 得 $G(a)=0$」。</div>
+<span class="ans-tag">答：(1) $2x-2$ &nbsp;｜&nbsp; (2) $0$ 或 $2$</span>
+</div>
+<div id="p2-q17" class="topic-card">
+<div class="topic-header"><span>（二）第 17 題：三次奇函數與 $x$ 軸所圍區域的面積</span><span class="page-badge">中叢 p.3-12</span></div>
+<div class="flex-row"><div class="flex-text">17. 求 $f(x)=x^3-x$ 的圖形與 $x$ 軸所圍成之區域的面積。</div><div class="flex-svg"><svg width="225" height="170" viewBox="0 0 225 170"><path class="sg" d="M55,20V146M177,20V146M25,118H207M25,48H207"/><polygon fill="rgba(37,99,235,0.18)" points="55,83 55,83 59,76 62,70 65,65 69,61 72,59 76,57 79,56 82,56 86,57 89,58 92,60 96,62 99,65 103,68 106,72 109,75 113,79 116,83 116,83"/><polygon fill="rgba(220,38,38,0.18)" points="116,83 116,83 119,87 123,91 126,94 129,98 133,101 136,104 140,106 143,108 146,109 150,110 153,110 156,109 160,107 163,105 167,101 170,96 173,90 177,83 177,83"/><path class="sa" d="M20,83H214M116,151V13"/><polygon class="saf" points="218,83 212,80 212,86"/><polygon class="saf" points="116,9 113,15 119,15"/><text x="213" y="96" class="st" font-size="10">x</text><text x="122" y="17" class="st" font-size="10">y</text><text x="112" y="94" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="42,125 49,99 57,80 64,67 72,59 79,56 86,57 94,61 101,67 109,75 116,83 123,91 131,99 138,105 146,109 153,110 160,107 168,99 175,86 183,67 190,41"/><text x="55" y="95" class="st" font-size="9" text-anchor="middle">-1</text><text x="177" y="95" class="st" font-size="9" text-anchor="middle">1</text><path class="sa" d="M55,80v5M177,80v5"/><circle cx="55" cy="83" r="2.8" fill="#334155"/><circle cx="116" cy="83" r="2.8" fill="#334155"/><circle cx="177" cy="83" r="2.8" fill="#334155"/><text x="83" y="69" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">+1/4</text><text x="149" y="98" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="middle">面積 1/4</text><text x="171" y="33" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">f(x)=x³-x</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先求與 $x$ 軸交點：$x^3-x = x(x+1)(x-1)=0 \implies x=-1, 0, 1$。<br>
+    觀察正負號：在 $[-1,0]$ 上 $f(x)\ge 0$；在 $[0,1]$ 上 $f(x)\le 0$。故所圍面積為：
+    \[ A = \int_{-1}^0 (x^3-x)dx + \int_0^1 -(x^3-x)dx = \left[\frac{1}{4}x^4-\frac{1}{2}x^2\right]_{-1}^0 - \left[\frac{1}{4}x^4-\frac{1}{2}x^2\right]_0^1 = \frac{1}{4} + \frac{1}{4} = \color{#dc2626}{\frac{1}{2}} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸考場對稱秒殺】</span>$f(x)=x^3-x$ 是標準的<strong>奇函數</strong>，對稱於原點 $(0,0)$，左右兩塊面積必相等！只需算其中一半再乘以 $2$：$2\d\int_0^1 -(x^3-x)dx = 2\cdot\frac{1}{4} = \frac{1}{2}$！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>切勿直接算 $\d\int_{-1}^1 (x^3-x)dx = 0$！求「區域面積」必須在函數變號處分段並將負區間加負號。</div>
+<span class="ans-tag">答：$\d\frac{1}{2}$</span>
+</div>
+<div id="p2-q18" class="topic-card">
+<div class="topic-header"><span>（二）第 18 題：三次多項式與 $x$ 軸所圍區域的面積</span><span class="page-badge">中叢 p.3-12</span></div>
+<div class="flex-row"><div class="flex-text">18. 求 $f(x)=x^3-6x^2+8x$ 的圖形與 $x$ 軸所圍成的區域之面積。</div><div class="flex-svg"><svg width="235" height="175" viewBox="0 0 235 175"><path class="sg" d="M83,20V151M121,20V151M159,20V151M198,20V151M25,132H217M25,39H217"/><polygon fill="rgba(37,99,235,0.18)" points="44,86 44,86 48,73 53,62 57,54 61,47 66,42 70,39 74,38 78,38 83,39 87,41 91,44 95,49 100,54 104,59 108,65 112,72 117,79 121,86 121,86"/><polygon fill="rgba(220,38,38,0.18)" points="121,86 121,86 125,92 130,99 134,106 138,112 142,117 147,122 151,127 155,130 159,132 164,133 168,133 172,132 176,129 181,124 185,117 189,109 194,98 198,86 198,86"/><path class="sa" d="M20,86H224M44,156V13"/><polygon class="saf" points="228,86 222,82 222,88"/><polygon class="saf" points="44,9 41,15 47,15"/><text x="223" y="98" class="st" font-size="10">x</text><text x="50" y="17" class="st" font-size="10">y</text><text x="40" y="96" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="36,118 44,85 53,62 61,47 70,39 78,38 87,41 95,49 104,59 112,72 121,85 130,99 138,112 147,122 155,130 164,133 172,132 181,124 189,109 198,86 206,53"/><text x="83" y="98" class="st" font-size="9" text-anchor="middle">1</text><text x="121" y="98" class="st" font-size="9" text-anchor="middle">2</text><text x="159" y="98" class="st" font-size="9" text-anchor="middle">3</text><text x="198" y="98" class="st" font-size="9" text-anchor="middle">4</text><path class="sa" d="M83,83v5M121,83v5M159,83v5M198,83v5"/><text x="38" y="135" class="st" font-size="9" text-anchor="end">-3</text><text x="38" y="42" class="st" font-size="9" text-anchor="end">3</text><path class="sa" d="M42,132h5M42,39h5"/><circle cx="121" cy="86" r="3" fill="#16a34a"/><text x="81" y="65" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">面積 4</text><text x="161" y="109" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="middle">面積 4</text><text x="156" y="34" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">f(x)=x³-6x²+8x</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>因式分解求交點：$f(x) = x(x^2-6x+8) = x(x-2)(x-4) = 0 \implies x = 0, 2, 4$。<br>
+    在 $[0,2]$ 上 $f(x)\ge 0$；在 $[2,4]$ 上 $f(x)\le 0$。故總面積為：
+    \[ A = \int_0^2 (x^3-6x^2+8x)dx - \int_2^4 (x^3-6x^2+8x)dx \]
+    令 $F(x) = \d\frac{1}{4}x^4 - 2x^3 + 4x^2$，算得 $F(0)=0,\; F(2)=4-16+16=4,\; F(4)=64-128+64=0$。<br>
+    故 $A = (4-0) - (0-4) = 4 + 4 = \color{#dc2626}{8}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／隱藏對稱性秒殺】</span>令 $f''(x) = 6x - 12 = 0 \implies x=2$，即<strong>對稱中心（反曲點）為 $(2,0)$</strong>。既然三根 $0, 2, 4$ 等距分佈且中心在 $x=2$，左側波峰面積必定等於右側波谷面積！只需算 $[0,2]$ 得 $4$，直接乘以 $2$ 即得 $8$。</div>
+<span class="ans-tag">答：$8$</span>
+</div>
+<div id="p2-q19" class="topic-card">
+<div class="topic-header"><span>（二）第 19 題：變上限積分函數的極值問題</span><span class="page-badge">中叢 p.3-12</span></div>
+<div class="prob-text">19. 令 $f(x)=\d\int_1^x (t^3-t)dt$，試求 $f(x)$ 的極值，並求極值發生的 $x$ 值。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>步驟一：由微積分基本定理求導找臨界點</strong>
+    \[ f'(x) = x^3 - x = x(x+1)(x-1) = 0 \implies x = -1,\; 0,\; 1 \]
+    <strong>步驟二：判斷 $f'(x)$ 正負號變化</strong><br>
+    • $x \lt -1$：$f'(x) \lt 0$（遞減）<br>
+    • $-1 \lt x \lt 0$：$f'(x) \gt 0$（遞增） → 在 <span class="hl-blue">$x=-1$ 有極小值</span><br>
+    • $0 \lt x \lt 1$：$f'(x) \lt 0$（遞減） → 在 <span class="hl-red">$x=0$ 有極大值</span><br>
+    • $x \gt 1$：$f'(x) \gt 0$（遞增） → 在 <span class="hl-blue">$x=1$ 有極小值</span><br>
+    <strong>步驟三：計算各極值</strong><br>
+    • $x=1$ 時：$f(1) = \d\int_1^1 (t^3-t)dt = \color{#dc2626}{0}$。<br>
+    • $x=0$ 時：$f(0) = \d\int_1^0 (t^3-t)dt = -\int_0^1 (t^3-t)dt = -\left[\frac{t^4}{4}-\frac{t^2}{2}\right]_0^1 = -\left(\frac{1}{4}-\frac{1}{2}\right) = \color{#dc2626}{\frac{1}{4}}$。<br>
+    • $x=-1$ 時：$f(-1) = \d\int_1^{-1} (t^3-t)dt = -\int_{-1}^1 (t^3-t)dt = \color{#dc2626}{0}$（奇函數對稱區間積分歸零）。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／配平方神驗算】</span>直接展開 $f(x) = \left[\d\frac{1}{4}t^4 - \frac{1}{2}t^2\right]_1^x = \d\frac{1}{4}x^4 - \frac{1}{2}x^2 + \frac{1}{4} = \frac{1}{4}(x^2-1)^2 \ge 0$，顯然在 $x=\pm 1$ 觸底取最小值 $0$，在正中間 $x=0$ 凸起取局部極大值 $\d\frac{1}{4}$！</div>
+<span class="ans-tag">答：$x=-1$ 有極小值 $0$；$x=0$ 有極大值 $\d\frac{1}{4}$；$x=1$ 有極小值 $0$</span>
+</div>
+<div id="p2-q20" class="topic-card">
+<div class="topic-header"><span>（二）第 20 題：含定積分常數的函數方程式（基礎）</span><span class="page-badge">中叢 p.3-13</span></div>
+<div class="prob-text">20. 設函數 $f(x)=3x^2+2x+\d\int_0^3 f(x)dx$，試求 $f(2)$。[提示：$\d\int_0^3 f(t)dt$ 是一個常數]</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>令常數 $k = \d\int_0^3 f(x)dx$，則 $f(x) = 3x^2 + 2x + k$。<br>
+    將此式代回 $k$ 的定義積分中：
+    \[ k = \int_0^3 (3x^2+2x+k)dx = \bigl[x^3 + x^2 + kx\bigr]_0^3 = 27 + 9 + 3k = 36 + 3k \]
+    解得 $-2k = 36 \implies \color{#2563eb}{k = -18}$，故 $f(x) = 3x^2 + 2x - 18$。<br>
+    所求 $f(2) = 3(2)^2 + 2(2) - 18 = 12 + 4 - 18 = \color{#dc2626}{-2}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>驗算：</strong>$\d\int_0^3 (3x^2+2x-18)dx = 27+9-54 = -18 = k$，完全自洽！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【審題提醒】</span>本題積分<strong>上限為 $3$</strong>（並非 $1$）。若誤看成上限 $1$，會推出 $k=2+k$（矛盾無解），考場上務必仔細核對上下限數字！</div>
+<span class="ans-tag">答：$-2$</span>
+</div>
+<div id="p2-q21" class="topic-card">
+<div class="topic-header"><span>（二）第 21 題：含定積分常數的函數方程式（係數相乘型）</span><span class="page-badge">中叢 p.3-13</span></div>
+<div class="prob-text">21. $f(x)$ 表一實係數多項式，已知 $f(x)=4x^3+3x^2-2x\left(\d\int_1^2 f(t)dt\right)+3$：<br>
+    (1) 求 $\d\int_1^2 f(x)dx$ 的值 &nbsp;&nbsp;&nbsp;&nbsp; (2) 求多項式 $f(x)$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> 令常數 $k = \d\int_1^2 f(t)dt$，則 $f(x) = 4x^3 + 3x^2 - 2kx + 3$。<br>
+    對兩邊在 $[1,2]$ 上取定積分：
+    \[ k = \int_1^2 (4x^3+3x^2-2kx+3)dx = \bigl[x^4 + x^3 - kx^2 + 3x\bigr]_1^2 \]
+    \[ k = (16+8-4k+6) - (1+1-k+3) = (30-4k) - (5-k) = 25 - 3k \]
+    整理得 $4k = 25 \implies \color{#dc2626}{k = \d\frac{25}{4}}$。<br>
+    <strong>(2)</strong> 代回 $f(x)$ 得：$\color{#dc2626}{f(x) = 4x^3 + 3x^2 - \d\frac{25}{2}x + 3}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>拆項心算驗算：</strong>$\d\int_1^2 (4x^3+3x^2+3)dx = 15+7+3=25$，$\d\int_1^2 (-2kx)dx = -3k$，故 $\d k = 25-3k \implies k = \frac{25}{4}$，代回 $-2kx$ 係數為 $\d -\frac{25}{2}$。</div>
+<span class="ans-tag">答：(1) $\d\frac{25}{4}$ &nbsp;｜&nbsp; (2) $4x^3+3x^2-\d\frac{25}{2}x+3$</span>
+</div>
+<div id="p2-q22" class="topic-card">
+<div class="topic-header"><span>（二）第 22 題：拋物線弓形面積與內接三角形面積比（阿基米德定理）</span><span class="page-badge">中叢 p.3-13</span></div>
+<div class="flex-row"><div class="flex-text">22. 設拋物線 $\Gamma: y=x^2+2x-8$ 與 $x$ 軸交於 $A$、$B$ 兩點，$P$ 為拋物線 $\Gamma$ 的頂點，$\Gamma$ 的圖形與 $x$ 軸所圍成之區域的面積為 $a$，$\triangle PAB$ 的面積為 $b$，求 $\d\frac{b}{a}$。</div><div class="flex-svg"><svg width="230" height="185" viewBox="0 0 230 185"><path class="sg" d="M44,20V161M116,20V161M188,20V161M25,145H212M25,90H212"/><polygon fill="rgba(37,99,235,0.13)" points="44,47 44,47 50,63 56,77 62,90 68,101 74,112 80,120 86,128 92,134 98,139 104,142 110,144 116,145 122,144 128,142 134,139 140,134 146,128 152,120 158,112 164,101 170,90 176,77 182,63 188,47 188,47"/><polygon fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="1.5" points="44,47 188,47 116,145"/><path class="sa" d="M20,47H219M140,166V13"/><polygon class="saf" points="223,47 217,44 217,50"/><polygon class="saf" points="140,9 137,15 143,15"/><text x="218" y="60" class="st" font-size="10">x</text><text x="146" y="17" class="st" font-size="10">y</text><text x="136" y="58" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="35,19 41,38 47,55 53,71 60,85 66,97 72,108 78,118 85,126 91,133 97,138 104,142 110,144 116,145 122,144 129,142 135,138 141,133 147,126 154,118 160,108 166,97 173,85 179,71 185,55 191,38 198,19"/><text x="44" y="59" class="st" font-size="9" text-anchor="middle">-4</text><text x="116" y="59" class="st" font-size="9" text-anchor="middle">-1</text><text x="188" y="59" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M44,45v5M116,45v5M188,45v5"/><text x="134" y="148" class="st" font-size="9" text-anchor="end">-9</text><path class="sa" d="M138,145h5"/><circle cx="44" cy="47" r="3" fill="#dc2626"/><circle cx="188" cy="47" r="3" fill="#dc2626"/><circle cx="116" cy="145" r="3" fill="#dc2626"/><text x="44" y="35" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">A(-4,0)</text><text x="190" y="35" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">B(2,0)</text><text x="116" y="157" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">P(-1,-9)</text><text x="116" y="85" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="middle">△PAB=27</text><text x="75" y="137" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">弓形a=36</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>1. 求交點與頂點：</strong><br>
+    $y = (x+4)(x-2) = 0 \implies A(-4,0),\; B(2,0)$，弦長 $\overline{AB} = 6$。<br>
+    配方 $y = (x+1)^2 - 9 \implies$ 頂點 $P(-1,-9)$。<br>
+    <strong>2. 計算 $\triangle PAB$ 面積 $b$：</strong>$b = \d\frac{1}{2}\times 6\times 9 = 27$。<br>
+    <strong>3. 計算弓形面積 $a$：</strong>在 $[-4,2]$ 上 $y \le 0$，故
+    \[ a = -\int_{-4}^2 (x^2+2x-8)dx = -\left[\frac{1}{3}x^3 + x^2 - 8x\right]_{-4}^2 = -\left(\frac{8}{3}+4-16\right) + \left(-\frac{64}{3}+16+32\right) = 36 \]
+    <strong>4. 求比值：</strong>$\d\frac{b}{a} = \frac{27}{36} = \color{#dc2626}{\frac{3}{4}}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸 5 秒極致秒殺（阿基米德定理）】</span>對<strong>任意拋物線</strong>，弓形面積永遠等於該弦與頂點所構成三角形面積的 $\d\frac{4}{3}$ 倍（即 $a = \d\frac{4}{3}b$）！因此不論拋物線係數為何，$\d\frac{b}{a}$ 恆為 <span class="hl-red">$\d\frac{3}{4}$</span>，1 秒交卷！<br>
+    （另可用速算公式 $a = \d\frac{|a_2|}{6}(\beta-\alpha)^3 = \frac{1}{6}\bigl|1\bigr|\bigl(2-(-4)\bigr)^3 = \frac{216}{6} = 36$ 驗算。）</div>
+<span class="ans-tag">答：$\d\frac{3}{4}$</span>
+</div>
+<div id="p2-q23" class="topic-card">
+<div class="topic-header"><span>（二）第 23 題：含定積分的高次不等式</span><span class="page-badge">中叢 p.3-14</span></div>
+<div class="prob-text">23. 解不等式 $\d\int_0^x (3t^2+2t-6)dt \le 0$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先將左側定積分算出：
+    \[ \int_0^x (3t^2+2t-6)dt = \bigl[t^3 + t^2 - 6t\bigr]_0^x = x^3 + x^2 - 6x = x(x+3)(x-2) \]
+    解三次不等式 $x(x+3)(x-2) \le 0$：三根由小到大為 $-3, 0, 2$，由右至左「正、負、正、負」穿針引線得：<br>
+    <span class="hl-red">$x \le -3$ 或 $0 \le x \le 2$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>特值驗算：</strong>代 $x=1$ 得 $1(4)(-1)=-4 \le 0$（合）；代 $x=-1$ 得 $(-1)(2)(-3)=6 \gt 0$（不合）；代 $x=-4$ 得 $(-4)(-1)(-6)=-24 \le 0$（合）。</div>
+<span class="ans-tag">答：$x \le -3$ 或 $0 \le x \le 2$</span>
+</div>
+<div id="p2-q24" class="topic-card">
+<div class="topic-header"><span>（二）第 24 題：已知切線斜率與過定點反求函數</span><span class="page-badge">中叢 p.3-14</span></div>
+<div class="prob-text">24. 函數 $f(x)$ 在點 $(a, f(a))$ 的切線斜率為 $3a^2-6a+2$，又 $f(x)$ 的函數圖形通過 $(-1,2)$，試求 $f(x)$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>切線斜率即一階導數，故 $f'(x) = 3x^2 - 6x + 2$。<br>
+    求反導函數：$f(x) = \d\int (3x^2-6x+2)dx = x^3 - 3x^2 + 2x + c$。<br>
+    代入過點 $(-1,2)$：
+    \[ f(-1) = (-1)^3 - 3(-1)^2 + 2(-1) + c = -1 - 3 - 2 + c = 2 \implies c = 8 \]
+    故 <span class="hl-red">$f(x) = x^3 - 3x^2 + 2x + 8$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>回檢：</strong>$f'(-1)=3+6+2=11$ 吻合，$f(-1)=-1-3-2+8=2$ 吻合。</div>
+<span class="ans-tag">答：$x^3-3x^2+2x+8$</span>
+</div>
+<div id="p2-q25" class="topic-card">
+<div class="topic-header"><span>（二）第 25 題：二次函數圖形對稱性、單調性與積分大小比較（多選）</span><span class="page-badge">中叢 p.3-14</span></div>
+<div class="flex-row"><div class="flex-text">25. 設函數 $f(x)$ 為過 $(-2,0)$ 及 $(6,0)$ 兩點的二次多項式函數，如圖所示。已知 $f(x)$ 圖形的頂點在 $x=2$ 處，選出正確的選項<br>
+    (1) $\d\int_1^2 f(x)dx = \int_2^3 f(x)dx$ &nbsp;&nbsp; (2) $\d\int_0^2 f(x)dx \lt 2\cdot\int_2^3 f(x)dx$<br>
+    (3) $\d\int_2^5 f(x)dx \gt 3\cdot\int_4^5 f(x)dx$ &nbsp;&nbsp; (4) $\d\int_2^6 f(x)dx \gt \int_2^7 f(x)dx$<br>
+    (5) 函數 $f(x)$ 的圖形與 $x$ 軸所圍成的區域面積為 $2\cdot\d\int_{-2}^2 f(x)dx$</div><div class="flex-svg"><svg width="240" height="170" viewBox="0 0 240 170"><path class="sg" d="M44,20V146M81,20V146M99,20V146M118,20V146M137,20V146M155,20V146M174,20V146M192,20V146M211,20V146M25,69H222M25,35H222"/><polygon fill="rgba(37,99,235,0.13)" points="44,103 44,103 49,93 55,84 61,76 66,68 72,61 78,55 84,50 89,45 95,42 101,39 106,37 112,36 118,35 124,36 129,37 135,39 141,42 147,45 152,50 158,55 164,61 169,68 175,76 181,84 187,93 192,103 192,103"/><polygon fill="rgba(220,38,38,0.22)" points="192,103 192,103 195,108 197,112 199,117 202,122 204,126 206,131 209,136 211,142 211,103"/><path class="sa" d="M20,103H229M81,151V13"/><polygon class="saf" points="233,103 227,100 227,106"/><polygon class="saf" points="81,9 78,15 84,15"/><text x="228" y="116" class="st" font-size="10">x</text><text x="87" y="17" class="st" font-size="10">y</text><text x="77" y="114" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="31,129 40,111 49,94 58,79 67,67 77,56 86,48 95,42 104,38 113,36 123,36 132,38 141,42 150,48 159,56 169,67 178,79 187,94 196,111 205,130 215,150"/><line x1="118" y1="110" x2="118" y2="25" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4,3"/><text x="44" y="115" class="st" font-size="9" text-anchor="middle">-2</text><text x="118" y="115" class="st" font-size="9" text-anchor="middle">2</text><text x="192" y="115" class="st" font-size="9" text-anchor="middle">6</text><text x="211" y="115" class="st" font-size="9" text-anchor="middle">7</text><path class="sa" d="M44,101v5M118,101v5M192,101v5M211,101v5"/><circle cx="44" cy="103" r="2.8" fill="#334155"/><circle cx="192" cy="103" r="2.8" fill="#334155"/><circle cx="118" cy="35" r="3" fill="#16a34a"/><text x="122" y="29" fill="#16a34a" font-size="9" font-weight="700" text-anchor="start">對稱軸 x=2</text><text x="203" y="132" fill="#dc2626" font-size="8.5" font-weight="700" text-anchor="middle">負值區</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>由圖知拋物線開口向下、對稱軸為 $x=2$，故在 $[-2,2]$ 上嚴格遞增且為正、在 $[2,6]$ 上嚴格遞減且為正、在 $x\gt 6$ 時為負。<br>
+    • <strong>(1) 正確：</strong>$[1,2]$ 與 $[2,3]$ 關於對稱軸 $x=2$ 對稱，面積相等。<br>
+    • <strong>(2) 正確：</strong>在 $[0,2]$ 上遞增，故 $\d\int_0^1 f(x)dx \lt \int_1^2 f(x)dx = \int_2^3 f(x)dx$，兩邊加 $\d\int_1^2 f(x)dx$ 得 $\d\int_0^2 f(x)dx \lt 2\int_2^3 f(x)dx$。<br>
+    • <strong>(3) 正確：</strong>在 $[2,5]$ 上嚴格遞減，因此三個寬度為 $1$ 的子區間滿足 $\d\int_2^3 f \gt \int_3^4 f \gt \int_4^5 f$，三塊總和必大於最小那塊的 $3$ 倍！<br>
+    • <strong>(4) 正確：</strong>$\d\int_2^7 f(x)dx = \int_2^6 f(x)dx + \int_6^7 f(x)dx$，而 $[6,7]$ 在 $x$ 軸下方（積分為負），故 $\d\int_2^6 f \gt \int_2^7 f$。<br>
+    • <strong>(5) 正確：</strong>圖形在 $[-2,6]$ 全位於 $x$ 軸上方且對稱於 $x=2$，總面積 $= \d\int_{-2}^6 f(x)dx = 2\int_{-2}^2 f(x)dx$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>考場視覺比較法：</strong>把區間切成等寬 $1$ 的長條，離頂點 $x=2$ 越近長條越高，一眼即可秒判 (1)(2)(3)！</div>
+<span class="ans-tag">答：(1)(2)(3)(4)(5)</span>
+</div>
+<div id="p2-q26" class="topic-card">
+<div class="topic-header"><span>（二）第 26 題：由導函數 $f(x)$ 圖形判讀原函數 $\d g(x)=\int_0^x f(t)dt$ 性質（多選）</span><span class="page-badge">中叢 p.3-15</span></div>
+<div class="flex-row"><div class="flex-text">26. 右圖為多項式函數 $y=f(x)$ 的圖形，每個小格為邊長 $1$ 的正方形，設 $g(x)=\d\int_0^x f(t)dt$，試問下列敘述哪些是正確的？<br>
+    (1) $g(2)\lt 6$ &nbsp;&nbsp; (2) $g'(x)=f(x)$ &nbsp;&nbsp; (3) 函數 $g(x)$ 在區間 $(2,4)$ 上遞減<br>
+    (4) $g(x)$ 在 $x=3$ 有極小值 &nbsp;&nbsp; (5) $g(x)$ 在區間 $(1,3)$ 凹向下</div><div class="flex-svg"><svg width="250" height="185" viewBox="0 0 250 185"><path class="sg" d="M62,20V161M84,20V161M106,20V161M128,20V161M151,20V161M173,20V161M195,20V161M49,146H208M49,124H208M49,102H208M49,79H208M49,57H208M49,35H208"/><rect x="62" y="35" width="44" height="66" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,2"/><polygon fill="rgba(37,99,235,0.16)" points="62,102 62,102 65,89 68,76 71,65 73,55 76,47 79,40 82,37 84,35 87,37 90,40 93,47 95,55 98,65 101,76 104,89 106,102 106,102"/><polygon fill="rgba(220,38,38,0.15)" points="106,102 106,102 109,110 112,118 115,126 117,133 120,138 123,142 126,145 128,146 131,145 134,142 137,138 140,133 142,126 145,118 148,110 151,102 151,102"/><polygon fill="rgba(37,99,235,0.16)" points="151,102 151,102 153,97 156,93 159,89 162,86 164,83 167,81 170,80 173,79 175,80 178,81 181,83 184,86 186,89 189,93 192,97 195,102 195,102"/><path class="sa" d="M44,102H215M62,166V13"/><polygon class="saf" points="219,102 213,99 213,105"/><polygon class="saf" points="62,9 59,15 65,15"/><text x="214" y="115" class="st" font-size="10">x</text><text x="68" y="17" class="st" font-size="10">y</text><text x="58" y="113" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="62,102 69,72 76,48 82,36 89,39 95,55 102,81 109,108 115,127 122,141 128,146 135,141 142,127 148,108 155,95 162,86 168,81 175,80 181,84 188,92 195,102"/><text x="84" y="114" class="st" font-size="9" text-anchor="middle">1</text><text x="106" y="114" class="st" font-size="9" text-anchor="middle">2</text><text x="128" y="114" class="st" font-size="9" text-anchor="middle">3</text><text x="151" y="114" class="st" font-size="9" text-anchor="middle">4</text><text x="173" y="114" class="st" font-size="9" text-anchor="middle">5</text><text x="195" y="114" class="st" font-size="9" text-anchor="middle">6</text><path class="sa" d="M84,99v5M106,99v5M128,99v5M151,99v5M173,99v5M195,99v5"/><text x="56" y="149" class="st" font-size="9" text-anchor="end">-2</text><text x="56" y="127" class="st" font-size="9" text-anchor="end">-1</text><text x="56" y="82" class="st" font-size="9" text-anchor="end">1</text><text x="56" y="60" class="st" font-size="9" text-anchor="end">2</text><text x="56" y="38" class="st" font-size="9" text-anchor="end">3</text><path class="sa" d="M60,146h5M60,124h5M60,79h5M60,57h5M60,35h5"/><circle cx="84" cy="35" r="3" fill="#dc2626"/><circle cx="128" cy="146" r="3" fill="#dc2626"/><circle cx="173" cy="79" r="3" fill="#dc2626"/><text x="164" y="42" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">y=f(x)=g'(x)</text><text x="84" y="29" fill="#16a34a" font-size="8.5" font-weight="700" text-anchor="middle">外接矩形=6</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>• <strong>(1) 正確：</strong>$g(2) = \d\int_0^2 f(t)dt$ 為曲線在 $[0,2]$ 下的面積，整個圖形完全包在 $2\times 3 = 6$ 的綠色虛線矩形內，故 $g(2) \lt 6$。<br>
+    • <strong>(2) 正確：</strong>由微積分基本定理直接得 $g'(x) = f(x)$。<br>
+    • <strong>(3) 正確：</strong>在 $(2,4)$ 上 $g'(x) = f(x) \lt 0$，故 $g(x)$ 在 $(2,4)$ 上嚴格遞減。<br>
+    • <strong>(4) 錯誤：</strong>$g'(x)=f(x)$ 在 $x=3$ 處仍為負（$-2 \lt 0$），$g(x)$ 還在下降！真正的極小值發生在 $f(x)$ 由負轉正的 <strong>$x=4$</strong> 處。<br>
+    • <strong>(5) 正確：</strong>$g''(x) = f'(x)$；在 $(1,3)$ 上 $f(x)$ 嚴格遞減（切線斜率 $f'(x) \lt 0$），故 $g''(x) \lt 0$，即 $g(x)$ 在 $(1,3)$ 凹向下。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場翻譯表（必背）】</span>
+    • $g$ 的增減 $\iff f$ 的<strong>正負</strong><br>
+    • $g$ 的極值 $\iff f$ 的<strong>變號零點</strong><br>
+    • $g$ 的凹向 $\iff f$ 的<strong>增減（斜率正負）</strong></div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>最常見錯誤是把「$f(x)$ 的極小值點 $x=3$」誤當成「$g(x)$ 的極小值點」！在 $x=3$ 處 $g''(3)=f'(3)=0$，其實是 $g(x)$ 的<strong>反曲點</strong>。</div>
+<span class="ans-tag">答：(1)(2)(3)(5)</span>
+</div>
+<div id="p2-q27" class="topic-card">
+<div class="topic-header"><span>（二）第 27 題：含絕對值的二次函數定積分</span><span class="page-badge">中叢 p.3-15</span></div>
+<div class="flex-row"><div class="flex-text">27. $\d\int_{-1}^2 |x^2-x|dx$ 的值為 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。</div><div class="flex-svg"><svg width="225" height="165" viewBox="0 0 225 165"><path class="sg" d="M42,20V141M91,20V141M141,20V141M190,20V141M25,80H207M25,40H207"/><polygon fill="rgba(37,99,235,0.16)" points="42,121 42,40 46,49 49,57 53,64 56,71 60,78 63,85 67,91 70,96 74,101 77,106 81,110 84,114 88,118 91,121 91,121"/><polygon fill="rgba(220,38,38,0.2)" points="91,121 91,121 95,118 98,116 102,114 105,113 109,112 112,111 116,111 120,111 123,112 127,113 130,114 134,116 137,118 141,121 141,121"/><polygon fill="rgba(37,99,235,0.16)" points="141,121 141,121 144,118 148,114 151,110 155,106 158,101 162,96 165,91 169,85 172,78 176,71 179,64 183,57 186,49 190,40 190,121"/><path class="sa" d="M20,121H214M91,146V13"/><polygon class="saf" points="218,121 212,118 212,124"/><polygon class="saf" points="91,9 88,15 94,15"/><text x="213" y="134" class="st" font-size="10">x</text><text x="97" y="17" class="st" font-size="10">y</text><text x="87" y="132" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2" points="91,121 96,124 100,126 104,128 108,130 112,131 116,131 120,131 124,130 128,128 132,126 136,124 141,121"/><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="42,40 48,55 55,68 61,80 67,91 73,100 79,108 85,115 91,121 98,116 104,113 110,111 116,111 122,111 128,113 134,116 141,121 147,115 153,108 159,100 165,91 171,80 177,68 184,55 190,40"/><text x="42" y="133" class="st" font-size="9" text-anchor="middle">-1</text><text x="141" y="133" class="st" font-size="9" text-anchor="middle">1</text><text x="190" y="133" class="st" font-size="9" text-anchor="middle">2</text><path class="sa" d="M42,118v5M141,118v5M190,118v5"/><text x="85" y="84" class="st" font-size="9" text-anchor="end">1</text><text x="85" y="43" class="st" font-size="9" text-anchor="end">2</text><path class="sa" d="M89,80h5M89,40h5"/><text x="62" y="60" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">5/6</text><text x="116" y="99" fill="#dc2626" font-size="8.8" font-weight="700" text-anchor="middle">翻折 +1/6</text><text x="170" y="60" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">5/6</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>先找變號點：$x^2-x = x(x-1) = 0 \implies x=0, 1$。<br>
+    在 $[-1,0]$ 與 $[1,2]$ 上 $x^2-x \ge 0$；在 $[0,1]$ 上 $x^2-x \le 0$，須去絕對值加負號分段積分：
+    \[ \int_{-1}^2 |x^2-x|dx = \int_{-1}^0 (x^2-x)dx + \int_0^1 (x-x^2)dx + \int_1^2 (x^2-x)dx \]
+    利用 $F(x)=\d\frac{1}{3}x^3-\frac{1}{2}x^2$，得 $\d F(-1)=-\frac{5}{6},\; F(0)=0,\; F(1)=-\frac{1}{6},\; F(2)=\frac{2}{3}$。<br>
+    • $[-1,0]$：$\d 0 - \left(-\frac{5}{6}\right) = \frac{5}{6}$；&nbsp;&nbsp;• $[0,1]$：$\d -\left(-\frac{1}{6}-0\right) = \frac{1}{6}$；&nbsp;&nbsp;• $[1,2]$：$\d \frac{2}{3} - \left(-\frac{1}{6}\right) = \frac{5}{6}$。<br>
+    三段相加 $= \d\frac{5}{6} + \frac{1}{6} + \frac{5}{6} = \color{#dc2626}{\frac{11}{6}}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>對稱性速算：</strong>$y=x^2-x$ 對稱於 $\d x=\frac{1}{2}$，區間 $[-1,2]$ 也對稱於 $\d x=\frac{1}{2}$，故左右兩翼面積相等（皆為 $\d \frac{5}{6}$），中間弓形由 $\d \frac{1}{6}(\beta-\alpha)^3 = \frac{1}{6}$ 秒得，總和 $\d \frac{5}{6}+\frac{1}{6}+\frac{5}{6}=\frac{11}{6}$！</div>
+<span class="ans-tag">答：$\d\frac{11}{6}$</span>
+</div>
+<div id="p2-q28" class="topic-card">
+<div class="topic-header"><span>（二）第 28 題：變下限求導與雙絕對值函數定積分</span><span class="page-badge">中叢 p.3-15</span></div>
+<div class="flex-row"><div class="flex-text">28. 試求：<br>
+    (1) $\d\frac{d}{dx}\int_x^3 (t^2-2t+6)dt$ &nbsp;&nbsp;&nbsp;&nbsp; (2) $\d\int_{-4}^4 \bigl(|x-2|+|x+2|\bigr)dx$</div><div class="flex-svg"><svg width="235" height="165" viewBox="0 0 235 165"><path class="sg" d="M38,20V141M79,20V141M163,20V141M204,20V141M25,82H217M25,34H217"/><polygon fill="rgba(22,163,74,0.16)" points="38,129 38,34 48,46 58,58 69,70 79,82 79,129"/><polygon fill="rgba(37,99,235,0.16)" points="79,129 79,82 100,82 121,82 142,82 163,82 163,129"/><polygon fill="rgba(22,163,74,0.16)" points="163,129 163,82 173,70 184,58 194,46 204,34 204,129"/><path class="sa" d="M20,129H224M121,146V13"/><polygon class="saf" points="228,129 222,126 222,132"/><polygon class="saf" points="121,9 118,15 124,15"/><text x="223" y="142" class="st" font-size="10">x</text><text x="127" y="17" class="st" font-size="10">y</text><text x="117" y="140" class="st" font-size="9" text-anchor="end">O</text><line x1="38" y1="34" x2="79" y2="82" stroke="#2563eb" stroke-width="2.2"/><line x1="79" y1="82" x2="163" y2="82" stroke="#2563eb" stroke-width="2.2"/><line x1="163" y1="82" x2="204" y2="34" stroke="#2563eb" stroke-width="2.2"/><line x1="38" y1="129" x2="38" y2="34" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/><line x1="79" y1="129" x2="79" y2="82" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/><line x1="163" y1="129" x2="163" y2="82" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/><line x1="204" y1="129" x2="204" y2="34" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/><text x="38" y="141" class="st" font-size="9" text-anchor="middle">-4</text><text x="79" y="141" class="st" font-size="9" text-anchor="middle">-2</text><text x="163" y="141" class="st" font-size="9" text-anchor="middle">2</text><text x="204" y="141" class="st" font-size="9" text-anchor="middle">4</text><path class="sa" d="M38,127v5M79,127v5M163,127v5M204,127v5"/><text x="115" y="85" class="st" font-size="9" text-anchor="end">4</text><text x="115" y="37" class="st" font-size="9" text-anchor="end">8</text><path class="sa" d="M118,82h5M118,34h5"/><text x="121" y="105" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">矩形 16</text><text x="58" y="101" fill="#16a34a" font-size="8.8" font-weight="700" text-anchor="middle">梯形 12</text><text x="184" y="101" fill="#16a34a" font-size="8.8" font-weight="700" text-anchor="middle">梯形 12</text><text x="121" y="37" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">y=|x-2|+|x+2|</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 交換上下限變號：</strong>
+    \[ \frac{d}{dx}\int_x^3 (t^2-2t+6)dt = -\frac{d}{dx}\int_3^x (t^2-2t+6)dt = \color{#dc2626}{-x^2+2x-6} \]
+    <strong>(2) 分段去絕對值（利用偶函數對稱性）：</strong><br>
+    令 $f(x)=|x-2|+|x+2|$，因 $f(-x)=f(x)$ 為偶函數，故取 $[0,4]$ 的 $2$ 倍：<br>
+    • $0\le x\le 2$：$f(x)=(2-x)+(x+2)=4$；&nbsp;&nbsp;• $2\le x\le 4$：$f(x)=(x-2)+(x+2)=2x$。
+    \[ \int_{-4}^4 f(x)dx = 2\left(\int_0^2 4\,dx + \int_2^4 2x\,dx\right) = 2\bigl(8 + (4^2-2^2)\bigr) = 2(8+12) = \color{#dc2626}{40} \]</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／雙幾何視角】</span><strong>(2) 方法一（合併成平底碗形，如右圖）：</strong>中間 $4\times 4 = 16$ 矩形＋左右兩對稱梯形（各 $\d \frac{(4+8)\times 2}{2}=12$），總面積 $16+12+12=40$。<br>
+    <strong>方法二（拆成兩個 V 字形三角形）：</strong>$\d\int_{-4}^4 |x-2|dx$ 在 $x=2$ 轉折（左三角形底 $6$ 高 $6$ 面積 $18$，右三角形底 $2$ 高 $2$ 面積 $2$，共 $20$）；同理 $\d\int_{-4}^4 |x+2|dx = 2+18=20$，相加 $= 40$！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>第 (1) 題變數 $x$ 在<strong>下限</strong>，微積分基本定理務必先加負號交換上下限！</div>
+<span class="ans-tag">答：(1) $-x^2+2x-6$ &nbsp;｜&nbsp; (2) $40$</span>
+</div>
+<div id="p2-q29" class="topic-card">
+<div class="topic-header"><span>（二）第 29 題：上下兩區域等面積求積分上限 $a$</span><span class="page-badge">中叢 p.3-16</span></div>
+<div class="flex-row"><div class="flex-text">29. 在右圖中，$R_1$ 與 $R_2$ 是函數 $f(x)=x^2-4x$ 的圖形與 $y=0$，$x=0$ 及 $x=a$ 所圍成的二個區域。已知 $R_1$ 的面積與 $R_2$ 的面積相等，求 $a$ 的值。</div><div class="flex-svg"><svg width="235" height="180" viewBox="0 0 235 180"><path class="sg" d="M96,20V156M146,20V156M197,20V156M25,149H217M25,90H217M25,60H217M25,31H217"/><polygon fill="rgba(220,38,38,0.16)" points="45,119 45,119 51,125 56,131 62,136 68,140 73,143 79,145 85,147 90,148 96,149 101,148 107,147 113,145 118,143 124,140 129,136 135,131 141,125 146,119 146,119"/><polygon fill="rgba(37,99,235,0.18)" points="146,119 146,119 150,115 153,110 157,105 161,100 164,94 168,89 172,82 175,76 179,69 182,62 186,55 190,47 193,39 197,31 197,119"/><path class="sa" d="M20,119H224M45,161V13"/><polygon class="saf" points="228,119 222,116 222,122"/><polygon class="saf" points="45,9 42,15 48,15"/><text x="223" y="132" class="st" font-size="10">x</text><text x="51" y="17" class="st" font-size="10">y</text><text x="41" y="130" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="35,106 43,117 52,126 60,134 68,140 77,145 85,147 93,149 102,148 110,146 118,143 127,138 135,131 143,122 152,112 160,101 168,88 177,73 185,57 194,39 202,19"/><line x1="197" y1="119" x2="197" y2="31" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/><text x="96" y="131" class="st" font-size="9" text-anchor="middle">2</text><text x="146" y="131" class="st" font-size="9" text-anchor="middle">4</text><text x="197" y="131" class="st" font-size="9" text-anchor="middle">a=6</text><path class="sa" d="M96,117v5M146,117v5M197,117v5"/><text x="39" y="152" class="st" font-size="9" text-anchor="end">-4</text><text x="39" y="34" class="st" font-size="9" text-anchor="end">12</text><path class="sa" d="M43,149h5M43,31h5"/><text x="96" y="134" fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle">R₁=32/3</text><text x="177" y="97" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">R₂=32/3</text><text x="131" y="37" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">f(x)=x²-4x</text></svg><div class="svg-cap">（註：兩軸刻度比例不同）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span>因為 $R_1$ 在 $x$ 軸下方（定積分為負）、$R_2$ 在 $x$ 軸上方（定積分為正），且兩區域面積相等，代表整段區間 $[0,a]$ 的<strong>淨有向面積必為 $0$</strong>！
+    \[ \int_0^a (x^2-4x)dx = 0 \implies \left[\frac{1}{3}x^3 - 2x^2\right]_0^a = 0 \]
+    \[ \frac{1}{3}a^3 - 2a^2 = 0 \implies a^2\left(\frac{1}{3}a - 2\right) = 0 \]
+    因為由圖知 $a \gt 4 \gt 0$，故 <span class="hl-red">$a = 6$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸面積抵消秒殺技】</span>千萬不要傻傻分開算 $\d R_1=\frac{32}{3}$ 再去解三次方程式！「一負一正面積相等 $\iff$ 總定積分為 $0$」，直接一步因式分解秒出 $a=6$！</div>
+<span class="ans-tag">答：$6$</span>
+</div>
+<div id="p2-q30" class="topic-card">
+<div class="topic-header"><span>（二）第 30 題：拋物線所圍面積與等寬矩形相等求高</span><span class="page-badge">中叢 p.3-16</span></div>
+<div class="flex-row"><div class="flex-text">30. 右圖是 $f(x)=-\d\frac{1}{3}x^2+2x$ 的圖形。已知 $f(x)$ 的圖形與 $x$ 軸交於 $O$、$A$ 兩點，且其所圍成之區域的面積與矩形 $OABC$ 的面積相等，求 $\overline{AB}$ 的長。</div><div class="flex-svg"><svg width="245" height="160" viewBox="0 0 245 160"><path class="sg" d="M73,20V136M99,20V136M125,20V136M150,20V136M176,20V136M202,20V136M27,92H225M27,66H225M27,41H225"/><polygon fill="rgba(37,99,235,0.15)" points="47,118 47,118 54,106 60,94 67,84 73,75 80,67 86,60 92,54 99,49 105,45 112,43 118,41 125,41 131,41 138,43 144,45 150,49 157,54 163,60 170,67 176,75 183,84 189,94 196,106 202,118 202,118"/><rect x="47" y="66" width="155" height="52" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2"/><path class="sa" d="M22,118H232M47,141V13"/><polygon class="saf" points="236,118 230,115 230,121"/><polygon class="saf" points="47,9 44,15 50,15"/><text x="231" y="131" class="st" font-size="10">x</text><text x="53" y="17" class="st" font-size="10">y</text><text x="43" y="129" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="41,131 49,114 58,99 66,85 74,73 83,63 91,55 100,49 108,44 116,42 125,41 133,42 141,44 150,49 158,55 167,63 175,73 183,85 192,99 200,114 208,131"/><text x="125" y="130" class="st" font-size="9" text-anchor="middle">3</text><text x="202" y="130" class="st" font-size="9" text-anchor="middle">A(6,0)</text><path class="sa" d="M125,115v5M202,115v5"/><text x="41" y="69" class="st" font-size="9" text-anchor="end">2</text><text x="41" y="44" class="st" font-size="9" text-anchor="end">3</text><path class="sa" d="M45,66h5M45,41h5"/><circle cx="202" cy="118" r="2.8" fill="#334155"/><circle cx="202" cy="66" r="3" fill="#dc2626"/><circle cx="47" cy="66" r="3" fill="#dc2626"/><text x="207" y="64" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="start">B</text><text x="38" y="60" fill="#dc2626" font-size="9.2" font-weight="700" text-anchor="middle">C</text><text x="125" y="32" fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle">頂點(3,3)</text><text x="125" y="92" fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle">矩形高 AB=2</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>1. 求交點 $A$：</strong>$-\d\frac{1}{3}x^2+2x = -\frac{1}{3}x(x-6)=0 \implies O(0,0),\; A(6,0)$，故底邊 $\overline{OA}=6$。<br>
+    <strong>2. 求拋物線所圍面積：</strong>
+    \[ \int_0^6 \left(-\frac{1}{3}x^2+2x\right)dx = \left[-\frac{1}{9}x^3 + x^2\right]_0^6 = -24 + 36 = 12 \]
+    <strong>3. 等面積求高 $\overline{AB}$：</strong>矩形面積 $\overline{OA}\cdot\overline{AB} = 6\cdot\overline{AB} = 12 \implies \color{#dc2626}{\overline{AB} = 2}$。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／阿基米德秒殺】</span><strong>1. $\d \frac{2}{3}$ 比例秒殺：</strong>拋物線弓形面積永遠等於「外接大矩形（底 $6$、高為頂點縱坐標 $f(3)=3$）」面積的 $\d\frac{2}{3}$！故等面積矩形的高直接就是頂點高的 $\d\frac{2}{3}$：$\d 3\times\frac{2}{3} = 2$！<br>
+    <strong>2. 弓形公式驗算：</strong>$\d\frac{1}{6}\left|-\frac{1}{3}\right|(6-0)^3 = \frac{216}{18} = 12$，再除以底邊 $6$ 得高為 $2$。</div>
+<span class="ans-tag">答：$2$</span>
+</div>
+<div id="p2-q31" class="topic-card">
+<div class="topic-header"><span>（二）第 31 題：定積分為零與導數條件聯立求多項式</span><span class="page-badge">中叢 p.3-16</span></div>
+<div class="prob-text">31. 二個多項式函數 $f(x)=2x-a$ 及 $g(x)$ 滿足 $\d\int_0^1 f(x)dx = \int_0^1 g(x)dx = 0$，且 $g'(x)=3f(x)$。求：<br>
+    (1) 實數 $a$ 的值 &nbsp;&nbsp;&nbsp;&nbsp; (2) 函數 $g(x)$。</div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1)</strong> 由 $\d\int_0^1 (2x-a)dx = 0$ 得：
+    \[ \bigl[x^2 - ax\bigr]_0^1 = 1 - a = 0 \implies \color{#dc2626}{a = 1} \]
+    <strong>(2)</strong> 代回得 $f(x)=2x-1$，故 $g'(x) = 3f(x) = 6x - 3$。<br>
+    積分得 $g(x) = 3x^2 - 3x + c$，再利用 $\d\int_0^1 g(x)dx = 0$：
+    \[ \int_0^1 (3x^2-3x+c)dx = \left[x^3 - \frac{3}{2}x^2 + cx\right]_0^1 = 1 - \frac{3}{2} + c = 0 \implies c = \frac{1}{2} \]
+    故 <span class="hl-red">$g(x) = 3x^2 - 3x + \d\frac{1}{2}$</span>。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>10 秒驗算：</strong>$f(x)=2x-1$ 關於 $\d x=\frac{1}{2}$ 奇對稱，在 $[0,1]$ 積分必為 $0$；$g'(x)=6x-3=3f(x)$ 正確；$\d\int_0^1 (3x^2-3x+\frac{1}{2})dx = 1-\frac{3}{2}+\frac{1}{2}=0$ 完全正確！</div>
+<span class="ans-tag">答：(1) $1$ &nbsp;｜&nbsp; (2) $g(x)=3x^2-3x+\d\frac{1}{2}$</span>
+</div>
+<div id="p2-q32" class="topic-card">
+<div class="topic-header"><span>（二）第 32 題：函數在區間內的平均值與積分均值定理</span><span class="page-badge">中叢 p.3-17</span></div>
+<div class="flex-row"><div class="flex-text">32. 設 $f(x)=4x-x^2$，回答下列問題：<br>
+    (1) 求 $f(x)$，在區間 $[0,3]$ 內函數值的平均 $h$。<br>
+    (2) 已知 $0\le c\le 3$，且 $f(c)=h$，求 $c$ 的值。</div><div class="flex-svg"><svg width="235" height="175" viewBox="0 0 235 175"><path class="sg" d="M98,20V151M122,20V151M146,20V151M170,20V151M60,111H182M60,87H182M60,63H182M60,39H182"/><polygon fill="rgba(37,99,235,0.17)" points="75,134 75,134 78,122 81,110 84,99 88,89 91,80 94,72 97,65 101,59 104,53 107,49 110,45 114,42 117,40 120,39 123,39 127,40 130,41 133,44 136,47 140,52 143,57 146,63 146,134"/><rect x="75" y="63" width="71" height="71" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2"/><path class="sa" d="M55,134H189M75,156V13"/><polygon class="saf" points="193,134 187,131 187,137"/><polygon class="saf" points="75,9 72,15 78,15"/><text x="188" y="147" class="st" font-size="10">x</text><text x="81" y="17" class="st" font-size="10">y</text><text x="71" y="145" class="st" font-size="9" text-anchor="end">O</text><polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="71,149 76,128 81,110 86,93 91,79 97,67 102,57 107,49 112,43 117,40 122,39 127,40 132,43 138,49 143,57 148,67 153,79 158,93 163,110 168,128 173,149"/><text x="98" y="146" class="st" font-size="9" text-anchor="middle">1</text><text x="122" y="146" class="st" font-size="9" text-anchor="middle">2</text><text x="146" y="146" class="st" font-size="9" text-anchor="middle">3</text><text x="170" y="146" class="st" font-size="9" text-anchor="middle">4</text><path class="sa" d="M98,132v5M122,132v5M146,132v5M170,132v5"/><text x="69" y="114" class="st" font-size="9" text-anchor="end">1</text><text x="69" y="90" class="st" font-size="9" text-anchor="end">2</text><text x="69" y="66" class="st" font-size="9" text-anchor="end">3</text><text x="69" y="42" class="st" font-size="9" text-anchor="end">4</text><path class="sa" d="M72,111h5M72,87h5M72,63h5M72,39h5"/><circle cx="98" cy="63" r="3" fill="#dc2626"/><circle cx="146" cy="63" r="3" fill="#dc2626"/><text x="122" y="31" fill="#2563eb" font-size="9.2" font-weight="700" text-anchor="middle">f(x)=4x-x²</text><text x="98" y="53" fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle">c=1</text><text x="154" y="56" fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle">c=3</text><text x="110" y="101" fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle">平均高 h=3</text></svg><div class="svg-cap">（兩軸單位長 1:1 精準比例）</div></div></div>
+<div class="theorem-box"><span class="box-title">📘 【正規詳解】</span><strong>(1) 函數平均值公式：</strong>
+    \[ h = \frac{1}{3-0}\int_0^3 (4x-x^2)dx = \frac{1}{3}\left[2x^2 - \frac{1}{3}x^3\right]_0^3 = \frac{1}{3}(18 - 9) = \color{#dc2626}{3} \]
+    <strong>(2) 解 $f(c)=h$：</strong>
+    \[ 4c - c^2 = 3 \implies c^2 - 4c + 3 = 0 \implies (c-1)(c-3) = 0 \implies \color{#dc2626}{c = 1 \text{ 或 } 3} \]
+    兩解皆落在閉區間 $[0,3]$ 內，全部保留。</div>
+<div class="example-box"><span class="box-title">🔥 【學霸另解／考場驗算】</span><strong>幾何意義（如右圖）：</strong>平均值 $h=3$ 就是把 $[0,3]$ 下方的曲邊面積「削峰填谷」壓平後的等面積矩形高度，水平線 $y=3$ 與拋物線在 $[0,3]$ 上剛好交於 $(1,3)$ 與端點 $(3,3)$ 兩點！</div>
+<div class="tip-box"><span class="box-title">⚠️ 【易錯盲點】</span>端點 $c=3$ 也滿足閉區間條件 $0\le c\le 3$，千萬別漏寫 $3$！</div>
+<span class="ans-tag">答：(1) $3$ &nbsp;｜&nbsp; (2) $1$ 或 $3$</span>
+</div>
+</div>
+<a href="#top-index" class="back-to-top">↑ 索引</a>
+<script>
+function setTheme(dark){document.body.classList.toggle('dark-mode',dark);}
+function printDoc(){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise().then(()=>{window.print();});}else{window.print();}}
+</script>
+</body>
+</html>
